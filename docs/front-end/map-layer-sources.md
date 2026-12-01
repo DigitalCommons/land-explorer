@@ -13,7 +13,7 @@ Source files are backed up on the storage box under `mapbox-layer-sources`.
 | Greenbelt | joolzt.75llshed | Local_Authority_Greenbelt_bou-9r44t6 | 2018-05-30 | planning.data.gov.uk | | | |
 | Brownfield | joolzt.4i2tzpgj | NCC_Brownfield_Sites | 2018-05-30 | planning.data.gov.uk | | | |
 | Wards | joolzt.25vn26he | wards-cu4dni | 2023-02-15 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
-| Counties | joolzt.6s8qdvfi | county-4ef4ik | 2023-02-15 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
+| Counties | joolzt.county-2026 | county | 2026-12-01 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Westminster constituencies | joolzt.2d1u9n5a | westminster_const_region-8r33ph | 2023-02-15 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
 | Districts / boroughs / unitaries | joolzt.c5ulw4oz | district_borough_unitary_regi-bquzqt | 2023-02-15 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
 | Greater London constituencies | joolzt.6kicmrlr | greater_london_const_region-aplvbp | 2023-03-07 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
