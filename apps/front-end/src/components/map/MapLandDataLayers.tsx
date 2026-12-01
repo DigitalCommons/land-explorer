@@ -291,7 +291,7 @@ const MapLandDataLayers = () => {
       <Source
         tileJsonSource={{
           type: "vector",
-          url: "mapbox://joolzt.6s8qdvfi",
+          url: "mapbox://joolzt.county-2026",
         }}
         id="county"
       />
@@ -299,14 +299,14 @@ const MapLandDataLayers = () => {
         id="county-4ef4ik-fill"
         type="fill"
         sourceId="county"
-        sourceLayer="county-4ef4ik"
+        sourceLayer="county"
         paint={{ "fill-opacity": 0 }}
       />
       <Layer
         id="county-4ef4ik"
         type="line"
         sourceId="county"
-        sourceLayer="county-4ef4ik"
+        sourceLayer="county"
         minZoom={6}
         layout={{
           visibility: "visible",
