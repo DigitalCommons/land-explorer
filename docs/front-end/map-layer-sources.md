@@ -12,7 +12,7 @@ Source files are backed up on the storage box under `mapbox-layer-sources`.
 | Soils | joolzt.9edhyytu | NATIONAL_FOREST_ESTATE_SOIL_G-18j2ga | 2018-05-17 | Forestry Commission | | | |
 | Greenbelt | joolzt.75llshed | Local_Authority_Greenbelt_bou-9r44t6 | 2018-05-30 | planning.data.gov.uk | | | |
 | Brownfield | joolzt.4i2tzpgj | NCC_Brownfield_Sites | 2018-05-30 | planning.data.gov.uk | | | |
-| Wards | joolzt.25vn26he | wards-cu4dni | 2023-02-15 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
+| Wards (and unitary electoral divisions) | joolzt.wards-2026 | wards | 2026-12-02 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Counties | joolzt.county-2026 | county | 2026-12-01 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Westminster constituencies | joolzt.2d1u9n5a | westminster_const_region-8r33ph | 2023-02-15 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
 | Districts / boroughs / unitaries | joolzt.c5ulw4oz | district_borough_unitary_regi-bquzqt | 2023-02-15 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
