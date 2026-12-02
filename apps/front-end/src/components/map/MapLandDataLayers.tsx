@@ -321,7 +321,7 @@ const MapLandDataLayers = () => {
       <Source
         tileJsonSource={{
           type: "vector",
-          url: "mapbox://joolzt.2d1u9n5a",
+          url: "mapbox://joolzt.westminster-2026",
         }}
         id="constituency"
       />
@@ -329,14 +329,14 @@ const MapLandDataLayers = () => {
         id="westminster_const_region-8r33ph-fill"
         type="fill"
         sourceId="constituency"
-        sourceLayer="westminster_const_region-8r33ph"
+        sourceLayer="westminster"
         paint={{ "fill-opacity": 0 }}
       />
       <Layer
         id="westminster_const_region-8r33ph"
         type="line"
         sourceId="constituency"
-        sourceLayer="westminster_const_region-8r33ph"
+        sourceLayer="westminster"
         minZoom={6}
         layout={{
           visibility: "visible",
