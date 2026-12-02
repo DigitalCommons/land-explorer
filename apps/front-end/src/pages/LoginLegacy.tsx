@@ -4,7 +4,6 @@ import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import * as Auth from "../utils/Auth";
 import Spinner from "../components/common/Spinner";
-import TopBar from "../components/top-bar/TopBar";
 import constants from "../constants";
 
 // TODO: Remove this component as part of the clean up of VITE_FEATURE_USE_BETTERAUTH feature flag - dont forget
@@ -81,6 +80,13 @@ const LoginLegacy = ({ updateBgImage }: Props) => {
       .catch((err: any) => {
         console.log(err);
         const { response } = err;
+        // The back end has switched to Better Auth, which doesn't have /api/token,
+        // but this tab is still running the old front end. Reloading loads the
+        // new one, which shows the new sign-in page.
+        if (response?.status === 404) {
+          window.location.reload();
+          return;
+        }
         const errorMessage =
           response?.data.message || "Unable to log in. Please try again later.";
         setLoggingIn(false);
@@ -91,10 +97,9 @@ const LoginLegacy = ({ updateBgImage }: Props) => {
   return (
     <div
       style={{
-        minHeight: "100vh",
+        height: "100%",
       }}
     >
-      <TopBar limited={true} />
       <div
         style={{
           left: "50%",

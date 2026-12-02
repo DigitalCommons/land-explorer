@@ -16,6 +16,7 @@ import { isBetterAuthEnabled } from "./featureFlagUtils";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./utils/auth";
 import * as Boom from "@hapi/boom";
+import { userOrgRoutes } from "./routes/userOrganisation";
 
 const AuthBearer = require("hapi-auth-bearer-token");
 const Inert = require("@hapi/inert");
@@ -82,7 +83,7 @@ export const init = async function (): Promise<Server> {
         authenticate: async (request, h) => {
           const headers: Headers = new Headers(request.headers as Record<string, string>);
           const session = await auth.api.getSession({headers:headers});
-          if (!session) {
+          if (!session?.user.appUserId) {
             throw Boom.unauthorized(null, 'betterauth');
           } else {                                    
             return h.authenticated({ credentials: { user_id: session.user.appUserId } });
@@ -120,6 +121,7 @@ export const init = async function (): Promise<Server> {
   });
 
   server.route(userRoutes);
+  server.route(userOrgRoutes);
   server.route(userAuthRoutes())
   server.route(mapRoutes);
   server.route(dataGroupRoutes);
