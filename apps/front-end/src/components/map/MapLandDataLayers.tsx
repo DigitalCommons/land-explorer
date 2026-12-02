@@ -262,7 +262,7 @@ const MapLandDataLayers = () => {
       <Source
         tileJsonSource={{
           type: "vector",
-          url: "mapbox://joolzt.25vn26he",
+          url: "mapbox://joolzt.wards-2026",
         }}
         id="wards"
       />
@@ -270,14 +270,14 @@ const MapLandDataLayers = () => {
         id="wards-cu4dni-fill"
         type="fill"
         sourceId="wards"
-        sourceLayer="wards-cu4dni"
+        sourceLayer="wards"
         paint={{ "fill-opacity": 0 }}
       />
       <Layer
         id="wards-cu4dni"
         type="line"
         sourceId="wards"
-        sourceLayer="wards-cu4dni"
+        sourceLayer="wards"
         //minZoom={6}
         layout={{
           visibility: "visible",
