@@ -6,7 +6,6 @@ declare module '@mapbox/mapbox-gl-draw-static-mode';
 declare module 'react-mapbox-gl-draw';
 declare module 'react-motion';
 declare module 'convert-units';
-declare module '@mapbox/mapbox-gl-geocoder';
 declare module 'react-responsive';
 
 interface ImportMetaEnv {
