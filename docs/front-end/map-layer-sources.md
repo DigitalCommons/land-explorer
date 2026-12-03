@@ -15,7 +15,7 @@ Source files are backed up on the storage box under `mapbox-layer-sources`.
 | Wards (and unitary electoral divisions) | joolzt.wards-2026 | wards | 2026-12-02 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Counties | joolzt.county-2026 | county | 2026-12-01 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Westminster constituencies | joolzt.westminster-2026 | westminster | 2026-12-02 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
-| Districts / boroughs / unitaries | joolzt.c5ulw4oz | district_borough_unitary_regi-bquzqt | 2023-02-15 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
+| Districts / boroughs / unitaries | joolzt.councils-2026 | councils | 2026-12-02 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | London Assembly constituencies | joolzt.london-2026 | london | 2026-12-03 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Scottish Parliament regions and Senedd constituencies | joolzt.scotland-wales-2026 | scotland_wales | 2026-12-03 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Parishes (1 of 4) | joolzt.cq0hagq5 | parish_1-bcfcla | 2023-03-13 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |

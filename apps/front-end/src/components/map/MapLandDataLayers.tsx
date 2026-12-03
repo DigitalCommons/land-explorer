@@ -353,7 +353,7 @@ const MapLandDataLayers = () => {
       <Source
         tileJsonSource={{
           type: "vector",
-          url: "mapbox://joolzt.c5ulw4oz",
+          url: "mapbox://joolzt.councils-2026",
         }}
         id="councils"
       />
@@ -361,14 +361,14 @@ const MapLandDataLayers = () => {
         id="district_borough_unitary_regi-bquzqt-fill"
         type="fill"
         sourceId="councils"
-        sourceLayer="district_borough_unitary_regi-bquzqt"
+        sourceLayer="councils"
         paint={{ "fill-opacity": 0 }}
       />
       <Layer
         id="district_borough_unitary_regi-bquzqt"
         type="line"
         sourceId="councils"
-        sourceLayer="district_borough_unitary_regi-bquzqt"
+        sourceLayer="councils"
         minZoom={6}
         layout={{
           visibility: "visible",
