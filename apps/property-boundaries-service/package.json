@@ -27,8 +27,6 @@
     "@types/qs": "^6.9.18",
     "@types/sinon": "^17.0.3",
     "@types/stats-lite": "^2.2.2",
-    "@types/stream-chain": "^2.0.4",
-    "@types/stream-json": "^1.7.7",
     "@types/unzip-stream": "^0.3.4",
     "@types/uuid": "^9.0.8",
     "chai": "^4.3.4",
@@ -71,8 +69,6 @@
     "sequelize": "^6.37.4",
     "sequelize-cli": "^6.6.2",
     "stats-lite": "^2.2.0",
-    "stream-chain": "^2.2.5",
-    "stream-json": "^1.8.0",
     "tough-cookie": "^5.1.2",
     "unzip-stream": "^0.3.1"
   }
