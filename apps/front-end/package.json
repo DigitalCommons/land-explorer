@@ -13,7 +13,7 @@
     "@gocardless/react-dropin": "^0.3.0",
     "@hookform/resolvers": "^5.5.7",
     "@mapbox/mapbox-gl-draw": "1.4.3",
-    "@mapbox/mapbox-gl-draw-static-mode": "^1.0.1",    
+    "@mapbox/mapbox-gl-draw-static-mode": "^1.0.1",
     "@mapbox/search-js-core": "^1.5.1",
     "@redux-devtools/extension": "^3.3.0",
     "@tailwindcss/vite": "^4.3.3",
@@ -78,6 +78,6 @@
     "@vitejs/plugin-react": "^4",
     "sass": "^1.72.0",
     "typescript": "^5.9.3",
-    "vite": "^6"
+    "vite": "^6.4.5"
   }
 }
