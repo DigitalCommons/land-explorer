@@ -386,7 +386,7 @@ const MapLandDataLayers = () => {
       <Source
         tileJsonSource={{
           type: "vector",
-          url: "mapbox://joolzt.6kicmrlr,joolzt.b1kdveqs",
+          url: "mapbox://joolzt.london-2026,joolzt.scotland-wales-2026",
         }}
         id="devolved-composite"
       />
@@ -394,14 +394,14 @@ const MapLandDataLayers = () => {
         id="greater_london_const_region-aplvbp-fill"
         type="fill"
         sourceId="devolved-composite"
-        sourceLayer="greater_london_const_region-aplvbp"
+        sourceLayer="london"
         paint={{ "fill-opacity": 0 }}
       />
       <Layer
         id="greater_london_const_region-aplvbp"
         type="line"
         sourceId="devolved-composite"
-        sourceLayer="greater_london_const_region-aplvbp"
+        sourceLayer="london"
         minZoom={6}
         layout={{
           visibility: "visible",
@@ -417,14 +417,14 @@ const MapLandDataLayers = () => {
         id="scotland_and_wales-8wahad-fill"
         type="fill"
         sourceId="devolved-composite"
-        sourceLayer="scotland_and_wales-8wahad"
+        sourceLayer="scotland_wales"
         paint={{ "fill-opacity": 0 }}
       />
       <Layer
         id="scotland_and_wales-8wahad"
         type="line"
         sourceId="devolved-composite"
-        sourceLayer="scotland_and_wales-8wahad"
+        sourceLayer="scotland_wales"
         minZoom={6}
         layout={{
           visibility: "visible",
