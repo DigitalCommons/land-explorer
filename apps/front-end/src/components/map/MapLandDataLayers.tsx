@@ -439,7 +439,7 @@ const MapLandDataLayers = () => {
       <Source
         tileJsonSource={{
           type: "vector",
-          url: "mapbox://joolzt.cq0hagq5,joolzt.dj4c79tf,joolzt.0bha665k,joolzt.b68bzxbu",
+          url: "mapbox://joolzt.parishes-2026",
         }}
         id="parishes-composite"
       />
@@ -447,80 +447,14 @@ const MapLandDataLayers = () => {
         id="parish_1-bcfcla-fill"
         type="fill"
         sourceId="parishes-composite"
-        sourceLayer="parish_1-bcfcla"
+        sourceLayer="parishes"
         paint={{ "fill-opacity": 0 }}
       />
       <Layer
         id="parish_1-bcfcla"
         type="line"
         sourceId="parishes-composite"
-        sourceLayer="parish_1-bcfcla"
-        minZoom={9}
-        layout={{
-          visibility: "visible",
-        }}
-        paint={{
-          "line-color": "hsla(280, 60%, 70%, 0.4)",
-          "line-width": 3,
-          "line-opacity": landDataLayers.indexOf("parish") !== -1 ? 1 : 0,
-        }}
-      />
-      <Layer
-        id="parish_2-c6mbmy-fill"
-        type="fill"
-        sourceId="parishes-composite"
-        sourceLayer="parish_2-c6mbmy"
-        paint={{ "fill-opacity": 0 }}
-      />
-      <Layer
-        id="parish_2-c6mbmy"
-        type="line"
-        sourceId="parishes-composite"
-        sourceLayer="parish_2-c6mbmy"
-        minZoom={9}
-        layout={{
-          visibility: "visible",
-        }}
-        paint={{
-          "line-color": "hsla(280, 60%, 70%, 0.4)",
-          "line-width": 3,
-          "line-opacity": landDataLayers.indexOf("parish") !== -1 ? 1 : 0,
-        }}
-      />
-      <Layer
-        id="parish_3-chtvqw-fill"
-        type="fill"
-        sourceId="parishes-composite"
-        sourceLayer="parish_3-chtvqw"
-        paint={{ "fill-opacity": 0 }}
-      />
-      <Layer
-        id="parish_3-chtvqw"
-        type="line"
-        sourceId="parishes-composite"
-        sourceLayer="parish_3-chtvqw"
-        minZoom={9}
-        layout={{
-          visibility: "visible",
-        }}
-        paint={{
-          "line-color": "hsla(280, 60%, 70%, 0.4)",
-          "line-width": 3,
-          "line-opacity": landDataLayers.indexOf("parish") !== -1 ? 1 : 0,
-        }}
-      />
-      <Layer
-        id="parish_4-cwfy3j-fill"
-        type="fill"
-        sourceId="parishes-composite"
-        sourceLayer="parish_4-cwfy3j"
-        paint={{ "fill-opacity": 0 }}
-      />
-      <Layer
-        id="parish_4-cwfy3j"
-        type="line"
-        sourceId="parishes-composite"
-        sourceLayer="parish_4-cwfy3j"
+        sourceLayer="parishes"
         minZoom={9}
         layout={{
           visibility: "visible",
