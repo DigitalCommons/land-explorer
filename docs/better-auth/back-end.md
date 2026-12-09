@@ -56,18 +56,6 @@ A custom `betterauth` scheme replaces the bearer-token `simple` strategy and bec
 
 Route handlers still read `request.auth.credentials.user_id`, so they don't change.
 
-### Legacy routes
-
-`userAuthRoutes()` in `routes/user.ts` returns `legacyUserAuthRoutes` only when the flag is off:
-
-- `POST /api/user/register`
-- `POST /api/user/password-reset`
-- `POST /api/token`
-- `POST /api/user/email`
-- `POST /api/user/password`
-
-The rest of `userRoutes` (details, feedback, consent and so on) is the same either way. So is `userOrgRoutes` (`routes/userOrganisation.ts`), which saves organisation details from the settings modal, see [Account settings](account-settings.md#organisation-details).
-
 ## Websockets: `src/websockets/server.ts`
 
 Authentication is now `io.use` middleware, so a bad connection is refused before `connection` fires. With the flag on, it reads the cookie from the handshake and looks up the session the same way as the Hapi strategy. A missing session or `appUserId` gets `next(new Error("unauthorized"))`.

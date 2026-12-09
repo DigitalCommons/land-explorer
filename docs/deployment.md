@@ -23,10 +23,8 @@ Then set FRONT_END_HOSTNAME= the front-end domain (bakes into the FE image at bu
 
 -   MYSQL_ROOT_PASSWORD - generate with `openssl rand -hex 32`
 -   MEILI_MASTER_KEY - generate as above
--   TOKEN_KEY - generate as above
 -   BOUNDARY_SERVICE_SECRET - generate as above (shared between BE and PBS)
 -   FRONT_END_HOSTNAME - where the FE is served - app.landexplorer.coop for example
--   TOKEN_EXPIRY_DAYS - 365 by default
 -   CORS_ORIGIN - https://app.landexplorer.coop
 -   SEED_DEMO_DATA - true - be-migrate runs the demo seeds to get some test data in - see apps/back-end/seeders - the default user is test-lx@digitalcommons.coop and password is testingtesting123
 -   VITE_OS_KEY, VITE_GEOCODER_TOKEN, VITE_MAPBOX_TOKEN - required for various map features, each is an API key requiring an account or subscription - see [api-keys.md](api-keys.md), `VITE_*` keys are public in the built front-end so must be domain-restricted

@@ -99,8 +99,6 @@ services:
       DATABASE_USER: root
       DATABASE_PASSWORD: devroot
       DATABASE_NAME: land_explorer
-      TOKEN_KEY: dev-token-key-not-for-production
-      TOKEN_EXPIRY_DAYS: "365"
       BOUNDARY_SERVICE_URL: http://pbs:4000
       BOUNDARY_SERVICE_SECRET: devsecret
       BETTER_AUTH_SECRET: dev-better-auth-key-only-not-a-secret
