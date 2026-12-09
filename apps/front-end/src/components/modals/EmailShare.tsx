@@ -30,7 +30,7 @@ const EmailShare = () => {
   const currentMapId = useAppSelector((state) => state.mapMeta.currentMapId);
   const modalOpen = useAppSelector((state) => state.modal.emailShare.open);
   const usersSharedWith =
-    myMaps.find((map: any) => map.eid === currentMapId)?.sharedWith ?? [];
+    myMaps.find((map) => map.eid === currentMapId)?.sharedWith ?? [];
 
   const [input, setInput] = useState("");
   const [usersToShareWith, setUsersToShareWith] = useState(usersSharedWith);
@@ -61,7 +61,7 @@ const EmailShare = () => {
 
   const removeEmail = (email: string) => {
     setUsersToShareWith(
-      usersToShareWith.filter((user: any) => user.email !== email)
+      usersToShareWith.filter((user) => user.email !== email)
     );
   };
 
@@ -70,7 +70,7 @@ const EmailShare = () => {
     if (emailRegexp.test(input)) {
       // Remove user if already shared, to avoid duplication
       const newUsers = usersToShareWith.filter(
-        (user: any) => user.email.toLowerCase() !== input.toLowerCase()
+        (user) => user.email.toLowerCase() !== input.toLowerCase()
       );
       newUsers.push({ email: input, access: selectedAccess });
       setUsersToShareWith(newUsers);
@@ -101,7 +101,7 @@ const EmailShare = () => {
       await dispatch(postRequest(`/api/user/map/share/sync`, shareData));
 
       // closeModal();
-      dispatch(getMyMaps() as any);
+      dispatch(getMyMaps());
     } catch (err) {
       console.error("share error", err);
     }
@@ -162,7 +162,7 @@ const EmailShare = () => {
             usersToShareWith.length > 0 ? "populated" : ""
           }`}
         >
-          {usersToShareWith.map((user: any, index: number) => {
+          {usersToShareWith.map((user, index) => {
             return (
               <PillBadge
                 key={user.email + index}
