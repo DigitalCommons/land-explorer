@@ -5,10 +5,11 @@ import { getRequest, postRequest } from "./RequestActions";
 import { updateReadOnly } from "./ReadOnlyActions";
 import { notifyServerOfCurrentMap } from "./WebSocketActions";
 import type { AppThunk } from "@/store";
+import type { MyMap } from "@/reducers/MyMapsReducer";
 
 export const getMyMaps = (): AppThunk<Promise<void>> => {
   return async (dispatch) => {
-    const myMaps = await dispatch(getRequest("/api/user/maps"));
+    const myMaps = await dispatch(getRequest<MyMap[]>("/api/user/maps"));
     if (myMaps) {
       console.log("Got my maps", myMaps);
       dispatch({ type: "POPULATE_MY_MAPS", payload: myMaps });
@@ -54,7 +55,8 @@ export const reloadCurrentMap = (): AppThunk<Promise<void>> => {
   };
 };
 
-const getMapData = (mapId: number): AppThunk<Promise<any>> => {
+/** Saved map data is opaque - LOAD_MAP reducers type the parts they use */
+const getMapData = (mapId: number): AppThunk<Promise<unknown>> => {
   return async (dispatch) => {
     const mapData = await dispatch(getRequest(`/api/user/map/${mapId}`));
     if (mapData) {
@@ -381,7 +383,7 @@ export const clearSearchMarker = (): AppThunk => {
  */
 const saveMapRequest = (
   endpoint: string,
-  body: any,
+  body: unknown,
 ): AppThunk<Promise<boolean>> => {
   return async (dispatch, getState) => {
     const currentSaveError = getState().mapMeta.saveError;

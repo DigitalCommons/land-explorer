@@ -5,6 +5,7 @@ import {
   PolygonGeom,
   Property,
   PropertyDisplayType,
+  RelatedProperties,
 } from "@/reducers/LandOwnershipReducer";
 import { LEFT_PANE_TRAY } from "@/reducers/LeftPaneReducer";
 import type { AppThunk } from "@/store";
@@ -38,7 +39,7 @@ export const fetchPropertiesInBox = (
 
     const properties = propertiesType
       ? await dispatch(
-          getRequest(
+          getRequest<{ [titleNo: string]: Property }>(
             `/api/ownership?sw_lng=${sw_lng}&sw_lat=${sw_lat}&ne_lng=${ne_lng}&ne_lat=${ne_lat}&type=${propertiesType}`,
           ),
         )
@@ -151,7 +152,7 @@ export const fetchRelatedProperties = (
     dispatch({ type: "FETCH_RELATED_PROPERTIES_LOADING" });
 
     const relatedPropertiesTitleMap = await dispatch(
-      getRequest(
+      getRequest<RelatedProperties>(
         `/api/search?proprietorName=${encodeURIComponent(proprietorName)}`,
         controller.signal,
       ),
@@ -200,8 +201,9 @@ export const fetchPropertyOwnershipByYear = (
       )}`;
     }
 
-    const propertyOwnershipsForYear: ProprietorOwnershipsResponse | null =
-      await dispatch(getRequest(url, controller.signal));
+    const propertyOwnershipsForYear = await dispatch(
+      getRequest<ProprietorOwnershipsResponse>(url, controller.signal),
+    );
 
     // A newer request has superseded this one - let it own the state update.
     if (controller !== latestOwnershipRequestController) {

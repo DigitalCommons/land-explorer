@@ -8,6 +8,14 @@ const DEFAULT_PROPRIETOR_PAGE = 1;
 const DEFAULT_PROPRIETOR_PAGE_SIZE = 10;
 const MAX_SEARCH_TERM_LENGTH = 200;
 
+/** Response of GET /api/proprietors, proxied from the property boundaries service. */
+type ProprietorSearchResponse = {
+  results: ProprietorResult[];
+  totalResults: number;
+  page: number;
+  pageSize: number;
+};
+
 export const setSearchQuery = (query: any) => ({
   type: "SET_SEARCH_QUERY",
   payload: query,
@@ -74,7 +82,7 @@ export const fetchProprietors = (
     dispatch({ type: "FETCH_PROPRIETORS_STARTED" });
 
     const response = await dispatch(
-      getRequest(
+      getRequest<ProprietorSearchResponse>(
         `/api/proprietors?searchTerm=${encodeURIComponent(
           safeQuery,
         )}&page=${page}&pageSize=${effectivePageSize}`,

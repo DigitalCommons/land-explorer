@@ -1,17 +1,30 @@
 import { getRequest, postRequest } from "./RequestActions";
 import { autoSave } from "./MapActions";
 import type { AppThunk } from "@/store";
+import type { DataGroup } from "@/reducers/DataGroupsReducer";
+
+/** A user group, returned by GET /api/user/datagroups, data groups nested. */
+type UserGroupResponse = {
+  id: number;
+  name: string;
+  access: number;
+  dataGroups: (Omit<DataGroup, "id" | "userGroupId" | "access"> & {
+    iddata_groups: number;
+  })[];
+};
 
 export const loadDataGroups = (): AppThunk<Promise<void>> => {
   return async (dispatch) => {
-    const userGroupsData = await dispatch(getRequest("/api/user/datagroups"));
+    const userGroupsData = await dispatch(
+      getRequest<UserGroupResponse[]>("/api/user/datagroups"),
+    );
     if (userGroupsData === null) {
       return;
     }
 
-    const mergedDataGroups: any[] = [];
-    userGroupsData.forEach((userGroup: any) => {
-      userGroup.dataGroups.forEach((dataGroup: any) => {
+    const mergedDataGroups: DataGroup[] = [];
+    userGroupsData.forEach((userGroup) => {
+      userGroup.dataGroups.forEach((dataGroup) => {
         const { iddata_groups, ...dataGroupData } = dataGroup;
         mergedDataGroups.push({
           ...dataGroupData,
@@ -26,7 +39,7 @@ export const loadDataGroups = (): AppThunk<Promise<void>> => {
       payload: mergedDataGroups,
     });
 
-    const userGroupTitlesAndIDs = userGroupsData.map((userGroup: any) => ({
+    const userGroupTitlesAndIDs = userGroupsData.map((userGroup) => ({
       title: userGroup.name,
       id: userGroup.id,
     }));
