@@ -2,6 +2,7 @@ import { getRequest, postRequest } from "./RequestActions";
 import { autoSave } from "./MapActions";
 import type { AppThunk } from "@/store";
 import type { DataGroup } from "@/reducers/DataGroupsReducer";
+import type { SavedObjectData } from "../types";
 
 /** A user group, returned by GET /api/user/datagroups, data groups nested. */
 type UserGroupResponse = {
@@ -63,7 +64,7 @@ export const toggleDataGroup = (dataGroupId: number): AppThunk<Promise<boolean>>
 /** Save the object data to a specified data group. Return false iff failed to save to backend. */
 export const saveObjectToDataGroup = (
   type: string,
-  data: any,
+  data: SavedObjectData,
   dataGroupId: number,
 ): AppThunk<Promise<boolean>> => {
   return async (dispatch) => {

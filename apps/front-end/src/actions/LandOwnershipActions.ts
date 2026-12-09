@@ -2,6 +2,7 @@ import { getRequest } from "./RequestActions";
 import { autoSave } from "./MapActions";
 import { Polygon } from "geojson";
 import {
+  HighlightedProperties,
   PolygonGeom,
   Property,
   PropertyDisplayType,
@@ -52,7 +53,9 @@ export const fetchPropertiesInBox = (
   };
 };
 
-export const highlightProperties = (properties: any): AppThunk => {
+export const highlightProperties = (
+  properties: HighlightedProperties,
+): AppThunk => {
   return (dispatch) => {
     dispatch({
       type: "HIGHLIGHT_PROPERTIES",

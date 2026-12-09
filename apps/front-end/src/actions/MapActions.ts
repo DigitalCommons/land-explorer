@@ -6,6 +6,7 @@ import { updateReadOnly } from "./ReadOnlyActions";
 import { notifyServerOfCurrentMap } from "./WebSocketActions";
 import type { AppThunk } from "@/store";
 import type { MyMap } from "@/reducers/MyMapsReducer";
+import type { SavedObjectData } from "../types";
 
 export const getMyMaps = (): AppThunk<Promise<void>> => {
   return async (dispatch) => {
@@ -225,7 +226,7 @@ export const autoSave = (): AppThunk<Promise<boolean>> => {
 /** Save the object data to a specified map. Return false iff failed to save to backend. */
 export const saveObjectToMap = (
   type: string,
-  data: any,
+  data: SavedObjectData,
   mapId: number,
 ): AppThunk<Promise<boolean>> => {
   return async (dispatch, getState) => {
