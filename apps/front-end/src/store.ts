@@ -14,16 +14,18 @@ console.log("dev mode: ", constants.DEV_MODE);
 // displaying the whole list and using excessive memory
 const LONG_LIST_THRESHOLD = 100;
 
-const actionSanitizer = <A extends Action<any>>(action: A): A => {
+const actionSanitizer = <A extends Action>(action: A): A => {
   switch (action.type) {
     case "CLEAR_HIGHLIGHTED_PROPERTIES":
-      return action.payload && action.payload.length > LONG_LIST_THRESHOLD
+      return Array.isArray(action.payload) &&
+        action.payload.length > LONG_LIST_THRESHOLD
         ? { ...action, payload: "<<LONG_LIST>>" }
         : action;
     case "FETCH_RELATED_PROPERTIES_SUCCESS":
     case "SET_VISIBLE_PROPERTIES":
     case "HIGHLIGHT_PROPERTIES":
-      return action.payload &&
+      return typeof action.payload === "object" &&
+        action.payload !== null &&
         Object.keys(action.payload).length > LONG_LIST_THRESHOLD
         ? { ...action, payload: "<<LARGE_MAP>>" }
         : action;
@@ -32,13 +34,15 @@ const actionSanitizer = <A extends Action<any>>(action: A): A => {
   }
 };
 
-const stateSanitizer = (state: any) => {
+const stateSanitizer = (state: ReturnType<typeof rootReducer>) => {
   const highlightedProperties =
-    state.landOwnership.highlightedProperties.length > LONG_LIST_THRESHOLD
+    Object.keys(state.landOwnership.highlightedProperties).length >
+    LONG_LIST_THRESHOLD
       ? "<<LONG_LIST>>"
       : state.landOwnership.highlightedProperties;
   const relatedProperties =
-    state.landOwnership.relatedProperties.length > LONG_LIST_THRESHOLD
+    Object.keys(state.landOwnership.relatedProperties).length >
+    LONG_LIST_THRESHOLD
       ? "<<LONG_LIST>>"
       : state.landOwnership.relatedProperties;
 
@@ -56,7 +60,9 @@ const composeEnhancers =
   constants.DEV_MODE && window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
     ? composeWithDevTools({
         actionSanitizer,
-        stateSanitizer,
+        // Devtools types the sanitizer as an identity function over an unknown state, but it
+        // is only ever handed this store's state
+        stateSanitizer: stateSanitizer as <S>(state: S) => S,
       })
     : compose;
 
