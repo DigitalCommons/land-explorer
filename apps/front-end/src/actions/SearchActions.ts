@@ -3,6 +3,7 @@ import { getRequest } from "./RequestActions";
 import { fetchRelatedProperties } from "./LandOwnershipActions";
 import { ProprietorResult } from "../types";
 import { LEFT_PANE_TRAY } from "../reducers/LeftPaneReducer";
+import type { SearchFilter } from "../reducers/SearchReducer";
 
 const DEFAULT_PROPRIETOR_PAGE = 1;
 const DEFAULT_PROPRIETOR_PAGE_SIZE = 10;
@@ -16,23 +17,23 @@ type ProprietorSearchResponse = {
   pageSize: number;
 };
 
-export const setSearchQuery = (query: any) => ({
+export const setSearchQuery = (query: string) => ({
   type: "SET_SEARCH_QUERY",
   payload: query,
 });
 
-export const setDropdownOpen = (isOpen: any) => ({
+export const setDropdownOpen = (isOpen: boolean) => ({
   type: "SET_DROPDOWN_OPEN",
   payload: isOpen,
 });
 
-export const setSearchFilter = (filter = null) => ({
+export const setSearchFilter = (filter: SearchFilter | null = null) => ({
   type: "SET_SEARCH_FILTER",
   payload: filter,
 });
 
 export const toggleSearchFilter =
-  (filter: any): AppThunk =>
+  (filter: SearchFilter): AppThunk =>
   (dispatch, getState) => {
     const { search } = getState();
     const newFilter = search?.activeFilter === filter ? null : filter;
@@ -56,13 +57,12 @@ export const resetSearchState = () => ({
 });
 
 export const fetchProprietors = (
-  query: any,
+  query: string,
   page = DEFAULT_PROPRIETOR_PAGE,
   pageSize?: number,
 ): AppThunk<Promise<void>> => {
   return async (dispatch, getState) => {
-    const rawQuery = query ?? "";
-    const trimmedQuery = rawQuery.trim();
+    const trimmedQuery = query.trim();
 
     if (!trimmedQuery) {
       dispatch(clearSearchResults());
@@ -116,7 +116,7 @@ export const fetchProprietors = (
 };
 
 export const fetchProprietorPage =
-  (page: any): AppThunk =>
+  (page: number): AppThunk =>
   (dispatch, getState) => {
     const { search } = getState();
 
