@@ -76,7 +76,7 @@ You can add `-d` to run in the background as well and use `docker logs` to inspe
 
 There are two kinds of config:
 
-- dev throwaways - inlined in docker-compose.local.yml (DB host/user/password, dev `TOKEN_KEY`, `devsecret`). Nothing to do.
+- dev throwaways - inlined in docker-compose.local.yml (DB host/user/password, `devsecret`). Nothing to do.
 - real secrets - in `docker.env` (download from Bitwarden, see `docker.env.example`). The back-end and PBS load it at runtime via `env_file:`; the front-end map keys are build args fed by `--env-file docker.env`. Without keys the app and login work but the map won't render and emails won't send.
 
 `.env.example` in each repo is the reference list of every variable and is what you copy to `.env` for *native* (non-Docker) dev - it is not read by the containers.

@@ -1,7 +1,5 @@
 # Better Auth: back end
 
-How the back end uses Better Auth when `FEATURE_USE_BETTERAUTH=true`. For env vars and the tables, see the [overview](overview.md).
-
 ## Config: `src/utils/auth.ts`
 
 `auth` is the Better Auth instance. It has its own `mysql2` pool, separate from Sequelize.
@@ -57,18 +55,6 @@ A custom `betterauth` scheme replaces the bearer-token `simple` strategy and bec
 3. Otherwise, authenticate with `credentials: { user_id: appUserId }`.
 
 Route handlers still read `request.auth.credentials.user_id`, so they don't change.
-
-### Legacy routes
-
-`userAuthRoutes()` in `routes/user.ts` returns `legacyUserAuthRoutes` only when the flag is off:
-
-- `POST /api/user/register`
-- `POST /api/user/password-reset`
-- `POST /api/token`
-- `POST /api/user/email`
-- `POST /api/user/password`
-
-The rest of `userRoutes` (details, feedback, consent and so on) is the same either way. So is `userOrgRoutes` (`routes/userOrganisation.ts`), which saves organisation details from the settings modal, see [Account settings](account-settings.md#organisation-details).
 
 ## Websockets: `src/websockets/server.ts`
 
