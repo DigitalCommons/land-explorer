@@ -10,7 +10,7 @@ Source files are backed up on the storage box under `mapbox-layer-sources`.
 |---|---|---|---|---|---|---|---|
 | Agricultural Land Classification | joolzt.ay7acj73 | Provisional_Agricultural_Land-ab795l | 2018-05-17 | Natural England | | | |
 | Soils | joolzt.9edhyytu | NATIONAL_FOREST_ESTATE_SOIL_G-18j2ga | 2018-05-17 | Forestry Commission | | | |
-| Greenbelt | joolzt.75llshed | Local_Authority_Greenbelt_bou-9r44t6 | 2018-05-30 | planning.data.gov.uk | | | |
+| Greenbelt | joolzt.greenbelt-2026 | greenbelt | 2026-12-09 | planning.data.gov.uk | https://www.planning.data.gov.uk/dataset/green-belt | 2026-12-09 | OGL v3.0 |
 | Brownfield | joolzt.4i2tzpgj | NCC_Brownfield_Sites | 2018-05-30 | planning.data.gov.uk | | | |
 | Wards (and unitary electoral divisions) | joolzt.wards-2026 | wards | 2026-12-02 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Counties | joolzt.county-2026 | county | 2026-12-01 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
