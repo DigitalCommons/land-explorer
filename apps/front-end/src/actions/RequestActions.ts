@@ -1,6 +1,6 @@
 import axios from "axios";
 import constants from "../constants";
-import { RootState } from "@/store";
+import type { AppThunk } from "@/store";
 
 /**
  * Make a GET request to the given API endpoint.
@@ -11,8 +11,11 @@ import { RootState } from "@/store";
  * @param {AbortSignal} [signal] optional signal to cancel the request
  * @returns {Promise<any>} the resulting data, or null if the request failed or was cancelled
  */
-export const getRequest = (endpoint: string, signal?: AbortSignal) => {
-  return async (dispatch: any, getState: () => RootState) => {
+export const getRequest = (
+  endpoint: string,
+  signal?: AbortSignal,
+): AppThunk<Promise<any>> => {
+  return async (_dispatch, getState) => {
     try {
       const { sessionId } = getState().user;
       const response = await axios.get(`${constants.ROOT_URL}${endpoint}`, {
@@ -42,8 +45,11 @@ export const getRequest = (endpoint: string, signal?: AbortSignal) => {
  * @param {any} body the data to include in the POST request
  * @returns {Promise<boolean>} whether the request was successful
  */
-export const postRequest = (endpoint: string, body: any) => {
-  return async (dispatch: any) => {
+export const postRequest = (
+  endpoint: string,
+  body: any,
+): AppThunk<Promise<boolean>> => {
+  return async (dispatch) => {
     const data = await dispatch(postRequestWithResponse(endpoint, body));
     return data !== null;
   };
@@ -54,8 +60,11 @@ export const postRequest = (endpoint: string, body: any) => {
  *
  * @returns {Promise<any>} the response data, or null if the request failed
  */
-export const postRequestWithResponse = (endpoint: string, body: any) => {
-  return async (dispatch: any, getState: () => RootState) => {
+export const postRequestWithResponse = (
+  endpoint: string,
+  body: any,
+): AppThunk<Promise<any>> => {
+  return async (_dispatch, getState) => {
     try {
       const { sessionId } = getState().user;
       const response = await axios.post(

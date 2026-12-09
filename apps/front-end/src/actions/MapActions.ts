@@ -4,9 +4,10 @@ import { v4 as uuidv4 } from "uuid";
 import { getRequest, postRequest } from "./RequestActions";
 import { updateReadOnly } from "./ReadOnlyActions";
 import { notifyServerOfCurrentMap } from "./WebSocketActions";
+import type { AppThunk } from "@/store";
 
-export const getMyMaps = () => {
-  return async (dispatch: any) => {
+export const getMyMaps = (): AppThunk<Promise<void>> => {
+  return async (dispatch) => {
     const myMaps = await dispatch(getRequest("/api/user/maps"));
     if (myMaps) {
       console.log("Got my maps", myMaps);
@@ -18,8 +19,8 @@ export const getMyMaps = () => {
 };
 
 /** Get my maps from backend and load the map created most recently */
-export const loadNewestMap = () => {
-  return async (dispatch: any, getState: any) => {
+export const loadNewestMap = (): AppThunk<Promise<void>> => {
+  return async (dispatch, getState) => {
     await dispatch(getMyMaps());
 
     const myMaps = getState().myMaps.maps;
@@ -35,8 +36,8 @@ export const loadNewestMap = () => {
 };
 
 /** Reload the map that is currently open. */
-export const reloadCurrentMap = () => {
-  return async (dispatch: any, getState: any) => {
+export const reloadCurrentMap = (): AppThunk<Promise<void>> => {
+  return async (dispatch, getState) => {
     const mapId = getState().mapMeta.currentMapId;
 
     if (mapId === null) {
@@ -53,8 +54,8 @@ export const reloadCurrentMap = () => {
   };
 };
 
-const getMapData = (mapId: number) => {
-  return async (dispatch: any) => {
+const getMapData = (mapId: number): AppThunk<Promise<any>> => {
+  return async (dispatch) => {
     const mapData = await dispatch(getRequest(`/api/user/map/${mapId}`));
     if (mapData) {
       console.log("Got map data", mapData);
@@ -67,9 +68,13 @@ const getMapData = (mapId: number) => {
 };
 
 /** Open specified map */
-export const openMap = (mapId: number) => {
-  return async (dispatch: any, getState: any) => {
-    const map = getState().myMaps.maps.find((item: any) => item.eid === mapId);
+export const openMap = (mapId: number): AppThunk<Promise<void>> => {
+  return async (dispatch, getState) => {
+    const map = getState().myMaps.maps.find((item) => item.eid === mapId);
+    if (!map) {
+      // This error will be caught by our ErrorBoundary component
+      throw new Error(`Map ${mapId} is not in my maps`);
+    }
     const name = map.name;
     const mapData = await dispatch(getMapData(mapId));
     const isSnapshot = map.isSnapshot;
@@ -115,8 +120,8 @@ export const openMap = (mapId: number) => {
   };
 };
 
-export const deleteMap = (mapId: number) => {
-  return async (dispatch: any, getState: any) => {
+export const deleteMap = (mapId: number): AppThunk<Promise<void>> => {
+  return async (dispatch, getState) => {
     const success = await dispatch(
       postRequest("/api/user/map/delete", { eid: mapId }),
     );
@@ -132,8 +137,8 @@ export const deleteMap = (mapId: number) => {
   };
 };
 
-export const newMap = () => {
-  return (dispatch: any) => {
+export const newMap = (): AppThunk => {
+  return (dispatch) => {
     sessionStorage.removeItem("currentMapId");
     dispatch({
       type: "NEW_MAP",
@@ -163,8 +168,8 @@ export const saveCurrentMap = (
   copy: boolean = false,
   snapshot: boolean = false,
   name: string | undefined = undefined
-) => {
-  return async (dispatch: any, getState: any): Promise<boolean> => {
+): AppThunk<Promise<boolean>> => {
+  return async (dispatch, getState) => {
     const map = getState().map;
     const saveName = copy
       ? `Copy of ${map.name}`
@@ -204,8 +209,8 @@ export const saveCurrentMap = (
  * Save the current map if it is saved, writable, and not locked by another user, otherwise do
  * nothing. Return false iff there is an error when saving.
  */
-export const autoSave = () => {
-  return async (dispatch: any, getState: any) => {
+export const autoSave = (): AppThunk<Promise<boolean>> => {
+  return async (dispatch, getState) => {
     const { currentMapId, writeAccess, lockedByOtherUserInitials } =
       getState().mapMeta;
     if (currentMapId && writeAccess && !lockedByOtherUserInitials) {
@@ -216,8 +221,12 @@ export const autoSave = () => {
 };
 
 /** Save the object data to a specified map. Return false iff failed to save to backend. */
-export const saveObjectToMap = (type: string, data: any, mapId: number) => {
-  return async (dispatch: any, getState: any) => {
+export const saveObjectToMap = (
+  type: string,
+  data: any,
+  mapId: number,
+): AppThunk<Promise<boolean>> => {
+  return async (dispatch, getState) => {
     const copyToCurrentMap = mapId === getState().mapMeta.currentMapId;
 
     if (copyToCurrentMap) {
@@ -250,8 +259,8 @@ export const editMapObjectInfo = (
   uuid: string,
   newName: string,
   newDescription: string,
-) => {
-  return async (dispatch: any, getState: any) => {
+): AppThunk<Promise<boolean>> => {
+  return async (dispatch, getState) => {
     const payload = {
       eid,
       uuid,
@@ -274,8 +283,8 @@ export const editMapObjectInfo = (
   };
 };
 
-export const setLngLat = (lng: number, lat: number) => {
-  return async (dispatch: any, getState: any) => {
+export const setLngLat = (lng: number, lat: number): AppThunk<Promise<void>> => {
+  return async (dispatch, getState) => {
     dispatch({
       type: "SET_LNG_LAT",
       payload: [lng, lat],
@@ -293,8 +302,8 @@ export const setLngLat = (lng: number, lat: number) => {
   };
 };
 
-export const setCurrentLocation = (lng: number, lat: number) => {
-  return (dispatch: any) => {
+export const setCurrentLocation = (lng: number, lat: number): AppThunk => {
+  return (dispatch) => {
     dispatch({
       type: "SET_CURRENT_LOCATION",
       payload: [lng, lat],
@@ -302,8 +311,8 @@ export const setCurrentLocation = (lng: number, lat: number) => {
   };
 };
 
-const saveMapZoom = () => {
-  return async (dispatch: any, getState: any) => {
+const saveMapZoom = (): AppThunk<Promise<void>> => {
+  return async (dispatch, getState) => {
     const { currentMapId, writeAccess } = getState().mapMeta;
 
     // If map is saved and we have write access, save to back-end
@@ -317,22 +326,22 @@ const saveMapZoom = () => {
   };
 };
 
-export const zoomIn = () => {
-  return (dispatch: any) => {
+export const zoomIn = (): AppThunk => {
+  return (dispatch) => {
     dispatch({ type: "ZOOM_IN" });
     dispatch(saveMapZoom());
   };
 };
 
-export const zoomOut = () => {
-  return (dispatch: any) => {
+export const zoomOut = (): AppThunk => {
+  return (dispatch) => {
     dispatch({ type: "ZOOM_OUT" });
     dispatch(saveMapZoom());
   };
 };
 
-export const setZoom = (zoom: [number]) => {
-  return (dispatch: any) => {
+export const setZoom = (zoom: [number]): AppThunk => {
+  return (dispatch) => {
     dispatch({
       type: "SET_ZOOM",
       payload: zoom,
@@ -341,14 +350,14 @@ export const setZoom = (zoom: [number]) => {
   };
 };
 
-export const setZooming = (zooming: boolean) => {
-  return (dispatch: any) => {
+export const setZooming = (zooming: boolean): AppThunk => {
+  return (dispatch) => {
     dispatch({ type: "SET_ZOOMING", payload: zooming });
   };
 };
 
-export const setSearchMarker = (lng: number, lat: number) => {
-  return (dispatch: any) => {
+export const setSearchMarker = (lng: number, lat: number): AppThunk => {
+  return (dispatch) => {
     dispatch({
       type: "SET_SEARCH_MARKER",
       payload: [lng, lat],
@@ -356,8 +365,8 @@ export const setSearchMarker = (lng: number, lat: number) => {
   };
 };
 
-export const clearSearchMarker = () => {
-  return (dispatch: any) => {
+export const clearSearchMarker = (): AppThunk => {
+  return (dispatch) => {
     dispatch({ type: "CLEAR_SEARCH_MARKER" });
   };
 };
@@ -370,8 +379,11 @@ export const clearSearchMarker = () => {
  * @param body the data to include in the POST request
  * @returns whether the save was successful
  */
-const saveMapRequest = (endpoint: string, body: any) => {
-  return async (dispatch: any, getState: any): Promise<boolean> => {
+const saveMapRequest = (
+  endpoint: string,
+  body: any,
+): AppThunk<Promise<boolean>> => {
+  return async (dispatch, getState) => {
     const currentSaveError = getState().mapMeta.saveError;
     dispatch({ type: "MAP_SAVING" });
 

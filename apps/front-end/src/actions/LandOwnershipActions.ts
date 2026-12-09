@@ -7,6 +7,7 @@ import {
   PropertyDisplayType,
 } from "@/reducers/LandOwnershipReducer";
 import { LEFT_PANE_TRAY } from "@/reducers/LeftPaneReducer";
+import type { AppThunk } from "@/store";
 
 type OwnershipPolygon = { polyId: number; geom: unknown };
 
@@ -29,8 +30,8 @@ export const fetchPropertiesInBox = (
   sw_lat: number,
   ne_lng: number,
   ne_lat: number,
-) => {
-  return async (dispatch: any, getState: any) => {
+): AppThunk<Promise<void>> => {
+  return async (dispatch, getState) => {
     dispatch({ type: "SET_LOADING_PROPERTIES", payload: true });
 
     const propertiesType = getState().landOwnership.activeDisplay;
@@ -50,8 +51,8 @@ export const fetchPropertiesInBox = (
   };
 };
 
-export const highlightProperties = (properties: any) => {
-  return (dispatch: any) => {
+export const highlightProperties = (properties: any): AppThunk => {
+  return (dispatch) => {
     dispatch({
       type: "HIGHLIGHT_PROPERTIES",
       payload: properties,
@@ -59,8 +60,10 @@ export const highlightProperties = (properties: any) => {
   };
 };
 
-export const clearHighlightedProperties = (propertyTitleNos: string[]) => {
-  return (dispatch: any) => {
+export const clearHighlightedProperties = (
+  propertyTitleNos: string[],
+): AppThunk => {
+  return (dispatch) => {
     dispatch({
       type: "CLEAR_HIGHLIGHTED_PROPERTIES",
       payload: propertyTitleNos,
@@ -68,16 +71,16 @@ export const clearHighlightedProperties = (propertyTitleNos: string[]) => {
   };
 };
 
-export const clearAllHighlightedProperties = () => {
-  return (dispatch: any) => {
+export const clearAllHighlightedProperties = (): AppThunk => {
+  return (dispatch) => {
     dispatch({
       type: "CLEAR_ALL_HIGHLIGHTED_PROPERTIES",
     });
   };
 };
 
-export const setActiveProperty = (titleNo: string) => {
-  return (dispatch: any, getState: any) => {
+export const setActiveProperty = (titleNo: string): AppThunk => {
+  return (dispatch, getState) => {
     // First clear the active property to trigger scroll to the property, even if it was already
     // active
     dispatch({
@@ -116,8 +119,8 @@ export const fetchPropertyOwnerships = (
   selectedYear: number,
   currentYear: number,
   proprietorName: string,
-) => {
-  return async (dispatch: any) => {
+): AppThunk<Promise<void>> => {
+  return async (dispatch) => {
     if (selectedYear === currentYear) {
       dispatch(fetchRelatedProperties(proprietorName));
     } else {
@@ -127,8 +130,10 @@ export const fetchPropertyOwnerships = (
 };
 
 // This method fetches related properties for the current year
-export const fetchRelatedProperties = (proprietorName: string) => {
-  return async (dispatch: any) => {
+export const fetchRelatedProperties = (
+  proprietorName: string,
+): AppThunk<Promise<void>> => {
+  return async (dispatch) => {
     const controller = startOwnershipRequest();
 
     dispatch({
@@ -175,8 +180,8 @@ export const fetchPropertyOwnershipByYear = (
   year: number,
   proprietorName: string,
   companyRegNum?: string,
-) => {
-  return async (dispatch: any) => {
+): AppThunk<Promise<void>> => {
+  return async (dispatch) => {
     const controller = startOwnershipRequest();
 
     // A prior search may have left polygons on the map for a different proprietor or year - clear
@@ -242,8 +247,10 @@ export const fetchPropertyOwnershipByYear = (
   };
 };
 
-export const togglePropertyDisplay = (type: PropertyDisplayType) => {
-  return (dispatch: any) => {
+export const togglePropertyDisplay = (
+  type: PropertyDisplayType,
+): AppThunk<Promise<boolean>> => {
+  return (dispatch) => {
     dispatch({ type: "TOGGLE_PROPERTY_DISPLAY", payload: type });
     return dispatch(autoSave());
   };

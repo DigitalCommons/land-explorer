@@ -1,8 +1,9 @@
+import type { AppThunk } from '@/store';
 import { autoSave } from './MapActions';
 import { updateReadOnly } from './ReadOnlyActions';
 
-export const setOnline = () => {
-    return (dispatch: any) => {
+export const setOnline = (): AppThunk => {
+    return (dispatch) => {
         dispatch({ type: 'ONLINE' });
         dispatch(updateReadOnly());
         // Save any unsaved changes
@@ -10,8 +11,8 @@ export const setOnline = () => {
     }
 }
 
-export const setOffline = () => {
-    return (dispatch: any) => {
+export const setOffline = (): AppThunk => {
+    return (dispatch) => {
         dispatch({ type: 'OFFLINE' });
         dispatch(updateReadOnly());
     }

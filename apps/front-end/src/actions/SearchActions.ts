@@ -1,3 +1,4 @@
+import type { AppThunk } from "@/store";
 import { getRequest } from "./RequestActions";
 import { fetchRelatedProperties } from "./LandOwnershipActions";
 import { ProprietorResult } from "../types";
@@ -23,7 +24,8 @@ export const setSearchFilter = (filter = null) => ({
 });
 
 export const toggleSearchFilter =
-  (filter: any) => (dispatch: any, getState: any) => {
+  (filter: any): AppThunk =>
+  (dispatch, getState) => {
     const { search } = getState();
     const newFilter = search?.activeFilter === filter ? null : filter;
     dispatch(setSearchFilter(newFilter));
@@ -49,8 +51,8 @@ export const fetchProprietors = (
   query: any,
   page = DEFAULT_PROPRIETOR_PAGE,
   pageSize?: number,
-) => {
-  return async (dispatch: any, getState: any) => {
+): AppThunk<Promise<void>> => {
+  return async (dispatch, getState) => {
     const rawQuery = query ?? "";
     const trimmedQuery = rawQuery.trim();
 
@@ -106,7 +108,8 @@ export const fetchProprietors = (
 };
 
 export const fetchProprietorPage =
-  (page: any) => (dispatch: any, getState: any) => {
+  (page: any): AppThunk =>
+  (dispatch, getState) => {
     const { search } = getState();
 
     if (search?.activeFilter !== "proprietor") return;
@@ -120,7 +123,8 @@ export const fetchProprietorPage =
   };
 
 export const selectProprietorResult =
-  (proprietor: ProprietorResult) => async (dispatch: any) => {
+  (proprietor: ProprietorResult): AppThunk<Promise<void>> =>
+  async (dispatch) => {
     const proprietorName = proprietor?.proprietorName || "";
 
     if (!proprietorName) return;

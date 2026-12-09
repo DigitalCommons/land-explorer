@@ -1,8 +1,9 @@
 import { getRequest, postRequest } from "./RequestActions";
 import { autoSave } from "./MapActions";
+import type { AppThunk } from "@/store";
 
-export const loadDataGroups = () => {
-  return async (dispatch: any) => {
+export const loadDataGroups = (): AppThunk<Promise<void>> => {
+  return async (dispatch) => {
     const userGroupsData = await dispatch(getRequest("/api/user/datagroups"));
     if (userGroupsData === null) {
       return;
@@ -36,8 +37,8 @@ export const loadDataGroups = () => {
   };
 };
 
-export const toggleDataGroup = (dataGroupId: number) => {
-  return (dispatch: any) => {
+export const toggleDataGroup = (dataGroupId: number): AppThunk<Promise<boolean>> => {
+  return (dispatch) => {
     dispatch({
       type: "TOGGLE_DATA_GROUP",
       payload: dataGroupId,
@@ -47,8 +48,12 @@ export const toggleDataGroup = (dataGroupId: number) => {
 };
 
 /** Save the object data to a specified data group. Return false iff failed to save to backend. */
-export const saveObjectToDataGroup = (type: string, data: any, dataGroupId: number) => {
-  return async (dispatch: any) => {
+export const saveObjectToDataGroup = (
+  type: string,
+  data: any,
+  dataGroupId: number,
+): AppThunk<Promise<boolean>> => {
+  return async (dispatch) => {
     const body = {
       object: data,
       dataGroupId,
@@ -73,8 +78,8 @@ export const editDataGroupObjectInfo = (
   uuid: string,
   newName: string,
   newDescription: string
-) => {
-  return async (dispatch: any) => {
+): AppThunk<Promise<boolean>> => {
+  return async (dispatch) => {
     const body = {
       dataGroupId,
       uuid,
