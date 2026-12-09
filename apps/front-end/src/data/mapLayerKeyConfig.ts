@@ -1,4 +1,15 @@
-const layers = {
+/** A key swatch: a plain colour, or separate fill and border colours. */
+export type KeyColour =
+  | string
+  | { fill: string; border: string; borderStyle?: string };
+
+export type LayerKeyConfig = {
+  name: string;
+  data: Record<string, KeyColour>;
+  hasBorder?: boolean;
+};
+
+const layers: Record<string, LayerKeyConfig> = {
   "provisional-agricultural-land-ab795l": {
     name: "Agricultural land classification",
     data: {
