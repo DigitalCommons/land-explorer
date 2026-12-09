@@ -1,9 +1,10 @@
 import { useAppDispatch, useAppSelector } from '@/hooks/react-redux';
 import convert from 'convert-units';
 import iconChevron from '../../assets/img/icon-chevron.svg';
+import type { Drawing } from '@/reducers/DrawingsReducer';
 
 /** Component for displaying a drawn polygon or line in the Left pane info section */
-const DrawingSection = ({ drawing }: { drawing: any }) => {
+const DrawingSection = ({ drawing }: { drawing: Drawing }) => {
   const dispatch = useAppDispatch();
   const activeDrawing = useAppSelector((state) => state.drawings.activeDrawing);
 

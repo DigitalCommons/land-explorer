@@ -29,12 +29,12 @@ const Draggable = ({ children, itemHeight }: Props) => {
     const [order, setOrder] = useState(range(children.length));
     const itemsCount = children.length;
 
-    const handleTouchStart = (key: number, pressLocation: number, e: any) => {
+    const handleTouchStart = (key: number, pressLocation: number, e: React.TouchEvent) => {
         e.preventDefault();
         handleMouseDown(key, pressLocation, e.touches[0]);
     };
 
-    const handleTouchMove = (e: any) => {
+    const handleTouchMove = (e: React.TouchEvent) => {
         console.log("touch move")
         e.preventDefault();
         handleMouseMove(e.touches[0]);
