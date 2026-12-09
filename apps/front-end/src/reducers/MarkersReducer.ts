@@ -1,8 +1,8 @@
-import { LngLat, Action } from "../types";
+import { Action } from "../types";
 
-type Marker = {
+export type Marker = {
   uuid: string;
-  coordinates: LngLat;
+  coordinates: [number, number];
   name: string;
   description: string;
 };
@@ -21,7 +21,7 @@ const INITIAL_STATE: MarkersState = {
 
 type SetMarkerPayload = {
   uuid: string;
-  coordinates: LngLat;
+  coordinates: [number, number];
 };
 
 type RenameMarkerPayload = {
