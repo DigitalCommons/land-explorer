@@ -27,9 +27,6 @@ export const ADMIN_BOUNDARY_FILL_LAYER_IDS = [
   "greater_london_const_region-aplvbp-fill",
   "scotland_and_wales-8wahad-fill",
   "parish_1-bcfcla-fill",
-  "parish_2-c6mbmy-fill",
-  "parish_3-chtvqw-fill",
-  "parish_4-cwfy3j-fill",
 ];
 
 export const getAdminBoundaryRows = (
@@ -43,12 +40,7 @@ export const getAdminBoundaryRows = (
 
   for (const layerId of landDataLayers) {
     if (layerId.startsWith("wards-")) ward = getName("wards-");
-    else if (layerId.startsWith("parish"))
-      parish =
-        getName("parish_1-") ??
-        getName("parish_2-") ??
-        getName("parish_3-") ??
-        getName("parish_4-");
+    else if (layerId.startsWith("parish")) parish = getName("parish_1-");
     else if (layerId.startsWith("district_borough"))
       localCouncil = getName("district_borough");
     else if (layerId.startsWith("county")) county = getName("county");

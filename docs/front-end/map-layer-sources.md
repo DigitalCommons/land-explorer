@@ -18,10 +18,7 @@ Source files are backed up on the storage box under `mapbox-layer-sources`.
 | Districts / boroughs / unitaries | joolzt.councils-2026 | councils | 2026-12-02 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | London Assembly constituencies | joolzt.london-2026 | london | 2026-12-03 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Scottish Parliament regions and Senedd constituencies | joolzt.scotland-wales-2026 | scotland_wales | 2026-12-03 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
-| Parishes (1 of 4) | joolzt.cq0hagq5 | parish_1-bcfcla | 2023-03-13 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
-| Parishes (2 of 4) | joolzt.dj4c79tf | parish_2-c6mbmy | 2023-03-13 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
-| Parishes (3 of 4) | joolzt.0bha665k | parish_3-chtvqw | 2023-03-13 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
-| Parishes (4 of 4) | joolzt.b68bzxbu | parish_4-cwfy3j | 2023-03-13 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | | |
+| Parishes and communities | joolzt.parishes-2026 | parishes | 2026-12-04 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 
 ### Other land data layers (not listed in #258)
 
