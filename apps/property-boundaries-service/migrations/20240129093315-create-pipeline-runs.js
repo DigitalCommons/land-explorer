@@ -1,9 +1,9 @@
 "use strict";
 
 module.exports = {
-  async up(queryInterface, Sequelize) {
-    await queryInterface.sequelize.query(
-      `CREATE TABLE pipeline_runs (
+	async up(queryInterface, Sequelize) {
+		await queryInterface.sequelize.query(
+			`CREATE TABLE pipeline_runs (
         id int NOT NULL AUTO_INCREMENT,
         unique_key varchar(255) NOT NULL,
         startedAt datetime DEFAULT CURRENT_TIMESTAMP,
@@ -14,10 +14,10 @@ module.exports = {
 
         PRIMARY KEY (id),
         UNIQUE KEY (unique_key)
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
-    );
-  },
-  async down(queryInterface, Sequelize) {
-    await queryInterface.sequelize.query(`DROP TABLE pipeline_runs`);
-  },
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+		);
+	},
+	async down(queryInterface, Sequelize) {
+		await queryInterface.sequelize.query(`DROP TABLE pipeline_runs`);
+	},
 };

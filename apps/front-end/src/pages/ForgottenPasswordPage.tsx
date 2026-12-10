@@ -7,21 +7,23 @@ import { Navigate } from "react-router-dom";
 
 type ForgottenPasswordProps = { updateBgImage: (n: number) => void };
 
-export default function ForgottenPasswordPage({ updateBgImage }: ForgottenPasswordProps) {
-    const {data: session, isPending} = useSession(authClient);
+export default function ForgottenPasswordPage({
+	updateBgImage,
+}: ForgottenPasswordProps) {
+	const { data: session, isPending } = useSession(authClient);
 
-    useEffect(() => {
-        updateBgImage(2);
-    }, []);
-    
-    // Only on the first load: a background refetch (e.g. on tab focus) would
-    // otherwise unmount the form and lose what was typed
-    if (isPending) return <Spinner />
-    if (session) return <Navigate to="/app" replace />
+	useEffect(() => {
+		updateBgImage(2);
+	}, []);
 
-    return (
-    <div className="relative flex grow justify-center items-center">
-        <ForgotPassword/>
-    </div>
-    )
+	// Only on the first load: a background refetch (e.g. on tab focus) would
+	// otherwise unmount the form and lose what was typed
+	if (isPending) return <Spinner />;
+	if (session) return <Navigate to="/app" replace />;
+
+	return (
+		<div className="relative flex grow justify-center items-center">
+			<ForgotPassword />
+		</div>
+	);
 }

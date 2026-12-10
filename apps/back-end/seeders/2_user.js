@@ -1,41 +1,41 @@
-'use strict';
+"use strict";
 
-const { faker } = require('@faker-js/faker');
-const enums = require('../lib/enums');
-const bcrypt = require('bcrypt');
+const { faker } = require("@faker-js/faker");
+const enums = require("../lib/enums");
+const bcrypt = require("bcrypt");
 
 module.exports = {
+	up: (queryInterface, Sequelize) => {
+		return queryInterface.bulkInsert("user", [
+			{
+				first_name: faker.person.firstName(),
+				last_name: faker.person.lastName(),
+				address1: faker.location.streetAddress(),
+				address2: faker.location.secondaryAddress(),
+				city: faker.location.city(),
+				postcode: faker.location.zipCode(),
+				phone: faker.phone.number(),
 
-  up: (queryInterface, Sequelize) => {
-    return queryInterface.bulkInsert('user', [{
-      first_name: faker.person.firstName(),
-      last_name: faker.person.lastName(),
-      address1: faker.location.streetAddress(),
-      address2: faker.location.secondaryAddress(),
-      city: faker.location.city(),
-      postcode: faker.location.zipCode(),
-      phone: faker.phone.number(),
+				marketing: faker.datatype.boolean(),
+				organisation: faker.company.name(),
+				organisation_number: faker.color.rgb(),
+				organisation_activity: enums.OrganisationSubType.PowerNetwork,
+				organisation_type: enums.OrganisationType.Commercial,
+				council_id: 0,
 
-      marketing: faker.datatype.boolean(),
-      organisation: faker.company.name(),
-      organisation_number: faker.color.rgb(),
-      organisation_activity: enums.OrganisationSubType.PowerNetwork,
-      organisation_type: enums.OrganisationType.Commercial,
-      council_id: 0,
+				// username: faker.internet.email(),
+				username: faker.internet.email(),
+				access: 2,
+				enabled: 1,
+				is_super_user: 1,
 
-      // username: faker.internet.email(),
-      username: faker.internet.email(),
-      access: 2,
-      enabled: 1,
-      is_super_user: 1,
+				created_date: new Date(),
+				last_modified: new Date(),
+			},
+		]);
+	},
 
-      created_date: new Date(),
-      last_modified: new Date()
-    }]);
-  },
-
-  down: (queryInterface, Sequelize) => {
-    return queryInterface.bulkDelete('user', null, {});
-  }
-
+	down: (queryInterface, Sequelize) => {
+		return queryInterface.bulkDelete("user", null, {});
+	},
 };

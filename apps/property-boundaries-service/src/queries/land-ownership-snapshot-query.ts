@@ -14,26 +14,26 @@ const MAX_ROWS_PER_INSERT = 20000;
  * @param logging Whether to do DB level logging
  */
 export const bulkCreateLandOwnershipSnapshots = async (
-  rows: LandOwnershipSnapshotRow[],
-  logging = false,
+	rows: LandOwnershipSnapshotRow[],
+	logging = false,
 ) => {
-  const snapshotRowChunks = chunk(rows, MAX_ROWS_PER_INSERT);
-  for (const snapshotRowChunk of snapshotRowChunks) {
-    await LandOwnershipSnapshotModel.bulkCreate(snapshotRowChunk, {
-      logging: logging ? console.log : false,
-      benchmark: true,
-      ignoreDuplicates: true,
-    });
-  }
+	const snapshotRowChunks = chunk(rows, MAX_ROWS_PER_INSERT);
+	for (const snapshotRowChunk of snapshotRowChunks) {
+		await LandOwnershipSnapshotModel.bulkCreate(snapshotRowChunk, {
+			logging: logging ? console.log : false,
+			benchmark: true,
+			ignoreDuplicates: true,
+		});
+	}
 };
 
 export type ProprietorOwnershipRecord = {
-  title_no: string;
-  property_address: string | null;
-  proprietor_name: string;
-  company_registration_no: string;
-  poly_id: number | null;
-  geom: unknown;
+	title_no: string;
+	property_address: string | null;
+	proprietor_name: string;
+	company_registration_no: string;
+	poly_id: number | null;
+	geom: unknown;
 };
 
 /**
@@ -62,16 +62,16 @@ export type ProprietorOwnershipRecord = {
  * @param year the year to find ownerships for (matches the snapshot taken on 31 December)
  */
 export const getOwnershipsForProprietorAndYear = async (
-  proprietorName: string | undefined,
-  companyRegistrationNo: string | undefined,
-  year: number,
+	proprietorName: string | undefined,
+	companyRegistrationNo: string | undefined,
+	year: number,
 ): Promise<ProprietorOwnershipRecord[]> => {
-  const matchColumn = companyRegistrationNo
-    ? "company_registration_no"
-    : "proprietor_name";
-  const matchValue = companyRegistrationNo ?? proprietorName;
+	const matchColumn = companyRegistrationNo
+		? "company_registration_no"
+		: "proprietor_name";
+	const matchValue = companyRegistrationNo ?? proprietorName;
 
-  const query = `SELECT
+	const query = `SELECT
       land_ownership_snapshots.title_no,
       land_ownership_snapshots.property_address,
       land_ownership_snapshots.proprietor_name,
@@ -84,8 +84,8 @@ export const getOwnershipsForProprietorAndYear = async (
     WHERE land_ownership_snapshots.snapshot_date = ?
       AND land_ownership_snapshots.${matchColumn} = ?;`;
 
-  return await sequelize.query(query, {
-    replacements: [`${year}-12-31`, matchValue],
-    type: QueryTypes.SELECT,
-  });
+	return await sequelize.query(query, {
+		replacements: [`${year}-12-31`, matchValue],
+		type: QueryTypes.SELECT,
+	});
 };

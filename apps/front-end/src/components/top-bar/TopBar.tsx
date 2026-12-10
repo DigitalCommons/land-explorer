@@ -15,111 +15,118 @@ import { trackEvent } from "@/analytics";
 import { cn } from "@/lib/utils";
 
 type Props = {
-  limited?: boolean;
+	limited?: boolean;
 };
 
 const DONATE_URL = "https://opencollective.com/digitalcommonscoop";
 
 const TopBarLogo = () => (
-  <Link className="shrink-0" to="/app">
-    <img className="lg:hidden size-10" src="/logo-green.svg" alt="LandExplorer" />
-    <img
-      className="hidden lg:block h-10"
-      src="/logo-green-text.svg"
-      alt="LandExplorer"
-    />
-  </Link>
+	<Link className="shrink-0" to="/app">
+		<img
+			className="lg:hidden size-10"
+			src="/logo-green.svg"
+			alt="LandExplorer"
+		/>
+		<img
+			className="hidden lg:block h-10"
+			src="/logo-green-text.svg"
+			alt="LandExplorer"
+		/>
+	</Link>
 );
 
 const TopBar = ({ limited }: Props) => {
-  const user = useAppSelector((state) => state.user);
-  const [searchExpanded, setSearchExpanded] = useState(false);
-  const isMedium = useMediaQuery("(min-width: 768px)");
-  const isWide = useMediaQuery("(min-width: 1280px)");
-  const dispatch = useAppDispatch();
+	const user = useAppSelector((state) => state.user);
+	const [searchExpanded, setSearchExpanded] = useState(false);
+	const isMedium = useMediaQuery("(min-width: 768px)");
+	const isWide = useMediaQuery("(min-width: 1280px)");
+	const dispatch = useAppDispatch();
 
-  const userMenuLinks = [
-    <DropdownMenuItem
-      key="my-maps"
-      onClick={() => dispatch(openModal("openMap"))}
-    >
-      <MapIcon className="text-muted-foreground" />
-      My Maps
-    </DropdownMenuItem>,
-    <DropdownMenuItem
-      key="user-guide"
-      onClick={() => {
-        trackEvent(
-          "User_ViewedGuide",
-          { source: "profile-menu" },
-          user.analyticsConsent === true,
-        );
-        window.open(constants.USER_GUIDE_URL, "_blank");
-      }}
-    >
-      <BookOpenIcon className="text-muted-foreground" />
-      User Guide
-    </DropdownMenuItem>,
-  ];
+	const userMenuLinks = [
+		<DropdownMenuItem
+			key="my-maps"
+			onClick={() => dispatch(openModal("openMap"))}
+		>
+			<MapIcon className="text-muted-foreground" />
+			My Maps
+		</DropdownMenuItem>,
+		<DropdownMenuItem
+			key="user-guide"
+			onClick={() => {
+				trackEvent(
+					"User_ViewedGuide",
+					{ source: "profile-menu" },
+					user.analyticsConsent === true,
+				);
+				window.open(constants.USER_GUIDE_URL, "_blank");
+			}}
+		>
+			<BookOpenIcon className="text-muted-foreground" />
+			User Guide
+		</DropdownMenuItem>,
+	];
 
-  if (!isMedium) {
-    userMenuLinks.push(
-      <DropdownMenuItem key="donate" onClick={() => window.open(DONATE_URL)}>
-        <HeartIcon className="fill-primary text-primary" />
-        Donate
-      </DropdownMenuItem>,
-    );
-  }
+	if (!isMedium) {
+		userMenuLinks.push(
+			<DropdownMenuItem key="donate" onClick={() => window.open(DONATE_URL)}>
+				<HeartIcon className="fill-primary text-primary" />
+				Donate
+			</DropdownMenuItem>,
+		);
+	}
 
-  if (!limited && user.populated) {
-    return (
-      <div className="relative z-[30] flex h-16 shrink-0 items-center gap-2 px-3 bg-background shadow-lg sm:gap-4 sm:px-6">
-        <TopBarLogo />      
-        <div className="flex min-w-0 grow items-center justify-center gap-2 md:gap-5">
-          <div className="flex min-w-0 items-center [&_.map-title-bar]:min-w-0">
-            <MapMenu />
-            <MapTitleBar expanded={!searchExpanded} />
-          </div>
-          <div
-            className={cn(
-              "flex min-w-0 justify-center md:max-w-[600px] md:flex-1 md:[&_.search-bar-container]:w-full!",
-              searchExpanded &&
-                "flex-1 [&_.geocoder-expanded]:w-full! [&_.geocoder-expanded]:min-w-0! [&_.geocoder-expanded]:max-w-none!",
-            )}
-          >
-            <SearchBar
-              expanded={searchExpanded}
-              setExpanded={setSearchExpanded}
-            />
-          </div>
-        </div>
-        
-        {/* On small screens Donate lives in the user menu to leave room for search */}
-        <Button
-          className="hidden md:inline-flex"
-          variant="secondary"
-          size="lg"
-          onClick={() => window.open(DONATE_URL)}
-        >
-          <HeartIcon className="fill-primary text-primary" data-icon="inline-start" />
-          Donate
-        </Button>
-        <UserButton
-          className="max-w-60 shrink-0"
-          size={isWide ? "default" : "icon"}
-          sideOffset={12}
-          links={userMenuLinks}
-          variant="ghost"
-        />
-      </div>
-    );
-  }
+	if (!limited && user.populated) {
+		return (
+			<div className="relative z-[30] flex h-16 shrink-0 items-center gap-2 px-3 bg-background shadow-lg sm:gap-4 sm:px-6">
+				<TopBarLogo />
+				<div className="flex min-w-0 grow items-center justify-center gap-2 md:gap-5">
+					<div className="flex min-w-0 items-center [&_.map-title-bar]:min-w-0">
+						<MapMenu />
+						<MapTitleBar expanded={!searchExpanded} />
+					</div>
+					<div
+						className={cn(
+							"flex min-w-0 justify-center md:max-w-[600px] md:flex-1 md:[&_.search-bar-container]:w-full!",
+							searchExpanded &&
+								"flex-1 [&_.geocoder-expanded]:w-full! [&_.geocoder-expanded]:min-w-0! [&_.geocoder-expanded]:max-w-none!",
+						)}
+					>
+						<SearchBar
+							expanded={searchExpanded}
+							setExpanded={setSearchExpanded}
+						/>
+					</div>
+				</div>
 
-  return (
-    <div className="relative z-[30] flex h-16 shrink-0 items-center px-3 bg-background shadow-lg sm:px-6">
-      <TopBarLogo />
-    </div>
-  );
+				{/* On small screens Donate lives in the user menu to leave room for search */}
+				<Button
+					className="hidden md:inline-flex"
+					variant="secondary"
+					size="lg"
+					onClick={() => window.open(DONATE_URL)}
+				>
+					<HeartIcon
+						className="fill-primary text-primary"
+						data-icon="inline-start"
+					/>
+					Donate
+				</Button>
+				<UserButton
+					className="max-w-60 shrink-0"
+					size={isWide ? "default" : "icon"}
+					sideOffset={12}
+					links={userMenuLinks}
+					variant="ghost"
+				/>
+			</div>
+		);
+	}
+
+	return (
+		<div className="relative z-[30] flex h-16 shrink-0 items-center px-3 bg-background shadow-lg sm:px-6">
+			<TopBarLogo />
+		</div>
+	);
 };
 
 export default TopBar;

@@ -1,8 +1,8 @@
 import {
-  ServerRoute,
-  Request,
-  ResponseObject,
-  ResponseToolkit,
+	ServerRoute,
+	Request,
+	ResponseObject,
+	ResponseToolkit,
 } from "@hapi/hapi";
 import Joi from "joi";
 import { logger } from "../../pipeline/logger.js";
@@ -11,12 +11,12 @@ import { getOwnershipRecordsByProprietor } from "../../services/ownership/owners
 const MINIMUM_YEAR = 2017;
 
 type GetProprietorOwnershipsRequest = Request & {
-  query: {
-    proprietorName?: string;
-    companyRegistrationNo?: string;
-    year: number;
-    secret: string;
-  };
+	query: {
+		proprietorName?: string;
+		companyRegistrationNo?: string;
+		year: number;
+		secret: string;
+	};
 };
 
 /**
@@ -33,60 +33,60 @@ type GetProprietorOwnershipsRequest = Request & {
  * an error response
  */
 export const getProprietorOwnerships = async (
-  request: GetProprietorOwnershipsRequest,
-  h: ResponseToolkit,
+	request: GetProprietorOwnershipsRequest,
+	h: ResponseToolkit,
 ): Promise<ResponseObject> => {
-  const { proprietorName, companyRegistrationNo, year, secret } = request.query;
+	const { proprietorName, companyRegistrationNo, year, secret } = request.query;
 
-  if (!secret || secret !== process.env.SECRET) {
-    return h.response("missing or incorrect secret").code(403);
-  }
+	if (!secret || secret !== process.env.SECRET) {
+		return h.response("missing or incorrect secret").code(403);
+	}
 
-  try {
-    const records = await getOwnershipRecordsByProprietor(
-      year,
-      proprietorName,
-      companyRegistrationNo,
-    );
+	try {
+		const records = await getOwnershipRecordsByProprietor(
+			year,
+			proprietorName,
+			companyRegistrationNo,
+		);
 
-    return h.response(records).code(200);
-  } catch (error) {
-    logger.error(error, "Error fetching proprietor ownerships");
-    return h.response("Internal server error").code(500);
-  }
+		return h.response(records).code(200);
+	} catch (error) {
+		logger.error(error, "Error fetching proprietor ownerships");
+		return h.response("Internal server error").code(500);
+	}
 };
 
 export const querySchema = Joi.object({
-  proprietorName: Joi.string().trim().min(1).max(400).optional(),
-  companyRegistrationNo: Joi.string().trim().min(1).max(50).optional(),
-  year: Joi.number()
-    .integer()
-    .min(MINIMUM_YEAR)
-    .custom((value, helpers) => {
-      // Computed per-validation (not baked into the schema at import time) so the bound stays
-      // correct across a New Year's Eve without requiring a server restart.
-      const maxYear = new Date().getFullYear() - 1;
-      return value > maxYear
-        ? helpers.error("number.max", { limit: maxYear })
-        : value;
-    })
-    .required(),
-  secret: Joi.string().required(),
+	proprietorName: Joi.string().trim().min(1).max(400).optional(),
+	companyRegistrationNo: Joi.string().trim().min(1).max(50).optional(),
+	year: Joi.number()
+		.integer()
+		.min(MINIMUM_YEAR)
+		.custom((value, helpers) => {
+			// Computed per-validation (not baked into the schema at import time) so the bound stays
+			// correct across a New Year's Eve without requiring a server restart.
+			const maxYear = new Date().getFullYear() - 1;
+			return value > maxYear
+				? helpers.error("number.max", { limit: maxYear })
+				: value;
+		})
+		.required(),
+	secret: Joi.string().required(),
 }).or("proprietorName", "companyRegistrationNo");
 
 export const proprietorOwnershipsRoute: ServerRoute = {
-  method: "GET",
-  path: "/proprietors/ownerships",
-  handler: getProprietorOwnerships,
-  options: {
-    auth: false,
-    validate: {
-      query: querySchema,
-      failAction: (request, h, err) =>
-        h
-          .response({ message: (err as Error).message })
-          .code(400)
-          .takeover(),
-    },
-  },
+	method: "GET",
+	path: "/proprietors/ownerships",
+	handler: getProprietorOwnerships,
+	options: {
+		auth: false,
+		validate: {
+			query: querySchema,
+			failAction: (request, h, err) =>
+				h
+					.response({ message: (err as Error).message })
+					.code(400)
+					.takeover(),
+		},
+	},
 };

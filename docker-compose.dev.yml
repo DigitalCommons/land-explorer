@@ -26,7 +26,8 @@ services:
   pbs:
     build:
       target: build
-    command: ["npm", "run", "dev:serve", "-w", "apps/property-boundaries-service"]
+    command:
+      ["npm", "run", "dev:serve", "-w", "apps/property-boundaries-service"]
     volumes:
       - ./apps/property-boundaries-service/src:/app/apps/property-boundaries-service/src
 
@@ -34,7 +35,19 @@ services:
     build:
       target: build
     # Vite on port 80 so 28080:80 mapping keeps working
-    command: ["npm", "run", "dev", "-w", "apps/front-end", "--", "--host", "0.0.0.0", "--port", "80"]
+    command:
+      [
+        "npm",
+        "run",
+        "dev",
+        "-w",
+        "apps/front-end",
+        "--",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "80",
+      ]
     environment:
       DEV_API_PROXY: http://back-end:4000
       VITE_OS_KEY: ${VITE_OS_KEY:?missing - download docker.env from Bitwarden and run with --env-file docker.env}

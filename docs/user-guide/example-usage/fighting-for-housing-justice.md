@@ -20,16 +20,16 @@ Land Explorer can help housing organisers move from isolated cases to structural
 
 Land Explorer becomes even more useful when used alongside a few other public research tools. It can help you identify a site, narrow down boundaries, find the relevant title or ownership pattern, and connect one property to a wider portfolio. From there, these additional resources can help you verify legal details, track planning activity, request missing public information, or investigate the companies behind housing, land, and development decisions.
 
-* [HM Land Registry search ](https://search-property-information.service.gov.uk/)— Check current title registers, title plans, and filed deeds for a property or parcel.
-* [Historic Land Registry search (HC1) ](https://www.gov.uk/government/publications/historical-registertitle-plan-registration-hc1)— Request older editions of a register or title plan for a registered title.
-* Your local authority planning register — Track planning applications, decisions, documents, and comment periods for a site. You can find your local register via GOV.UK and searching your postcode. Councils typically publish current applications, decision notices, and supporting documents, and some offer alerts or a tracking function.&#x20;
-* [Campaign for Freedom of Information: short guide ](https://www.cfoi.org.uk/pdf/foi_guide.pdf)— Plain-language introduction to using FOI rights in practice.
-* [WhatDoTheyKnow](http://whatdotheyknow.com) — Free platform for submitting, tracking, and publishing FOI requests.
-* [Companies House](https://www.gov.uk/government/organisations/companies-house) — Check company directors, registered addresses, filing history, and linked entities.
-* [Corporate Watch DIY guide](https://corporatewatch.org/investigating-companies-a-do-it-yourself-handbook/) — Step-by-step organiser’s guide to finding out who owns and runs a company, how it is structured, and what other information can be uncovered about its operations, finances, and political links.&#x20;
-* [Right to Know ](https://right-to-know.org/)— Map and postcode tool for exploring pollution, emissions, landfill, and related environmental data.
-* [ICIJ Offshore Leaks Database ](https://offshoreleaks.icij.org/)— Search offshore companies, trusts, and linked people from major leak datasets.
-* [Violation Tracker UK](https://violationtrackeruk.goodjobsfirst.org/) — Search UK corporate enforcement actions and regulatory infringements across sectors.&#x20;
+- [HM Land Registry search ](https://search-property-information.service.gov.uk/)— Check current title registers, title plans, and filed deeds for a property or parcel.
+- [Historic Land Registry search (HC1) ](https://www.gov.uk/government/publications/historical-registertitle-plan-registration-hc1)— Request older editions of a register or title plan for a registered title.
+- Your local authority planning register — Track planning applications, decisions, documents, and comment periods for a site. You can find your local register via GOV.UK and searching your postcode. Councils typically publish current applications, decision notices, and supporting documents, and some offer alerts or a tracking function.&#x20;
+- [Campaign for Freedom of Information: short guide ](https://www.cfoi.org.uk/pdf/foi_guide.pdf)— Plain-language introduction to using FOI rights in practice.
+- [WhatDoTheyKnow](http://whatdotheyknow.com) — Free platform for submitting, tracking, and publishing FOI requests.
+- [Companies House](https://www.gov.uk/government/organisations/companies-house) — Check company directors, registered addresses, filing history, and linked entities.
+- [Corporate Watch DIY guide](https://corporatewatch.org/investigating-companies-a-do-it-yourself-handbook/) — Step-by-step organiser’s guide to finding out who owns and runs a company, how it is structured, and what other information can be uncovered about its operations, finances, and political links.&#x20;
+- [Right to Know ](https://right-to-know.org/)— Map and postcode tool for exploring pollution, emissions, landfill, and related environmental data.
+- [ICIJ Offshore Leaks Database ](https://offshoreleaks.icij.org/)— Search offshore companies, trusts, and linked people from major leak datasets.
+- [Violation Tracker UK](https://violationtrackeruk.goodjobsfirst.org/) — Search UK corporate enforcement actions and regulatory infringements across sectors.&#x20;
 
 **Features To Use**
 

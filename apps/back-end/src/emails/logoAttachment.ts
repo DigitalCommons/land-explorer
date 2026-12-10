@@ -12,9 +12,9 @@ const logoContent = fs.readFileSync(LOGO_PATH).toString("base64");
  * Inline attachment referenced by the layout via cid: so the logo shows without being hosted
  **/
 export const logoAttachment = () => ({
-  content: logoContent,
-  filename: "logo.png",
-  type: "image/png",
-  disposition: "inline",
-  content_id: LOGO_CONTENT_ID,
+	content: logoContent,
+	filename: "logo.png",
+	type: "image/png",
+	disposition: "inline",
+	content_id: LOGO_CONTENT_ID,
 });

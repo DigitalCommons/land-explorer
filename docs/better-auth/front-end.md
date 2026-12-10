@@ -26,16 +26,16 @@ Wraps the app in Better Auth UI's `AuthProvider`, which needs the TanStack `Quer
 
 `pages/Authentication.tsx` has the `/auth` routes:
 
-| Path | Page |
-| --- | --- |
-| `/auth` | Redirects to `/auth/sign-in` |
-| `/auth/sign-in` | `Login.tsx` |
-| `/auth/register` | `SignUpPage.tsx`, which renders `RegisterFormNew` |
-| `/auth/forgot-password` | `ForgottenPasswordPage.tsx` |
-| `/auth/reset-link-sent` | `ResetLinkSentPage.tsx` |
-| `/auth/reset-password` | `ResetPasswordPage.tsx`, opened from the email link |
-| `/auth/verify-email` | `VerifyEmailPage.tsx`, see [Email verification](#email-verification) |
-| `/auth/sign-out` | `SignOut` |
+| Path                    | Page                                                                 |
+| ----------------------- | -------------------------------------------------------------------- |
+| `/auth`                 | Redirects to `/auth/sign-in`                                         |
+| `/auth/sign-in`         | `Login.tsx`                                                          |
+| `/auth/register`        | `SignUpPage.tsx`, which renders `RegisterFormNew`                    |
+| `/auth/forgot-password` | `ForgottenPasswordPage.tsx`                                          |
+| `/auth/reset-link-sent` | `ResetLinkSentPage.tsx`                                              |
+| `/auth/reset-password`  | `ResetPasswordPage.tsx`, opened from the email link                  |
+| `/auth/verify-email`    | `VerifyEmailPage.tsx`, see [Email verification](#email-verification) |
+| `/auth/sign-out`        | `SignOut`                                                            |
 
 Every page here except sign-out sends a user who already has a session to `/app`.
 

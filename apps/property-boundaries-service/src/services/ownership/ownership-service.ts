@@ -1,8 +1,8 @@
 import { getOwnershipsForProprietorAndYear } from "../../queries/land-ownership-snapshot-query.js";
 
 type OwnershipData = {
-  address: string | null;
-  polygons: { polyId: number; geom: unknown }[];
+	address: string | null;
+	polygons: { polyId: number; geom: unknown }[];
 };
 
 /**
@@ -15,43 +15,43 @@ type OwnershipData = {
  * the stable unique key for a company, unlike proprietor name spelling
  */
 export const getOwnershipRecordsByProprietor = async (
-  year: number,
-  proprietorName?: string,
-  companyRegistrationNo?: string,
+	year: number,
+	proprietorName?: string,
+	companyRegistrationNo?: string,
 ) => {
-  const rows = await getOwnershipsForProprietorAndYear(
-    proprietorName,
-    companyRegistrationNo,
-    year,
-  );
+	const rows = await getOwnershipsForProprietorAndYear(
+		proprietorName,
+		companyRegistrationNo,
+		year,
+	);
 
-  const titles = new Map<string, OwnershipData>();
+	const titles = new Map<string, OwnershipData>();
 
-  for (const row of rows) {
-    if (!titles.has(row.title_no)) {
-      titles.set(row.title_no, {
-        address: row.property_address,
-        polygons: [],
-      });
-    }
-    if (row.poly_id !== null) {
-      titles
-        .get(row.title_no)!
-        .polygons.push({ polyId: row.poly_id, geom: row.geom });
-    }
-  }
+	for (const row of rows) {
+		if (!titles.has(row.title_no)) {
+			titles.set(row.title_no, {
+				address: row.property_address,
+				polygons: [],
+			});
+		}
+		if (row.poly_id !== null) {
+			titles
+				.get(row.title_no)!
+				.polygons.push({ polyId: row.poly_id, geom: row.geom });
+		}
+	}
 
-  return {
-    proprietorName: rows[0]?.proprietor_name ?? null,
-    companyRegNumber: rows[0]?.company_registration_no ?? null,
-    year,
-    ownerships: Array.from(titles.entries()).map(
-      ([titleNumber, { address, polygons }]) => ({
-        titleNumber,
-        address,
-        polygons,
-      }),
-    ),
-    totalResults: titles.size,
-  };
+	return {
+		proprietorName: rows[0]?.proprietor_name ?? null,
+		companyRegNumber: rows[0]?.company_registration_no ?? null,
+		year,
+		ownerships: Array.from(titles.entries()).map(
+			([titleNumber, { address, polygons }]) => ({
+				titleNumber,
+				address,
+				polygons,
+			}),
+		),
+		totalResults: titles.size,
+	};
 };

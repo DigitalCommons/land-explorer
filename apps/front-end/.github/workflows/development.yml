@@ -2,9 +2,9 @@ name: Development
 
 on:
   push:
-    branches: [ development ]
+    branches: [development]
   pull_request:
-    branches: [ development ]
+    branches: [development]
 
 jobs:
   test:
@@ -17,15 +17,15 @@ jobs:
       - name: "🔧 setup node"
         uses: actions/setup-node@v3
         with:
-          node-version: '24.x'
-          cache: 'yarn'
+          node-version: "24.x"
+          cache: "yarn"
 
       - name: "📦 install dependencies"
         run: yarn install
 
       - name: "📦 build code"
         run: yarn build
-      
+
       - name: "🔍 typecheck code"
         run: yarn typecheck
       # We don't have any tests yet

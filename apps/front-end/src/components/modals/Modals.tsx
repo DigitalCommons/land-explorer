@@ -13,21 +13,21 @@ import UserGuidePrompt from "./UserGuidePrompt";
 import UserAccountSettings from "./UserAccountSettings/UserAccountSettings";
 
 const Modals = () => (
-  <div>
-    <EmailShare />
-    <Download />
-    <LinkShare />
-    <SaveCopy />
-    <SaveSnapshot />
-    <OpenMap />
-    <Location />
-    <NewMap />
-    <FeedbackForm />
-    <FeedbackPopUp />
-    <FeedbackSuccess />
-    <UserGuidePrompt />
-    <UserAccountSettings />
-  </div>
+	<div>
+		<EmailShare />
+		<Download />
+		<LinkShare />
+		<SaveCopy />
+		<SaveSnapshot />
+		<OpenMap />
+		<Location />
+		<NewMap />
+		<FeedbackForm />
+		<FeedbackPopUp />
+		<FeedbackSuccess />
+		<UserGuidePrompt />
+		<UserAccountSettings />
+	</div>
 );
 
 export default Modals;

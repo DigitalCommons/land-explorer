@@ -24,9 +24,9 @@ import { redirectOnUnauthorized } from "./lib/auth/redirect-on-unauthorized";
 
 const queryClient = new QueryClient();
 declare global {
-  interface Window {
-    __TANSTACK_QUERY_CLIENT__: import("@tanstack/query-core").QueryClient;
-  }
+	interface Window {
+		__TANSTACK_QUERY_CLIENT__: import("@tanstack/query-core").QueryClient;
+	}
 }
 
 // This code is for all users
@@ -36,29 +36,29 @@ initializeMixpanel();
 redirectOnUnauthorized();
 
 createRoot(document.getElementById("root")!).render(
-  <QueryClientProvider client={queryClient}>
-    <Provider store={store}>
-      <TooltipProvider>
-        <BrowserRouter>
-          <AuthProviderWrapper client={queryClient}>
-            <ErrorBoundary FallbackComponent={ErrorFallback}>
-              <Routes>
-                <Route element={<RequireAuth />}>
-                  <Route path="/app" element={<MapApp />} />                  
-                </Route>
-                <Route path="/auth/*" element={<Authentication />} />
-                <Route
-                  path="/"
-                  element={<Navigate to="/app" replace={true} />}
-                />
-                <Route path="*" element={<FourOhFour />} />
-              </Routes>
-            </ErrorBoundary>
-            <Toaster />
-          </AuthProviderWrapper>
-        </BrowserRouter>
-      </TooltipProvider>
-    </Provider>
-    <ReactQueryDevtools initialIsOpen={false} />
-  </QueryClientProvider>,
+	<QueryClientProvider client={queryClient}>
+		<Provider store={store}>
+			<TooltipProvider>
+				<BrowserRouter>
+					<AuthProviderWrapper client={queryClient}>
+						<ErrorBoundary FallbackComponent={ErrorFallback}>
+							<Routes>
+								<Route element={<RequireAuth />}>
+									<Route path="/app" element={<MapApp />} />
+								</Route>
+								<Route path="/auth/*" element={<Authentication />} />
+								<Route
+									path="/"
+									element={<Navigate to="/app" replace={true} />}
+								/>
+								<Route path="*" element={<FourOhFour />} />
+							</Routes>
+						</ErrorBoundary>
+						<Toaster />
+					</AuthProviderWrapper>
+				</BrowserRouter>
+			</TooltipProvider>
+		</Provider>
+		<ReactQueryDevtools initialIsOpen={false} />
+	</QueryClientProvider>,
 );

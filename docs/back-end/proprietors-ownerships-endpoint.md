@@ -39,17 +39,19 @@ error.
 
 ```json
 {
-    "proprietorName": "Acme Ltd",
-    "companyRegNumber": "12345678",
-    "year": 2020,
-    "ownerships": [
-        {
-            "titleNumber": "AB123456",
-            "address": "1 Main St, Anytown",
-            "polygons": [{ "polyId": 1, "geom": { "type": "Polygon", "coordinates": [] } }]
-        }
-    ],
-    "totalResults": 1
+	"proprietorName": "Acme Ltd",
+	"companyRegNumber": "12345678",
+	"year": 2020,
+	"ownerships": [
+		{
+			"titleNumber": "AB123456",
+			"address": "1 Main St, Anytown",
+			"polygons": [
+				{ "polyId": 1, "geom": { "type": "Polygon", "coordinates": [] } }
+			]
+		}
+	],
+	"totalResults": 1
 }
 ```
 
@@ -57,7 +59,9 @@ error.
 range, or neither `proprietorName` nor `companyRegNo` given).
 
 ```json
-{ "message": "\"value\" must contain at least one of [proprietorName, companyRegNo]" }
+{
+	"message": "\"value\" must contain at least one of [proprietorName, companyRegNo]"
+}
 ```
 
 **401 Unauthorized** - returned when the request is missing valid authentication.

@@ -13,51 +13,51 @@ import VerifyEmailPage from "./VerifyEmailPage";
 import AuthCallbackPage from "./AuthCallbackPage";
 
 const Authentication = () => {
-  const [image, setImage] = useState(0);
+	const [image, setImage] = useState(0);
 
-  const updateBgImage = (n: number) => {
-    setImage(n);
-  };
+	const updateBgImage = (n: number) => {
+		setImage(n);
+	};
 
-  return (
-    <div className="h-screen min-h-screen flex flex-col">
-      <TopBar limited={true} />
-      <BackgroundImage image={image} />
-      <Routes>
-        <Route index element={<Navigate to="sign-in" replace />} />
-        <Route
-          path="/sign-in"
-          element={<Login updateBgImage={updateBgImage} />}
-        />
-        <Route
-          path="/register"
-          element={<SignUpPage updateBgImage={updateBgImage} />}
-        />
-        <Route
-          path="/forgot-password"
-          element={<ForgottenPasswordPage updateBgImage={updateBgImage} />}
-        />
-        <Route
-          path="/reset-link-sent"
-          element={<ResetLinkSentPage updateBgImage={updateBgImage} />}
-        />
-        <Route
-          path="/reset-password"
-          element={<ResetPasswordPage updateBgImage={updateBgImage} />}
-        />
-        <Route
-          path="/verify-email"
-          element={<VerifyEmailPage updateBgImage={updateBgImage} />}
-        />
-        <Route
-          path="/callback"
-          element={<AuthCallbackPage updateBgImage={updateBgImage} />}
-        />
-        <Route path="/sign-out" element={<SignOut />} />
-        <Route path="/*" element={<FourOhFour withTopBar={false} />} />
-      </Routes>
-    </div>
-  );
+	return (
+		<div className="h-screen min-h-screen flex flex-col">
+			<TopBar limited={true} />
+			<BackgroundImage image={image} />
+			<Routes>
+				<Route index element={<Navigate to="sign-in" replace />} />
+				<Route
+					path="/sign-in"
+					element={<Login updateBgImage={updateBgImage} />}
+				/>
+				<Route
+					path="/register"
+					element={<SignUpPage updateBgImage={updateBgImage} />}
+				/>
+				<Route
+					path="/forgot-password"
+					element={<ForgottenPasswordPage updateBgImage={updateBgImage} />}
+				/>
+				<Route
+					path="/reset-link-sent"
+					element={<ResetLinkSentPage updateBgImage={updateBgImage} />}
+				/>
+				<Route
+					path="/reset-password"
+					element={<ResetPasswordPage updateBgImage={updateBgImage} />}
+				/>
+				<Route
+					path="/verify-email"
+					element={<VerifyEmailPage updateBgImage={updateBgImage} />}
+				/>
+				<Route
+					path="/callback"
+					element={<AuthCallbackPage updateBgImage={updateBgImage} />}
+				/>
+				<Route path="/sign-out" element={<SignOut />} />
+				<Route path="/*" element={<FourOhFour withTopBar={false} />} />
+			</Routes>
+		</div>
+	);
 };
 
 export default Authentication;

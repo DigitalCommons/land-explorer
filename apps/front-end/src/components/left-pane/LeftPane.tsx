@@ -7,155 +7,157 @@ import { autoSave } from "../../actions/MapActions";
 import { LEFT_PANE_TRAY, LeftPaneTrayId } from "../../reducers/LeftPaneReducer";
 
 type Props = {
-  drawControl: any;
+	drawControl: any;
 };
 
 const LeftPane = ({ drawControl }: Props) => {
-  const dispatch = useAppDispatch();
-  const { open, active, activeTool } = useAppSelector((state) => state.leftPane);
-  const readOnly = useAppSelector((state) => state.readOnly.readOnly);
-  const currentMarker = useAppSelector((state) => state.markers.currentMarker);
-  const activeDrawing = useAppSelector((state) => state.drawings.activeDrawing);
-  const relatedProperties = useAppSelector(
-    (state) => state.landOwnership.relatedProperties
-  );
+	const dispatch = useAppDispatch();
+	const { open, active, activeTool } = useAppSelector(
+		(state) => state.leftPane,
+	);
+	const readOnly = useAppSelector((state) => state.readOnly.readOnly);
+	const currentMarker = useAppSelector((state) => state.markers.currentMarker);
+	const activeDrawing = useAppSelector((state) => state.drawings.activeDrawing);
+	const relatedProperties = useAppSelector(
+		(state) => state.landOwnership.relatedProperties,
+	);
 
-  const closeTray = () => {
-    dispatch({ type: "CLOSE_TRAY" });
-  };
+	const closeTray = () => {
+		dispatch({ type: "CLOSE_TRAY" });
+	};
 
-  const closePane = () => {
-    if (active !== LEFT_PANE_TRAY.NONE) {
-      dispatch({ type: "CLOSE_TRAY" });
+	const closePane = () => {
+		if (active !== LEFT_PANE_TRAY.NONE) {
+			dispatch({ type: "CLOSE_TRAY" });
 
-      setTimeout(() => {
-        dispatch({ type: "CLOSE_LEFT_PANE" });
-      }, 200);
-    } else {
-      dispatch({ type: "CLOSE_LEFT_PANE" });
-    }
-  };
+			setTimeout(() => {
+				dispatch({ type: "CLOSE_LEFT_PANE" });
+			}, 200);
+		} else {
+			dispatch({ type: "CLOSE_LEFT_PANE" });
+		}
+	};
 
-  const clickIcon = (tray: LeftPaneTrayId) => {
-    active === tray
-      ? dispatch({ type: "CLOSE_TRAY" })
-      : dispatch({ type: "SET_ACTIVE", payload: tray });   
-  };
+	const clickIcon = (tray: LeftPaneTrayId) => {
+		active === tray
+			? dispatch({ type: "CLOSE_TRAY" })
+			: dispatch({ type: "SET_ACTIVE", payload: tray });
+	};
 
-  const handleTrashClick = () => {
-    if (activeTool === "edit") {
-      const selected = drawControl.draw.getSelected();
-      if (selected.features[0]) {
-        const id = selected.features[0].id;
-        drawControl.draw.delete(id);
-        dispatch({
-          type: "DELETE_DRAWING",
-          payload: id,
-        });
-        dispatch(autoSave());
-      }
-    } else if (activeDrawing !== null) {
-      // Delete the active drawing
-      drawControl.draw.delete(activeDrawing);
-      dispatch({
-        type: "DELETE_DRAWING",
-        payload: activeDrawing,
-      });
-      dispatch(autoSave());
-    } else if (currentMarker !== null) {
-      // Delete the current marker
-      dispatch({
-        type: "CLEAR_MARKER",
-        payload: currentMarker,
-      });
-      dispatch(autoSave());
-    }
-  };
+	const handleTrashClick = () => {
+		if (activeTool === "edit") {
+			const selected = drawControl.draw.getSelected();
+			if (selected.features[0]) {
+				const id = selected.features[0].id;
+				drawControl.draw.delete(id);
+				dispatch({
+					type: "DELETE_DRAWING",
+					payload: id,
+				});
+				dispatch(autoSave());
+			}
+		} else if (activeDrawing !== null) {
+			// Delete the active drawing
+			drawControl.draw.delete(activeDrawing);
+			dispatch({
+				type: "DELETE_DRAWING",
+				payload: activeDrawing,
+			});
+			dispatch(autoSave());
+		} else if (currentMarker !== null) {
+			// Delete the current marker
+			dispatch({
+				type: "CLEAR_MARKER",
+				payload: currentMarker,
+			});
+			dispatch(autoSave());
+		}
+	};
 
-  return (
-    <nav>
-      <div
-        className="toggle-left-pane"
-        onClick={() => {
-          dispatch({ type: "TOGGLE_LEFT_PANE" });
-        }}
-      ></div>
-      <div
-        className="left-pane"
-        style={{ transform: open ? "translateX(0)" : "translateX(-100%)" }}
-      >
-        <div className="left-pane-icon close" onClick={closePane} />
-        <div
-          id="drawing-tools-icon"
-          className={`left-pane-icon drawing-tools ${
-            active === LEFT_PANE_TRAY.DRAWING_TOOLS && "active"
-          }`}
-          style={{ opacity: readOnly ? 0.5 : 1 }}
-          onClick={() => {
-            if (!readOnly) {
-              clickIcon(LEFT_PANE_TRAY.DRAWING_TOOLS);
-            }
-          }}
-          data-tip
-          data-for="ttDrawingTools"
-        />
-        <div
-          className={`left-pane-icon data-layers ${
-            active === LEFT_PANE_TRAY.LAND_DATA && "active"
-          }`}
-          onClick={() => clickIcon(LEFT_PANE_TRAY.LAND_DATA)}
-          data-tip
-          data-for="ttLandData"
-        />
-        <div
-          className={`left-pane-icon info ${
-            active === LEFT_PANE_TRAY.LAND_INFORMATION && "active"
-          }`}
-          onClick={() => clickIcon(LEFT_PANE_TRAY.LAND_INFORMATION)}
-          data-tip
-          data-for="ttInfo"
-        />
-        <div
-          style={{
-            /* display ownership search icon only if search is not empty */
-            display:
-              Object.keys(relatedProperties).length > 0 ||
-              active === LEFT_PANE_TRAY.OWNERSHIP_SEARCH
-                ? "block"
-                : "none",
-          }}
-          className={`left-pane-icon ownership ${
-            active === LEFT_PANE_TRAY.OWNERSHIP_SEARCH && "active"
-          }`}
-          onClick={() => clickIcon(LEFT_PANE_TRAY.OWNERSHIP_SEARCH)}
-          data-tip
-          data-for="ttRelatedProperties"
-        />
-      </div>
-      {
-        // If not read only, render drawing tools
-        !readOnly && (
-          <LeftPaneDrawingTools
-            active={active}
-            open={open}
-            onClose={closeTray}
-            handleTrashClick={handleTrashClick}
-            drawControl={drawControl}
-          />
-        )
-      }
-      <LeftPaneLandData open={open} active={active} onClose={closeTray} />
-      <LeftPaneInfo
-        open={open && active === LEFT_PANE_TRAY.LAND_INFORMATION}
-        onClose={closeTray}
-      />
-      <LeftPaneRelatedProperties
-        open={open && active === LEFT_PANE_TRAY.OWNERSHIP_SEARCH}
-        onClose={closeTray}
-        itemsPerPage={10}
-      />
-    </nav>
-  );
+	return (
+		<nav>
+			<div
+				className="toggle-left-pane"
+				onClick={() => {
+					dispatch({ type: "TOGGLE_LEFT_PANE" });
+				}}
+			></div>
+			<div
+				className="left-pane"
+				style={{ transform: open ? "translateX(0)" : "translateX(-100%)" }}
+			>
+				<div className="left-pane-icon close" onClick={closePane} />
+				<div
+					id="drawing-tools-icon"
+					className={`left-pane-icon drawing-tools ${
+						active === LEFT_PANE_TRAY.DRAWING_TOOLS && "active"
+					}`}
+					style={{ opacity: readOnly ? 0.5 : 1 }}
+					onClick={() => {
+						if (!readOnly) {
+							clickIcon(LEFT_PANE_TRAY.DRAWING_TOOLS);
+						}
+					}}
+					data-tip
+					data-for="ttDrawingTools"
+				/>
+				<div
+					className={`left-pane-icon data-layers ${
+						active === LEFT_PANE_TRAY.LAND_DATA && "active"
+					}`}
+					onClick={() => clickIcon(LEFT_PANE_TRAY.LAND_DATA)}
+					data-tip
+					data-for="ttLandData"
+				/>
+				<div
+					className={`left-pane-icon info ${
+						active === LEFT_PANE_TRAY.LAND_INFORMATION && "active"
+					}`}
+					onClick={() => clickIcon(LEFT_PANE_TRAY.LAND_INFORMATION)}
+					data-tip
+					data-for="ttInfo"
+				/>
+				<div
+					style={{
+						/* display ownership search icon only if search is not empty */
+						display:
+							Object.keys(relatedProperties).length > 0 ||
+							active === LEFT_PANE_TRAY.OWNERSHIP_SEARCH
+								? "block"
+								: "none",
+					}}
+					className={`left-pane-icon ownership ${
+						active === LEFT_PANE_TRAY.OWNERSHIP_SEARCH && "active"
+					}`}
+					onClick={() => clickIcon(LEFT_PANE_TRAY.OWNERSHIP_SEARCH)}
+					data-tip
+					data-for="ttRelatedProperties"
+				/>
+			</div>
+			{
+				// If not read only, render drawing tools
+				!readOnly && (
+					<LeftPaneDrawingTools
+						active={active}
+						open={open}
+						onClose={closeTray}
+						handleTrashClick={handleTrashClick}
+						drawControl={drawControl}
+					/>
+				)
+			}
+			<LeftPaneLandData open={open} active={active} onClose={closeTray} />
+			<LeftPaneInfo
+				open={open && active === LEFT_PANE_TRAY.LAND_INFORMATION}
+				onClose={closeTray}
+			/>
+			<LeftPaneRelatedProperties
+				open={open && active === LEFT_PANE_TRAY.OWNERSHIP_SEARCH}
+				onClose={closeTray}
+				itemsPerPage={10}
+			/>
+		</nav>
+	);
 };
 
 export default LeftPane;

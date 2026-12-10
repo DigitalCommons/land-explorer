@@ -6,10 +6,10 @@ How users change their name, email, password, privacy and organisation details w
 
 The name and email are stored twice: in `auth_user` for Better Auth, and in `user` for the rest of the app (see the [overview](overview.md#tech-debt-duplicated-user-details)). Two hooks in `src/services/authUser.ts` keep them the same. Both run from `databaseHooks.user.update.before` through `preUserUpdateFlow`, inside Better Auth's update, so if writing `user` fails, `auth_user` isn't changed either.
 
-| Hook | Runs on | Writes to `user` |
-| --- | --- | --- |
-| `preNameChangeFlow` | `/update-user` with a `name` | `first_name`, `last_name` |
-| `preEmailChangeFlow` | `/email-otp/change-email` with an `email` | `username` |
+| Hook                 | Runs on                                   | Writes to `user`          |
+| -------------------- | ----------------------------------------- | ------------------------- |
+| `preNameChangeFlow`  | `/update-user` with a `name`              | `first_name`, `last_name` |
+| `preEmailChangeFlow` | `/email-otp/change-email` with an `email` | `username`                |
 
 Both find the `user` row from the session's `appUserId`, and do nothing without one.
 
@@ -65,14 +65,14 @@ Users who have forgotten their password use forgot password instead. Better Auth
 
 `OrganisationDetails` posts to `POST /api/userOrganisation/details` (`routes/userOrganisation.ts`, `services/userOrganisation.ts`), which updates the logged-in user's row in `user`:
 
-| Payload | Column | Max length |
-| --- | --- | --- |
-| `organisation` | `organisation` | 100 |
-| `organisationNumber` | `organisation_number` | 100 |
-| `organisationType` | `organisation_type` | 100 |
-| `organisationActivity` | `organisation_activity` | 100 |
-| `address1`, `address2`, `city` | same names | 100 |
-| `postcode` | `postcode` | 10 |
+| Payload                        | Column                  | Max length |
+| ------------------------------ | ----------------------- | ---------- |
+| `organisation`                 | `organisation`          | 100        |
+| `organisationNumber`           | `organisation_number`   | 100        |
+| `organisationType`             | `organisation_type`     | 100        |
+| `organisationActivity`         | `organisation_activity` | 100        |
+| `address1`, `address2`, `city` | same names              | 100        |
+| `postcode`                     | `postcode`              | 10         |
 
 Every field is required in the payload but may be empty, and unknown fields are rejected. A failed check returns 400 with `{ message }`. On success, the front end dispatches `USER_ORGANISATION_DETAILS_UPDATED` to update the store.
 

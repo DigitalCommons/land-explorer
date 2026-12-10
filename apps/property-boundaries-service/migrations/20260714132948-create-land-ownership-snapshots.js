@@ -2,9 +2,9 @@
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
-  async up(queryInterface, Sequelize) {
-    await queryInterface.sequelize.query(
-      `CREATE TABLE land_ownership_snapshots (
+	async up(queryInterface, Sequelize) {
+		await queryInterface.sequelize.query(
+			`CREATE TABLE land_ownership_snapshots (
         id int NOT NULL AUTO_INCREMENT,
         title_no varchar(255) NOT NULL,
         snapshot_date date NOT NULL,
@@ -22,10 +22,10 @@ module.exports = {
         INDEX idx_snapshot_date_proprietor_name (snapshot_date, proprietor_name(255)),
         UNIQUE INDEX unique_title_snapshot_proprietor (title_no(100), snapshot_date, proprietor_name(255), company_registration_no(100))
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
-    );
-  },
+		);
+	},
 
-  async down(queryInterface, Sequelize) {
-    await queryInterface.dropTable("land_ownership_snapshots");
-  },
+	async down(queryInterface, Sequelize) {
+		await queryInterface.dropTable("land_ownership_snapshots");
+	},
 };

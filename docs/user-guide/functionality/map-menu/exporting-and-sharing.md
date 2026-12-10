@@ -79,8 +79,6 @@ A simple example of GeoJSON output might look as follows:
 }
 ```
 
-
-
 {% hint style="warning" %}
 Once you generate a GeoJSON link, anyone with the link will be able to access your map data.
 {% endhint %}
