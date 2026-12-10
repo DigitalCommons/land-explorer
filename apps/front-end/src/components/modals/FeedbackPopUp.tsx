@@ -12,7 +12,7 @@ const FeedbackPopUp = () => {
   );
   const feedbackPreference = useAppSelector((state) => state.user.askForFeedback);
 
-  const timeoutRef = useRef<any>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const closeModal = () => {
     dispatch({

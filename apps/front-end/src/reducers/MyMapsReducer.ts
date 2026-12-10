@@ -10,9 +10,9 @@ export type MyMap = {
     access: number;
   }[];
   viewed: boolean;
-  accessGrantedDate: Date;
-  createdDate: Date;
-  lastModified: Date;
+  accessGrantedDate: string;
+  createdDate: string;
+  lastModified: string;
 };
 
 type MyMapsState = {

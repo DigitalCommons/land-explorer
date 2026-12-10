@@ -42,7 +42,7 @@ export type OrgDetails = Pick<
 >;
 
 
-type UserPayload = {
+export type UserPayload = {
   id: string;
   firstName: string;
   lastName: string;

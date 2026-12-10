@@ -24,8 +24,10 @@ const LinkShare = () => {
             setLinkText(link);
             setStage("copy");
         }
-        catch (err: any) {
-            setLinkText(err.response.data);
+        catch (err) {
+            if (axios.isAxiosError(err) && err.response) {
+                setLinkText(err.response.data);
+            }
         }
     };
 

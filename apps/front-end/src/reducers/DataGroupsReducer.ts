@@ -1,6 +1,6 @@
 import { Action } from "../types";
 
-type DataGroup = {
+export type DataGroup = {
   id: number;
   title: string;
   hex_colour: string;

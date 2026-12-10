@@ -1,5 +1,7 @@
+import type { KeyColour } from "../../data/mapLayerKeyConfig";
+
 type Props = {
-  data: Record<string, any>;
+  data: Record<string, KeyColour>;
   name: string;
 };
 
@@ -32,13 +34,12 @@ const Key = ({ data, name }: Props) => (
        * Check if the color value is an object with fill/border or just a string
        * If it's an object, extract the fill and border properties
        */
-      const isColorObject = typeof data[key] === "object" && data[key] !== null;
-      const backgroundColor = isColorObject ? data[key].fill : data[key];
-      const borderColor = isColorObject ? data[key].border : "transparent";
+      const value = data[key];
+      const isColorObject = typeof value === "object" && value !== null;
+      const backgroundColor = isColorObject ? value.fill : value;
+      const borderColor = isColorObject ? value.border : "transparent";
       const borderStyle =
-        isColorObject && data[key].borderStyle
-          ? data[key].borderStyle
-          : "solid";
+        isColorObject && value.borderStyle ? value.borderStyle : "solid";
 
       return (
         <div

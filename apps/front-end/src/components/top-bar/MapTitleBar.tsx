@@ -81,7 +81,7 @@ const MapTitleBar = ({ expanded }: Props) => {
         payload: name,
       });
 
-      await dispatch(saveCurrentMap(false, false, name) as any);
+      await dispatch(saveCurrentMap(false, false, name));
       if (currentMapId === null) {
         // If this was a new map, load the map that we just saved
         dispatch(loadNewestMap());

@@ -35,7 +35,7 @@ export type Property = {
   polygons: PolygonGeom[];
 };
 
-type HighlightedProperties = {
+export type HighlightedProperties = {
   [titleNo: string]: Property;
 };
 

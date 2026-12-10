@@ -31,8 +31,8 @@ const NewMap = () => {
             className="button rounded-button-full  modal-button-confirm"
             onClick={async () => {
               dispatch({ type: "CLOSE_MODAL", payload: "newMap" });
-              await dispatch(autoSave() as any);
-              dispatch(newMap() as any);
+              await dispatch(autoSave());
+              dispatch(newMap());
             }}
           >
             {mapSaved ? "Yes" : "Ok"}

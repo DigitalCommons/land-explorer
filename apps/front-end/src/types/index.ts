@@ -10,6 +10,16 @@ export type LngLat = {
   lat: number;
 };
 
+/** A marker, polygon or line in the shape the map and data group save endpoints accept. */
+export type SavedObjectData = {
+  name: string;
+  description: string;
+  vertices?: GeoJSON.Position[] | GeoJSON.Position[][];
+  center: GeoJSON.Position;
+  length?: number;
+  area?: number;
+};
+
 export type ProprietorResult = {
   id: string | number;
   proprietorName: string;
