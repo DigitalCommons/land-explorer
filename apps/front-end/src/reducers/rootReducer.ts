@@ -20,30 +20,33 @@ import SearchReducer from "./SearchReducer";
 import { Action } from "../types";
 
 const appReducer = combineReducers({
-  menu: MenuReducer,
-  leftPane: LeftPaneReducer,
-  modal: ModalReducer,
-  map: MapReducer,
-  mapBaseLayer: MapBaseLayerReducer,
-  landDataLayers: LandDataLayersReducer,
-  markers: MarkersReducer,
-  user: UserReducer,
-  information: InformationReducer,
-  informationSections: InformationSectionsReducer,
-  drawings: DrawingsReducer,
-  readOnly: ReadOnlyReducer,
-  myMaps: MyMapsReducer,
-  mapMeta: MapMetaReducer,
-  landOwnership: LandOwnershipReducer,
-  dataGroups: DataGroupsReducer,
-  connectivity: ConnectivityReducer,
-  search: SearchReducer,
+	menu: MenuReducer,
+	leftPane: LeftPaneReducer,
+	modal: ModalReducer,
+	map: MapReducer,
+	mapBaseLayer: MapBaseLayerReducer,
+	landDataLayers: LandDataLayersReducer,
+	markers: MarkersReducer,
+	user: UserReducer,
+	information: InformationReducer,
+	informationSections: InformationSectionsReducer,
+	drawings: DrawingsReducer,
+	readOnly: ReadOnlyReducer,
+	myMaps: MyMapsReducer,
+	mapMeta: MapMetaReducer,
+	landOwnership: LandOwnershipReducer,
+	dataGroups: DataGroupsReducer,
+	connectivity: ConnectivityReducer,
+	search: SearchReducer,
 });
 
 type RootState = ReturnType<typeof appReducer>;
 
-const rootReducer = (state: RootState | undefined, action: Action): RootState => {  
-  return appReducer(state, action);
+const rootReducer = (
+	state: RootState | undefined,
+	action: Action,
+): RootState => {
+	return appReducer(state, action);
 };
 
 export default rootReducer;

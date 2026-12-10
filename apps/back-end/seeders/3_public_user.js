@@ -1,51 +1,54 @@
-'use strict';
+"use strict";
 
-const { faker } = require('@faker-js/faker');
-const enums = require('../lib/enums');
-const bcrypt = require('bcrypt');
+const { faker } = require("@faker-js/faker");
+const enums = require("../lib/enums");
+const bcrypt = require("bcrypt");
 
 module.exports = {
+	up: async (queryInterface, Sequelize) => {
+		const publicUserExists = await queryInterface.rawSelect(
+			"user",
+			{
+				where: {
+					id: -1,
+				},
+			},
+			["id"],
+		);
 
-    up: async (queryInterface, Sequelize) => {
-        const publicUserExists = await queryInterface.rawSelect('user', {
-            where: {
-                id: -1
-            }
-        }, ['id']);
+		if (publicUserExists) return Promise.resolve();
 
-        if (publicUserExists)
-            return Promise.resolve();
+		return queryInterface.bulkInsert("user", [
+			{
+				id: -1,
+				first_name: "Public",
+				last_name: "User",
+				address1: faker.location.streetAddress(),
+				address2: faker.location.secondaryAddress(),
+				city: faker.location.city(),
+				postcode: faker.location.zipCode(),
+				phone: faker.phone.number(),
 
-        return queryInterface.bulkInsert('user', [{
-            id: -1,
-            first_name: "Public",
-            last_name: "User",
-            address1: faker.location.streetAddress(),
-            address2: faker.location.secondaryAddress(),
-            city: faker.location.city(),
-            postcode: faker.location.zipCode(),
-            phone: faker.phone.number(),
+				marketing: faker.datatype.boolean(),
+				organisation: faker.company.name(),
+				organisation_number: faker.color.rgb(),
+				organisation_activity: enums.OrganisationSubType.PowerNetwork,
+				organisation_type: enums.OrganisationType.Commercial,
+				council_id: 0,
 
-            marketing: faker.datatype.boolean(),
-            organisation: faker.company.name(),
-            organisation_number: faker.color.rgb(),
-            organisation_activity: enums.OrganisationSubType.PowerNetwork,
-            organisation_type: enums.OrganisationType.Commercial,
-            council_id: 0,
+				// username: faker.internet.email(),
+				username: "public@landexplorer.com",
+				access: 2,
+				enabled: 1,
+				is_super_user: 1,
 
-            // username: faker.internet.email(),
-            username: "public@landexplorer.com",            
-            access: 2,
-            enabled: 1,
-            is_super_user: 1,
+				created_date: new Date(),
+				last_modified: new Date(),
+			},
+		]);
+	},
 
-            created_date: new Date(),
-            last_modified: new Date()
-        }]);
-    },
-
-    down: (queryInterface, Sequelize) => {
-        return queryInterface.bulkDelete('user', null, {});
-    }
-
+	down: (queryInterface, Sequelize) => {
+		return queryInterface.bulkDelete("user", null, {});
+	},
 };

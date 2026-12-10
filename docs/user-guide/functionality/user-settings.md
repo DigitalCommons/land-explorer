@@ -12,7 +12,7 @@ The My Account area allows you to update your account information and settings. 
 
 ### Resetting your Password
 
-To reset your password, go to the [User Settings](user-settings.md) menu (see image above) and select [My Account](user-settings.md#my-account), then Password - Edit.  Alternatively, if you are logged into your [LandExplorer](https://app.landexplorer.coop) account you can [click here](https://app.landexplorer.coop/app/my-account/password) to go directly to the Reset Password page.
+To reset your password, go to the [User Settings](user-settings.md) menu (see image above) and select [My Account](user-settings.md#my-account), then Password - Edit. Alternatively, if you are logged into your [LandExplorer](https://app.landexplorer.coop) account you can [click here](https://app.landexplorer.coop/app/my-account/password) to go directly to the Reset Password page.
 
 Reenter your new password twice and press Save Changes. Your password has now been updated.
 

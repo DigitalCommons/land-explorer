@@ -3,155 +3,155 @@ import sinon from "sinon";
 import esmock from "esmock";
 
 describe("MeiliSearch Client", () => {
-  let sandbox: sinon.SinonSandbox;
+	let sandbox: sinon.SinonSandbox;
 
-  beforeEach(() => {
-    sandbox = sinon.createSandbox();
-  });
+	beforeEach(() => {
+		sandbox = sinon.createSandbox();
+	});
 
-  afterEach(() => {
-    sandbox.restore();
-  });
+	afterEach(() => {
+		sandbox.restore();
+	});
 
-  describe("initMeiliSearch", () => {
-    it("should initialise MeiliSearch client successfully", async () => {
-      // Arrange
-      const adminKey = "admin-key-123";
-      const mockKeys = {
-        results: [
-          {
-            key: adminKey,
-            name: "Default Admin API Key",
-          },
-          {
-            key: "other-key",
-            name: "Other Key",
-          },
-        ],
-      };
+	describe("initMeiliSearch", () => {
+		it("should initialise MeiliSearch client successfully", async () => {
+			// Arrange
+			const adminKey = "admin-key-123";
+			const mockKeys = {
+				results: [
+					{
+						key: adminKey,
+						name: "Default Admin API Key",
+					},
+					{
+						key: "other-key",
+						name: "Other Key",
+					},
+				],
+			};
 
-      const mockInstance = {
-        getKeys: sandbox.stub().resolves(mockKeys),
-        isHealthy: sandbox.stub().resolves(true),
-      };
+			const mockInstance = {
+				getKeys: sandbox.stub().resolves(mockKeys),
+				isHealthy: sandbox.stub().resolves(true),
+			};
 
-      const meilisearchStub = sandbox.stub().returns(mockInstance);
+			const meilisearchStub = sandbox.stub().returns(mockInstance);
 
-      // Load module with the stub injected
-      const { initMeiliSearch } = await esmock("./client.js", {
-        meilisearch: { MeiliSearch: meilisearchStub },
-      });
+			// Load module with the stub injected
+			const { initMeiliSearch } = await esmock("./client.js", {
+				meilisearch: { MeiliSearch: meilisearchStub },
+			});
 
-      //Act
-      await initMeiliSearch();
+			//Act
+			await initMeiliSearch();
 
-      // Assert
-      expect(mockInstance.getKeys.calledOnce).to.be.true;
-      expect(mockInstance.isHealthy.calledOnce).to.be.true;
-    });
+			// Assert
+			expect(mockInstance.getKeys.calledOnce).to.be.true;
+			expect(mockInstance.isHealthy.calledOnce).to.be.true;
+		});
 
-    it("should throw error when admin key is not found", async () => {
-      // Arrange
-      const mockKeys = {
-        results: [{ key: "other-key", name: "Other Key" }],
-      };
+		it("should throw error when admin key is not found", async () => {
+			// Arrange
+			const mockKeys = {
+				results: [{ key: "other-key", name: "Other Key" }],
+			};
 
-      const mockInstance = {
-        getKeys: sandbox.stub().resolves(mockKeys),
-        isHealthy: sandbox.stub().resolves(true),
-      };
+			const mockInstance = {
+				getKeys: sandbox.stub().resolves(mockKeys),
+				isHealthy: sandbox.stub().resolves(true),
+			};
 
-      const meilisearchStub = sandbox.stub().returns(mockInstance);
+			const meilisearchStub = sandbox.stub().returns(mockInstance);
 
-      // Load module with the stub injected
-      const { initMeiliSearch } = await esmock("./client.js", {
-        meilisearch: { MeiliSearch: meilisearchStub },
-      });
+			// Load module with the stub injected
+			const { initMeiliSearch } = await esmock("./client.js", {
+				meilisearch: { MeiliSearch: meilisearchStub },
+			});
 
-      // Act & Assert
-      try {
-        await initMeiliSearch();
-        expect.fail("Should have thrown an error");
-      } catch (error: any) {
-        expect(error.message).to.equal("Meilisearch admin key not found");
-      }
-    });
+			// Act & Assert
+			try {
+				await initMeiliSearch();
+				expect.fail("Should have thrown an error");
+			} catch (error: any) {
+				expect(error.message).to.equal("Meilisearch admin key not found");
+			}
+		});
 
-    it("should throw error when MeiliSearch is not healthy", async () => {
-      // Arrange
-      const mockKeys = {
-        results: [{ key: "admin-key-123", name: "Default Admin API Key" }],
-      };
+		it("should throw error when MeiliSearch is not healthy", async () => {
+			// Arrange
+			const mockKeys = {
+				results: [{ key: "admin-key-123", name: "Default Admin API Key" }],
+			};
 
-      const mockInstance = {
-        getKeys: sandbox.stub().resolves(mockKeys),
-        isHealthy: sandbox.stub().resolves(false),
-      };
+			const mockInstance = {
+				getKeys: sandbox.stub().resolves(mockKeys),
+				isHealthy: sandbox.stub().resolves(false),
+			};
 
-      const meilisearchStub = sandbox.stub().returns(mockInstance);
+			const meilisearchStub = sandbox.stub().returns(mockInstance);
 
-      // Load module with the stub injected
-      const { initMeiliSearch } = await esmock("./client.js", {
-        meilisearch: { MeiliSearch: meilisearchStub },
-      });
+			// Load module with the stub injected
+			const { initMeiliSearch } = await esmock("./client.js", {
+				meilisearch: { MeiliSearch: meilisearchStub },
+			});
 
-      // Act & Assert
-      try {
-        await initMeiliSearch();
-        expect.fail("Should have thrown an error");
-      } catch (error: any) {
-        expect(error.message).to.equal("MeiliSearch is not healthy");
-      }
-    });
-  });
+			// Act & Assert
+			try {
+				await initMeiliSearch();
+				expect.fail("Should have thrown an error");
+			} catch (error: any) {
+				expect(error.message).to.equal("MeiliSearch is not healthy");
+			}
+		});
+	});
 
-  describe("getMeiliClient", () => {
-    it("should return the initialised MeiliSearch client", async () => {
-      // Arrange
-      const mockKeys = {
-        results: [{ key: "admin-key-123", name: "Default Admin API Key" }],
-      };
+	describe("getMeiliClient", () => {
+		it("should return the initialised MeiliSearch client", async () => {
+			// Arrange
+			const mockKeys = {
+				results: [{ key: "admin-key-123", name: "Default Admin API Key" }],
+			};
 
-      const mockInstance = {
-        getKeys: sandbox.stub().resolves(mockKeys),
-        isHealthy: sandbox.stub().resolves(true),
-      };
+			const mockInstance = {
+				getKeys: sandbox.stub().resolves(mockKeys),
+				isHealthy: sandbox.stub().resolves(true),
+			};
 
-      const meilisearchStub = sandbox.stub().returns(mockInstance);
+			const meilisearchStub = sandbox.stub().returns(mockInstance);
 
-      // Load module with the stub injected
-      const { initMeiliSearch, getMeiliClient } = await esmock("./client.js", {
-        meilisearch: { MeiliSearch: meilisearchStub },
-      });
+			// Load module with the stub injected
+			const { initMeiliSearch, getMeiliClient } = await esmock("./client.js", {
+				meilisearch: { MeiliSearch: meilisearchStub },
+			});
 
-      // Act
-      await initMeiliSearch();
-      const meiliClientInstance = getMeiliClient();
+			// Act
+			await initMeiliSearch();
+			const meiliClientInstance = getMeiliClient();
 
-      // Assert
-      expect(meiliClientInstance).to.equal(mockInstance);
-    });
+			// Assert
+			expect(meiliClientInstance).to.equal(mockInstance);
+		});
 
-    it("should throw error when client is not initialised", async () => {
-      // Arrange
-      const mockKeys = {
-        results: [{ key: "admin-key-123", name: "Default Admin API Key" }],
-      };
+		it("should throw error when client is not initialised", async () => {
+			// Arrange
+			const mockKeys = {
+				results: [{ key: "admin-key-123", name: "Default Admin API Key" }],
+			};
 
-      const mockInstance = {
-        getKeys: sandbox.stub().resolves(mockKeys),
-        isHealthy: sandbox.stub().resolves(true),
-      };
-      const meilisearchStub = sandbox.stub().returns(mockInstance);
+			const mockInstance = {
+				getKeys: sandbox.stub().resolves(mockKeys),
+				isHealthy: sandbox.stub().resolves(true),
+			};
+			const meilisearchStub = sandbox.stub().returns(mockInstance);
 
-      const { getMeiliClient } = await esmock("./client.js", {
-        meilisearch: { MeiliSearch: meilisearchStub },
-      });
+			const { getMeiliClient } = await esmock("./client.js", {
+				meilisearch: { MeiliSearch: meilisearchStub },
+			});
 
-      // Act & Assert
-      expect(() => {
-        getMeiliClient();
-      }).to.throw("MeiliSearch client not initialised");
-    });
-  });
+			// Act & Assert
+			expect(() => {
+				getMeiliClient();
+			}).to.throw("MeiliSearch client not initialised");
+		});
+	});
 });

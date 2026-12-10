@@ -1,5 +1,5 @@
 {
-  "extensions": ["ts"],
-  "spec": ["src/**/*.test.ts"],
-  "node-option": ["loader=ts-node/esm"]
+	"extensions": ["ts"],
+	"spec": ["src/**/*.test.ts"],
+	"node-option": ["loader=ts-node/esm"]
 }

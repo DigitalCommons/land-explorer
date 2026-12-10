@@ -1,4 +1,5 @@
 Our delivery pipe has the following stages:
+
 1. Inception & Prioritisation
 2. Development
 3. Review & Test
@@ -7,6 +8,7 @@ Our delivery pipe has the following stages:
 ## 1. Inception and Prioritisation
 
 Enhancement and development tasks will come from:
+
 - Bugs
 - User Feature requests
 - Roadmap
@@ -17,6 +19,7 @@ Published roadmap coming soon.
 Prioritisation happens in fortnightly team meetings.
 
 Bugs are prioritised by considering the following criteria:
+
 - How many users are impacted?
 - How critical is the feature impacted?
 - Is there a workaround?
@@ -40,6 +43,7 @@ We aim for one release a month. Release testing should confirm a base set of fea
 
 To prepare a release add a tag and Coolify will put it up on staging at
 https://stage.app.landexplorer.coop
+
 ```
 TAG=v1.5.0
 git switch main && git pull
@@ -50,11 +54,13 @@ gh run watch # Optional, to see the staging deployment
 ```
 
 To promote that version to production at https://app.landexplorer.coop
+
 ```
 gh workflow run release-promote.yml -f tag=v1.5.0
 ```
 
 To list the releases:
+
 ```
 git fetch --tags origin
 git tag -l --sort=-v:refname
@@ -62,6 +68,7 @@ gh release list
 ```
 
 To list the current version on staging and production:
+
 ```
 git tag --points-at origin/staging
 git tag --points-at origin/production

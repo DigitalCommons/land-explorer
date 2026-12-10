@@ -45,7 +45,7 @@ Instead, `src/tailwind.css` imports Preflight inside a CSS [`@scope`](https://de
 
 ```css
 @scope (.shadcn-scope) {
-  @import "tailwindcss/preflight.css" layer(base);
+	@import "tailwindcss/preflight.css" layer(base);
 }
 ```
 

@@ -1,5 +1,5 @@
 export type UserGuideStatusData = {
-  userGuidePromptSeen: boolean;
-  viewedUserGuide: boolean;
-  viewedSource?: string;
+	userGuidePromptSeen: boolean;
+	viewedUserGuide: boolean;
+	viewedSource?: string;
 };
