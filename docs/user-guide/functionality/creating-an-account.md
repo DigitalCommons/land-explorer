@@ -16,7 +16,7 @@ To start using LandExplorer for the first time you need to create an account. If
 
 <figure><img src="../.gitbook/assets/login.png" alt=""><figcaption></figcaption></figure>
 
-Fill in the details to register your account. Note that most fields are optional - those that aren't say (Required) in the text field. \
+Fill in the details to register your account. Note that most fields are optional - those that aren't say (Required) in the text field.\
 \
 Though optional, it helps us out to know the types of organisations using LandExplorer, so please do fill this in as best you can. You will need to check the box agreeing to our [Terms of Use.](https://digitalcommons.coop/terms-of-use/) Don't forget to sign up for our (infrequent, but high quality) newsletter to keep abreast of updates.
 

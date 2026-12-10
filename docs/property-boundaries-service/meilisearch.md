@@ -3,6 +3,7 @@
 [Meilisearch](https://www.meilisearch.com/) is used for fuzzy searching of proprietors.
 
 ### Local Docker Setup
+
 1. Ensure Docker is installed and is running
 2. Run `docker compose up -d`
 
@@ -15,16 +16,18 @@ Data is stored in a named Docker volume (`meilisearch_data`) and persists across
 
 Meilisearch runs on the same servers as the property boundaries service - dev-2, staging-2, and prod-2. It is deployed as a Docker container via the Ansible playbook in the `technology-and-infrastructure` repo.
 
-The `MEILI_MASTER_KEY` for each environment is stored in the password store and is passed to the container by the Ansible playbook. 
+The `MEILI_MASTER_KEY` for each environment is stored in the password store and is passed to the container by the Ansible playbook.
 
 Unlike the local setup, deployed instances run with `MEILI_ENV=production`, which disables the web dashboard and requires authentication for all API calls.
 
 ### Client
+
 The Meilisearch client is initialised in the `start()` method of `app.ts`. It connects to Meilisearch using the master key, retrieves the auto-generated 'Default Admin API Key', and uses this key to set up the client for backend queries.
 
 If Meilisearch initialisation fails, the application logs the error and continues running. This prevents the app from failing entirely due to Meilisearch issues, allowing the frontend to display an error when fuzzy searching is unavailable
 
 To use this client, call
+
 ```
 getMeiliClient();
 ```
@@ -35,6 +38,7 @@ from `src/meilisearch/client.js`
 The `proprietors` Meilisearch index holds all distinct proprietor names from the `land_ownerships` table and is used for fuzzy proprietor search.
 
 Each document has the shape:
+
 ```json
 { "id": "a1b2c3d4e5f60718", "name": "Some Company Ltd" }
 ```
@@ -81,26 +85,28 @@ If the Meilisearch client has not been initialised (e.g. Meilisearch is unavaila
 Query parameters:
 
 | Parameter    | Required | Default | Description                              |
-|--------------|----------|---------|------------------------------------------|
+| ------------ | -------- | ------- | ---------------------------------------- |
 | `searchTerm` | Yes      | —       | The name (or partial name) to search for |
 | `page`       | No       | `1`     | Page number (positive integer)           |
 | `pageSize`   | No       | `10`    | Results per page (1–100)                 |
 | `secret`     | Yes      | —       | API secret for authentication            |
 
 Example request:
+
 ```
 GET /api/proprietors?searchTerm=Cambri&page=1&pageSize=10&secret=<secret>
 ```
 
 Example response:
+
 ```json
 {
-  "results": [
-    { "id": "a1b2c3d4e5f60718", "proprietorName": "Cambridge Council" }
-  ],
-  "page": 1,
-  "pageSize": 10,
-  "totalResults": 3453
+	"results": [
+		{ "id": "a1b2c3d4e5f60718", "proprietorName": "Cambridge Council" }
+	],
+	"page": 1,
+	"pageSize": 10,
+	"totalResults": 3453
 }
 ```
 

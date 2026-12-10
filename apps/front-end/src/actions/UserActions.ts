@@ -1,133 +1,133 @@
 import { AppDispatch, RootState } from "@/store";
 import {
-  getRequest,
-  postRequest,
-  postRequestWithResponse,
+	getRequest,
+	postRequest,
+	postRequestWithResponse,
 } from "./RequestActions";
 import {
-  optInAndSetAnalyticsUser,
-  optOutAndResetAnalyticsUser,
+	optInAndSetAnalyticsUser,
+	optOutAndResetAnalyticsUser,
 } from "@/analytics";
 import { UserGuideStatusData } from "@/types/user";
 import { OrgDetails, UserPayload } from "@/reducers/UserReducer";
 
 export const getUserDetails = () => {
-  return async (dispatch: AppDispatch) => {
-    const userData = await dispatch(
-      getRequest<UserPayload>("/api/user/details"),
-    );
-    if (userData) {
-      dispatch({ type: "POPULATE_USER", payload: userData });
-      if (userData.analyticsConsent === true) {
-        try {
-          await optInAndSetAnalyticsUser(userData.analyticsUserHash);
-        } catch {
-          // analytics failure should not prevent the app from loading
-        }
-      } else if (userData.analyticsConsent === false) {
-        optOutAndResetAnalyticsUser();
-      }
-    }
-  };
+	return async (dispatch: AppDispatch) => {
+		const userData = await dispatch(
+			getRequest<UserPayload>("/api/user/details"),
+		);
+		if (userData) {
+			dispatch({ type: "POPULATE_USER", payload: userData });
+			if (userData.analyticsConsent === true) {
+				try {
+					await optInAndSetAnalyticsUser(userData.analyticsUserHash);
+				} catch {
+					// analytics failure should not prevent the app from loading
+				}
+			} else if (userData.analyticsConsent === false) {
+				optOutAndResetAnalyticsUser();
+			}
+		}
+	};
 };
 
 export const getAskForFeedback = () => {
-  return async (dispatch: AppDispatch) => {
-    const response = await dispatch(
-      getRequest<{ askForFeedback: boolean }>("/api/user/ask-for-feedback"),
-    );
-    // Always extract the boolean not the object
-    if (response && typeof response.askForFeedback === "boolean") {
-      dispatch({
-        type: "USER_FEEDBACK_STATUS",
-        payload: response.askForFeedback,
-      });
-    }
-  };
+	return async (dispatch: AppDispatch) => {
+		const response = await dispatch(
+			getRequest<{ askForFeedback: boolean }>("/api/user/ask-for-feedback"),
+		);
+		// Always extract the boolean not the object
+		if (response && typeof response.askForFeedback === "boolean") {
+			dispatch({
+				type: "USER_FEEDBACK_STATUS",
+				payload: response.askForFeedback,
+			});
+		}
+	};
 };
 
 export const setAskForFeedback = (status: boolean) => {
-  return async (dispatch: AppDispatch) => {
-    const success = await dispatch(
-      postRequest("/api/user/ask-for-feedback", { askForFeedback: status }),
-    );
+	return async (dispatch: AppDispatch) => {
+		const success = await dispatch(
+			postRequest("/api/user/ask-for-feedback", { askForFeedback: status }),
+		);
 
-    if (success) {
-      dispatch({
-        type: "USER_FEEDBACK_STATUS",
-        payload: status,
-      });
-    }
-  };
+		if (success) {
+			dispatch({
+				type: "USER_FEEDBACK_STATUS",
+				payload: status,
+			});
+		}
+	};
 };
 
 export const setAnalyticsConsent = (status: boolean) => {
-  return async (dispatch: AppDispatch) => {
-    const response = await dispatch(
-      postRequestWithResponse<{ analyticsUserHash: string }>(
-        "/api/user/analytics-consent",
-        {
-          analyticsConsent: status,
-        },
-      ),
-    );
-    if (response === null) {
-      return false;
-    }
+	return async (dispatch: AppDispatch) => {
+		const response = await dispatch(
+			postRequestWithResponse<{ analyticsUserHash: string }>(
+				"/api/user/analytics-consent",
+				{
+					analyticsConsent: status,
+				},
+			),
+		);
+		if (response === null) {
+			return false;
+		}
 
-    const analyticsUserHash: string = response.analyticsUserHash ?? "";
-    dispatch({
-      type: "USER_ANALYTICS_CONSENT_STATUS",
-      payload: { analyticsConsent: status, analyticsUserHash },
-    });
+		const analyticsUserHash: string = response.analyticsUserHash ?? "";
+		dispatch({
+			type: "USER_ANALYTICS_CONSENT_STATUS",
+			payload: { analyticsConsent: status, analyticsUserHash },
+		});
 
-    if (status) {
-      try {
-        await optInAndSetAnalyticsUser(analyticsUserHash);
-      } catch {
-        // analytics failure should not prevent consent from being saved
-      }
-    } else {
-      optOutAndResetAnalyticsUser();
-    }
+		if (status) {
+			try {
+				await optInAndSetAnalyticsUser(analyticsUserHash);
+			} catch {
+				// analytics failure should not prevent consent from being saved
+			}
+		} else {
+			optOutAndResetAnalyticsUser();
+		}
 
-    return true;
-  };
+		return true;
+	};
 };
 
 export const setUserGuidePromptSeen = (
-  userGuideStatusData: UserGuideStatusData,
+	userGuideStatusData: UserGuideStatusData,
 ) => {
-  return async (dispatch: AppDispatch) => {
-    const success = await dispatch(
-      postRequest("/api/user/user-guide-prompt-seen", {
-        userGuidePromptSeen: userGuideStatusData.userGuidePromptSeen,
-        viewedUserGuide: userGuideStatusData.viewedUserGuide,
-        viewedSource: userGuideStatusData.viewedSource,
-      }),
-    );
-    if (success) {
-      dispatch({
-        type: "USER_GUIDE_PROMPT_SEEN",
-        payload: userGuideStatusData,
-      });
-    }
-  };
+	return async (dispatch: AppDispatch) => {
+		const success = await dispatch(
+			postRequest("/api/user/user-guide-prompt-seen", {
+				userGuidePromptSeen: userGuideStatusData.userGuidePromptSeen,
+				viewedUserGuide: userGuideStatusData.viewedUserGuide,
+				viewedSource: userGuideStatusData.viewedSource,
+			}),
+		);
+		if (success) {
+			dispatch({
+				type: "USER_GUIDE_PROMPT_SEEN",
+				payload: userGuideStatusData,
+			});
+		}
+	};
 };
 
 export const updateOrganisationDetails = (details: OrgDetails) => {
-  return async (dispatch: AppDispatch) => {
-    const success = await dispatch(
-      postRequest("/api/userOrganisation/details", details),
-    );
+	return async (dispatch: AppDispatch) => {
+		const success = await dispatch(
+			postRequest("/api/userOrganisation/details", details),
+		);
 
-    if (success) {
-      dispatch({
-        type: "USER_ORGANISATION_DETAILS_UPDATED",
-        payload: details,
-      });
-    }
+		if (success) {
+			dispatch({
+				type: "USER_ORGANISATION_DETAILS_UPDATED",
+				payload: details,
+			});
+		}
 
-    return success;
-  };
+		return success;
+	};
 };

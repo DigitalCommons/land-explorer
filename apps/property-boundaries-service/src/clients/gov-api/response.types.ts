@@ -1,9 +1,9 @@
 export type FullDatasetResponse = {
-  result: {
-    download_url: string;
-  };
+	result: {
+		download_url: string;
+	};
 };
 
 export type DataSet = {
-  downloadUrl: string;
+	downloadUrl: string;
 };

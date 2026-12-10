@@ -9,11 +9,11 @@
  *   CORS_ORIGINS=https://dev.cool.landexplorer.coop
  */
 export function getCorsOrigins(): string[] {
-  return (
-    process.env.CORS_ORIGINS ??
-    (process.env.NODE_ENV === "development" ? "http://localhost:8080" : "")
-  )
-    .split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean);
+	return (
+		process.env.CORS_ORIGINS ??
+		(process.env.NODE_ENV === "development" ? "http://localhost:8080" : "")
+	)
+		.split(",")
+		.map((origin) => origin.trim())
+		.filter(Boolean);
 }

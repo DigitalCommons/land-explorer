@@ -1,9 +1,9 @@
 "use strict";
 
 module.exports = {
-  async up(queryInterface, Sequelize) {
-    await queryInterface.sequelize.query(
-      `create table auth_session (
+	async up(queryInterface, Sequelize) {
+		await queryInterface.sequelize.query(
+			`create table auth_session (
             id varchar(36) not null primary key, 
             expiresAt timestamp(3) not null, 
             token varchar(255) not null unique, 
@@ -15,9 +15,9 @@ module.exports = {
             INDEX auth_session_userId_idx (userId),
             FOREIGN KEY (userId) REFERENCES auth_user (id) ON DELETE CASCADE
           );`,
-    );
-  },
-  async down(queryInterface, Sequelize) {
-    await queryInterface.sequelize.query(`DROP TABLE IF EXISTS auth_session;`);
-  },
+		);
+	},
+	async down(queryInterface, Sequelize) {
+		await queryInterface.sequelize.query(`DROP TABLE IF EXISTS auth_session;`);
+	},
 };

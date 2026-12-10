@@ -42,17 +42,19 @@ error.
 
 ```json
 {
-    "proprietorName": "Acme Ltd",
-    "companyRegNumber": "12345678",
-    "year": 2020,
-    "ownerships": [
-        {
-            "titleNumber": "AB123456",
-            "address": "1 Main St, Anytown",
-            "polygons": [{ "polyId": 1, "geom": { "type": "Polygon", "coordinates": [] } }]
-        }
-    ],
-    "totalResults": 1
+	"proprietorName": "Acme Ltd",
+	"companyRegNumber": "12345678",
+	"year": 2020,
+	"ownerships": [
+		{
+			"titleNumber": "AB123456",
+			"address": "1 Main St, Anytown",
+			"polygons": [
+				{ "polyId": 1, "geom": { "type": "Polygon", "coordinates": [] } }
+			]
+		}
+	],
+	"totalResults": 1
 }
 ```
 
@@ -63,7 +65,9 @@ A title can have more than one polygon, in which case they're all listed under t
 range, or neither `proprietorName` nor `companyRegistrationNo` given).
 
 ```json
-{ "message": "\"value\" must contain at least one of [proprietorName, companyRegistrationNo]" }
+{
+	"message": "\"value\" must contain at least one of [proprietorName, companyRegistrationNo]"
+}
 ```
 
 **403 Forbidden** - returned when `secret` is missing or incorrect.

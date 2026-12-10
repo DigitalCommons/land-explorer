@@ -19,9 +19,9 @@ renders**, the way `button.tsx` does:
 
 ```tsx
 <ButtonPrimitive
-  className={cn("shadcn-scope", buttonVariants({ variant, size, className }))}
-  {...props}
-/>
+	className={cn("shadcn-scope", buttonVariants({ variant, size, className }))}
+	{...props}
+/>;
 ```
 
 This is not automatic - the shadcn CLI has no idea `shadcn-scope` exists,

@@ -2,149 +2,148 @@ import { UserGuideStatusData } from "@/types/user";
 import { Action } from "../types";
 
 export type User = {
-  id: string;
-  initials: string;
-  pic: string;
-  firstName: string;
-  lastName: string;
-  address: string;
-  address1: string;
-  address2: string;
-  city: string;
-  postcode: string;
-  marketing: string;
-  organisation: string;
-  organisationNumber: string;
-  organisationType: string;
-  organisationTypeOther: string;
-  organisationActivity: string;  
-  phone: string;
-  username: string;
-  populated: boolean;
-  privileged: boolean;
-  askForFeedback: boolean;
-  analyticsConsent: boolean | null;
-  analyticsUserHash: string;
-  sessionId: string;
-  userGuidePromptSeen: boolean;
+	id: string;
+	initials: string;
+	pic: string;
+	firstName: string;
+	lastName: string;
+	address: string;
+	address1: string;
+	address2: string;
+	city: string;
+	postcode: string;
+	marketing: string;
+	organisation: string;
+	organisationNumber: string;
+	organisationType: string;
+	organisationTypeOther: string;
+	organisationActivity: string;
+	phone: string;
+	username: string;
+	populated: boolean;
+	privileged: boolean;
+	askForFeedback: boolean;
+	analyticsConsent: boolean | null;
+	analyticsUserHash: string;
+	sessionId: string;
+	userGuidePromptSeen: boolean;
 };
 
 export type OrgDetails = Pick<
-  User,
-  | "organisation"
-  | "organisationNumber"
-  | "organisationType"
-  | "organisationActivity"
-  | "address1"
-  | "address2"
-  | "city"
-  | "postcode"
+	User,
+	| "organisation"
+	| "organisationNumber"
+	| "organisationType"
+	| "organisationActivity"
+	| "address1"
+	| "address2"
+	| "city"
+	| "postcode"
 >;
 
-
 export type UserPayload = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  address?: string;
-  address1?: string;
-  address2?: string;
-  city?: string;
-  postcode?: string;
-  marketing?: string;
-  organisation?: string;
-  organisationNumber?: string;
-  organisationType?: string;
-  organisationActivity?: string;
-  phone?: string;
-  username?: string;
-  pic?: string;
-  is_super_user?: boolean;
-  analyticsConsent: boolean | null;
-  userGuidePromptSeen: boolean;
-  analyticsUserHash: string;
+	id: string;
+	firstName: string;
+	lastName: string;
+	address?: string;
+	address1?: string;
+	address2?: string;
+	city?: string;
+	postcode?: string;
+	marketing?: string;
+	organisation?: string;
+	organisationNumber?: string;
+	organisationType?: string;
+	organisationActivity?: string;
+	phone?: string;
+	username?: string;
+	pic?: string;
+	is_super_user?: boolean;
+	analyticsConsent: boolean | null;
+	userGuidePromptSeen: boolean;
+	analyticsUserHash: string;
 };
 
 const getInitialState = (): User => ({
-  id: "",
-  initials: "",
-  pic: "",
-  firstName: "",
-  lastName: "",
-  address: "",
-  address1: "",
-  address2: "",
-  city: "",
-  postcode: "",
-  marketing: "",
-  organisation: "",
-  organisationNumber: "",
-  organisationType: "",
-  organisationTypeOther: "",
-  organisationActivity: "",  
-  phone: "",
-  username: "",
-  populated: false,
-  privileged: false,
-  askForFeedback: true,
-  analyticsConsent: null,
-  sessionId: crypto.randomUUID(),
-  userGuidePromptSeen: false,
-  analyticsUserHash: "",
+	id: "",
+	initials: "",
+	pic: "",
+	firstName: "",
+	lastName: "",
+	address: "",
+	address1: "",
+	address2: "",
+	city: "",
+	postcode: "",
+	marketing: "",
+	organisation: "",
+	organisationNumber: "",
+	organisationType: "",
+	organisationTypeOther: "",
+	organisationActivity: "",
+	phone: "",
+	username: "",
+	populated: false,
+	privileged: false,
+	askForFeedback: true,
+	analyticsConsent: null,
+	sessionId: crypto.randomUUID(),
+	userGuidePromptSeen: false,
+	analyticsUserHash: "",
 });
 
 type AnalyticsConsentStatus = Pick<
-  User,
-  "analyticsConsent" | "analyticsUserHash"
+	User,
+	"analyticsConsent" | "analyticsUserHash"
 >;
 
 type UserAction =
-  | (Action<UserPayload> & { type: "POPULATE_USER" })
-  | (Action<boolean> & { type: "USER_FEEDBACK_STATUS" })
-  | (Action<AnalyticsConsentStatus> & {
-      type: "USER_ANALYTICS_CONSENT_STATUS";
-    })
-  | (Action<UserGuideStatusData> & { type: "USER_GUIDE_PROMPT_SEEN" })
-  | (Action<OrgDetails> & { type: "USER_ORGANISATION_DETAILS_UPDATED" })
-  | Action;
+	| (Action<UserPayload> & { type: "POPULATE_USER" })
+	| (Action<boolean> & { type: "USER_FEEDBACK_STATUS" })
+	| (Action<AnalyticsConsentStatus> & {
+			type: "USER_ANALYTICS_CONSENT_STATUS";
+	  })
+	| (Action<UserGuideStatusData> & { type: "USER_GUIDE_PROMPT_SEEN" })
+	| (Action<OrgDetails> & { type: "USER_ORGANISATION_DETAILS_UPDATED" })
+	| Action;
 
 export default (state: User = getInitialState(), action: UserAction): User => {
-  switch (action.type) {
-    case "POPULATE_USER": {
-      const payload = action.payload as UserPayload;
-      return {
-        ...state,
-        ...payload,
-        populated: true,
-        privileged: !!payload.is_super_user,
-        initials:
-          payload.firstName[0].toUpperCase() +
-          payload.lastName[0].toUpperCase(),
-        analyticsConsent: payload.analyticsConsent ?? null,
-      };
-    }
-    case "USER_FEEDBACK_STATUS":
-      return {
-        ...state,
-        askForFeedback: action.payload as boolean,
-      };
-    case "USER_ANALYTICS_CONSENT_STATUS":
-      return {
-        ...state,
-        ...(action.payload as AnalyticsConsentStatus),
-      };
-    case "USER_GUIDE_PROMPT_SEEN":
-      const payload = action.payload as UserGuideStatusData;
-      return {
-        ...state,
-        userGuidePromptSeen: payload.userGuidePromptSeen,
-      };
-    case "USER_ORGANISATION_DETAILS_UPDATED":
-      return {
-        ...state,
-        ...(action.payload as OrgDetails),
-      };
-    default:
-      return state;
-  }
+	switch (action.type) {
+		case "POPULATE_USER": {
+			const payload = action.payload as UserPayload;
+			return {
+				...state,
+				...payload,
+				populated: true,
+				privileged: !!payload.is_super_user,
+				initials:
+					payload.firstName[0].toUpperCase() +
+					payload.lastName[0].toUpperCase(),
+				analyticsConsent: payload.analyticsConsent ?? null,
+			};
+		}
+		case "USER_FEEDBACK_STATUS":
+			return {
+				...state,
+				askForFeedback: action.payload as boolean,
+			};
+		case "USER_ANALYTICS_CONSENT_STATUS":
+			return {
+				...state,
+				...(action.payload as AnalyticsConsentStatus),
+			};
+		case "USER_GUIDE_PROMPT_SEEN":
+			const payload = action.payload as UserGuideStatusData;
+			return {
+				...state,
+				userGuidePromptSeen: payload.userGuidePromptSeen,
+			};
+		case "USER_ORGANISATION_DETAILS_UPDATED":
+			return {
+				...state,
+				...(action.payload as OrgDetails),
+			};
+		default:
+			return state;
+	}
 };

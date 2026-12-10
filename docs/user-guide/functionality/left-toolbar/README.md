@@ -11,4 +11,3 @@ You can collapse the left toolbar by clicking the 'x'. You can then expand it ag
 <figure><img src="../../.gitbook/assets/cogmenuclosed.png" alt=""><figcaption></figcaption></figure>
 
 For details about the different functions within the map menu see the sections on [Drawing Tools](drawing-tools.md), [Layers](data-layers/), [Map Info](land-information.md) and [Land Ownership](data-layers/land-ownership/).
-

@@ -33,13 +33,13 @@ Open LX at http://localhost:28080
 
 The host ports are deliberately uncommon so they don't clash with other things you might have running:
 
-| Host port | Service (container) | Container port |
-| --- | --- | --- |
-| 28080 | Caddy - front-end for end users (lx-fe) | 80 |
-| 24000 | Back-end API (lx-be) | 4000 |
-| 24001 | PBS API (lx-pbs) | 4000 |
-| 23306 | MySQL (lx-mysql) | 3306 |
-| 27700 | Meilisearch (lx-meilisearch) | 7700 |
+| Host port | Service (container)                     | Container port |
+| --------- | --------------------------------------- | -------------- |
+| 28080     | Caddy - front-end for end users (lx-fe) | 80             |
+| 24000     | Back-end API (lx-be)                    | 4000           |
+| 24001     | PBS API (lx-pbs)                        | 4000           |
+| 23306     | MySQL (lx-mysql)                        | 3306           |
+| 27700     | Meilisearch (lx-meilisearch)            | 7700           |
 
 The SPA calls the API same-origin (the front-end's Caddy proxies /api to the
 back-end), so the host ports aren't coupled; 24000 is only for hitting the
@@ -79,7 +79,7 @@ There are two kinds of config:
 - dev throwaways - inlined in docker-compose.local.yml (DB host/user/password, `devsecret`). Nothing to do.
 - real secrets - in `docker.env` (download from Bitwarden, see `docker.env.example`). The back-end and PBS load it at runtime via `env_file:`; the front-end map keys are build args fed by `--env-file docker.env`. Without keys the app and login work but the map won't render and emails won't send.
 
-`.env.example` in each repo is the reference list of every variable and is what you copy to `.env` for *native* (non-Docker) dev - it is not read by the containers.
+`.env.example` in each repo is the reference list of every variable and is what you copy to `.env` for _native_ (non-Docker) dev - it is not read by the containers.
 
 ### Populating property data and proprietor search
 
@@ -109,7 +109,6 @@ Two issues:
 
 - It will take a **LONG TIME** - possibly several days and needs real GOV_API_* keys in docker.env - if you start it at updateProprietors instead it will re-index land_ownerships instead of starting from the beginning
 - The downloadInspire task for the INSPIRE boundaries from https://use-land-property-data.service.gov.uk/datasets/inspire/download is failing - it is failing in the non-docker version - see https://github.com/DigitalCommons/property-boundaries-service/issues/45
-
 
 ### Individual images
 

@@ -16,49 +16,49 @@ const sender = "landexplorer@digitalcommons.coop";
 const senderName = "LandExplorer";
 
 type ResetPasswordData = {
-  user: User;
-  url: string;
-  token: string;
+	user: User;
+	url: string;
+	token: string;
 };
 
 export async function sendPasswordReset(
-  { user, url }: ResetPasswordData,
-  request?: Request,
+	{ user, url }: ResetPasswordData,
+	request?: Request,
 ) {
-  try {
-    const fullUrl = new URL(url);
-    fullUrl.searchParams.set("callbackURL", RESET_PASSWORD_CALLBACK_URL);
+	try {
+		const fullUrl = new URL(url);
+		fullUrl.searchParams.set("callbackURL", RESET_PASSWORD_CALLBACK_URL);
 
-    const html = await renderResetPasswordEmail({
-      name: user.name,
-      url: fullUrl.toString(),
-      expiryMinutes: RESET_PASSWORD_EXPIRY_SECONDS / 60,
-    });
-    // Not awaited - Better Auth waits for this function, so waiting on SendGrid
-    // would make a registered email respond slower than an unknown one. The
-    // catch stops a failed send becoming an unhandledRejection, which exits
-    // the server in server.ts
-    sgMail
-      .send({
-        to: user.email,
-        from: {
-          name: senderName,
-          email: sender,
-        },
-        subject: "Reset your LandExplorer password",
-        html,
-        attachments: [logoAttachment()],
-      })
-      .catch((error) => console.error(error));
-  } catch (error) {
-    console.error(error);
-  }
+		const html = await renderResetPasswordEmail({
+			name: user.name,
+			url: fullUrl.toString(),
+			expiryMinutes: RESET_PASSWORD_EXPIRY_SECONDS / 60,
+		});
+		// Not awaited - Better Auth waits for this function, so waiting on SendGrid
+		// would make a registered email respond slower than an unknown one. The
+		// catch stops a failed send becoming an unhandledRejection, which exits
+		// the server in server.ts
+		sgMail
+			.send({
+				to: user.email,
+				from: {
+					name: senderName,
+					email: sender,
+				},
+				subject: "Reset your LandExplorer password",
+				html,
+				attachments: [logoAttachment()],
+			})
+			.catch((error) => console.error(error));
+	} catch (error) {
+		console.error(error);
+	}
 }
 
 type VerificationOTPData = {
-  email: string;
-  otp: string;
-  type: "sign-in" | "email-verification" | "forget-password" | "change-email";
+	email: string;
+	otp: string;
+	type: "sign-in" | "email-verification" | "forget-password" | "change-email";
 };
 
 /**
@@ -67,62 +67,62 @@ type VerificationOTPData = {
  * switched off.
  */
 export async function sendVerificationOTP({
-  email,
-  otp,
-  type,
+	email,
+	otp,
+	type,
 }: VerificationOTPData) {
-  if (type !== "email-verification" && type !== "change-email") {
-    console.error(`No email is set up for ${type} codes`);
-    return;
-  }
+	if (type !== "email-verification" && type !== "change-email") {
+		console.error(`No email is set up for ${type} codes`);
+		return;
+	}
 
-  try {
-    const html = await renderVerificationEmail({
-      email,
-      code: otp,
-      expiryMinutes: VERIFICATION_CODE_EXPIRY_SECONDS / 60,
-    });
-    // Not awaited - Better Auth waits for this function, so waiting on SendGrid
-    // would make a verification email respond slower than an unknown one. The
-    // catch stops a failed send becoming an unhandledRejection, which exits
-    // the server in server.ts
-    sgMail
-      .send({
-        to: email,
-        from: {
-          name: senderName,
-          email: sender,
-        },
-        subject: "Your LandExplorer verification code",
-        html,
-        attachments: [logoAttachment()],
-      })
-      .catch((error) => console.error(error));
-  } catch (error) {
-    console.error(error);
-  }
+	try {
+		const html = await renderVerificationEmail({
+			email,
+			code: otp,
+			expiryMinutes: VERIFICATION_CODE_EXPIRY_SECONDS / 60,
+		});
+		// Not awaited - Better Auth waits for this function, so waiting on SendGrid
+		// would make a verification email respond slower than an unknown one. The
+		// catch stops a failed send becoming an unhandledRejection, which exits
+		// the server in server.ts
+		sgMail
+			.send({
+				to: email,
+				from: {
+					name: senderName,
+					email: sender,
+				},
+				subject: "Your LandExplorer verification code",
+				html,
+				attachments: [logoAttachment()],
+			})
+			.catch((error) => console.error(error));
+	} catch (error) {
+		console.error(error);
+	}
 }
 
 export async function sendRegisteredEmail(
-  email: string,
-  name: string,
-  appUrl: string,
+	email: string,
+	name: string,
+	appUrl: string,
 ) {
-  try {
-    const html = await renderRegisteredEmail({ name, url: appUrl });
-    sgMail
-      .send({
-        to: email,
-        from: {
-          name: senderName,
-          email: sender,
-        },
-        subject: `${name}, you have registered on LandExplorer!`,
-        html,
-        attachments: [logoAttachment()],
-      })
-      .catch((error) => console.error(error));
-  } catch (error) {
-    console.error(error);
-  }
+	try {
+		const html = await renderRegisteredEmail({ name, url: appUrl });
+		sgMail
+			.send({
+				to: email,
+				from: {
+					name: senderName,
+					email: sender,
+				},
+				subject: `${name}, you have registered on LandExplorer!`,
+				html,
+				attachments: [logoAttachment()],
+			})
+			.catch((error) => console.error(error));
+	} catch (error) {
+		console.error(error);
+	}
 }
