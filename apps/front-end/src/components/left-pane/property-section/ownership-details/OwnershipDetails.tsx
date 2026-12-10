@@ -2,11 +2,18 @@ import { useState } from "react";
 import ProprietorCard from "./proprietor-card/ProprietorCard";
 import PropertySectionSmallPrint from "../property-section-small-print/PropertySectionSmallPrint";
 
+type Proprietor = {
+  name?: string;
+  address: string;
+  category: string;
+  number: string;
+};
+
 type Props = {
   title_no: string;
   tenure: string;
   dateAdded: string;
-  proprietors: any[];
+  proprietors: Proprietor[];
 };
 
 const OwnershipDetails = ({ title_no, tenure, dateAdded, proprietors }: Props) => {
@@ -53,7 +60,7 @@ const OwnershipDetails = ({ title_no, tenure, dateAdded, proprietors }: Props) =
             {proprietors.map((proprietor, index) => (
               <ProprietorCard
                 key={index}
-                name={proprietor.name}
+                name={proprietor.name ?? ""}
                 address={proprietor.address}
                 category={proprietor.category}
                 number={proprietor.number}

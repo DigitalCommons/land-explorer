@@ -12,7 +12,7 @@ const Download = () => {
     const dispatch = useAppDispatch();
 
     const downloadMap = async () => {
-        const mapToDownload = maps.find((map: any) => map.eid === currentMapId);
+        const mapToDownload = maps.find((map) => map.eid === currentMapId);
         const mapName = mapToDownload?.name;
     
         const response = await axios.get(`${constants.ROOT_URL}/api/user/map/download/${currentMapId}`, { responseType: "blob" });

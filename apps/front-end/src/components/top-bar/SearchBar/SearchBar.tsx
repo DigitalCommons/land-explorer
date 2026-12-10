@@ -29,8 +29,8 @@ import formatProprietorName from "../../../utils/formatProprietorName";
 import { ProprietorResult } from "../../../types";
 
 type Props = {
-  expanded: any;
-  setExpanded: any;
+  expanded: boolean;
+  setExpanded: (expanded: boolean) => void;
 };
 
 const SearchBar = ({ expanded, setExpanded }: Props) => {
@@ -78,8 +78,10 @@ const SearchBar = ({ expanded, setExpanded }: Props) => {
     activeFilter === "proprietor" &&
     proprietorPage * proprietorPageSize < proprietorTotal;
 
-  const expand = (e: any) => {
-    if (e?.target?.closest(".search-dropdown")) return;
+  const expand = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target instanceof Element && e.target.closest(".search-dropdown")) {
+      return;
+    }
 
     if (!expanded) {
       setExpanded(true);
@@ -146,7 +148,7 @@ const SearchBar = ({ expanded, setExpanded }: Props) => {
     await dispatch(selectProprietorResult(proprietor));
   };
 
-  const handleClearSearch = (e: any) => {
+  const handleClearSearch = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     clearSearch();
   };

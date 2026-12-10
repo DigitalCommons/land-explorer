@@ -9,11 +9,13 @@ import {
   optOutAndResetAnalyticsUser,
 } from "@/analytics";
 import { UserGuideStatusData } from "@/types/user";
-import { OrgDetails } from "@/reducers/UserReducer";
+import { OrgDetails, UserPayload } from "@/reducers/UserReducer";
 
 export const getUserDetails = () => {
   return async (dispatch: AppDispatch) => {
-    const userData = await dispatch(getRequest("/api/user/details"));
+    const userData = await dispatch(
+      getRequest<UserPayload>("/api/user/details"),
+    );
     if (userData) {
       dispatch({ type: "POPULATE_USER", payload: userData });
       if (userData.analyticsConsent === true) {
@@ -31,7 +33,9 @@ export const getUserDetails = () => {
 
 export const getAskForFeedback = () => {
   return async (dispatch: AppDispatch) => {
-    const response = await dispatch(getRequest("/api/user/ask-for-feedback"));
+    const response = await dispatch(
+      getRequest<{ askForFeedback: boolean }>("/api/user/ask-for-feedback"),
+    );
     // Always extract the boolean not the object
     if (response && typeof response.askForFeedback === "boolean") {
       dispatch({
@@ -60,9 +64,12 @@ export const setAskForFeedback = (status: boolean) => {
 export const setAnalyticsConsent = (status: boolean) => {
   return async (dispatch: AppDispatch) => {
     const response = await dispatch(
-      postRequestWithResponse("/api/user/analytics-consent", {
-        analyticsConsent: status,
-      }),
+      postRequestWithResponse<{ analyticsUserHash: string }>(
+        "/api/user/analytics-consent",
+        {
+          analyticsConsent: status,
+        },
+      ),
     );
     if (response === null) {
       return false;

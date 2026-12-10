@@ -1,29 +1,40 @@
+import type { AppThunk } from "@/store";
 import { getRequest } from "./RequestActions";
 import { fetchRelatedProperties } from "./LandOwnershipActions";
 import { ProprietorResult } from "../types";
 import { LEFT_PANE_TRAY } from "../reducers/LeftPaneReducer";
+import type { SearchFilter } from "../reducers/SearchReducer";
 
 const DEFAULT_PROPRIETOR_PAGE = 1;
 const DEFAULT_PROPRIETOR_PAGE_SIZE = 10;
 const MAX_SEARCH_TERM_LENGTH = 200;
 
-export const setSearchQuery = (query: any) => ({
+/** Response of GET /api/proprietors, proxied from the property boundaries service. */
+type ProprietorSearchResponse = {
+  results: ProprietorResult[];
+  totalResults: number;
+  page: number;
+  pageSize: number;
+};
+
+export const setSearchQuery = (query: string) => ({
   type: "SET_SEARCH_QUERY",
   payload: query,
 });
 
-export const setDropdownOpen = (isOpen: any) => ({
+export const setDropdownOpen = (isOpen: boolean) => ({
   type: "SET_DROPDOWN_OPEN",
   payload: isOpen,
 });
 
-export const setSearchFilter = (filter = null) => ({
+export const setSearchFilter = (filter: SearchFilter | null = null) => ({
   type: "SET_SEARCH_FILTER",
   payload: filter,
 });
 
 export const toggleSearchFilter =
-  (filter: any) => (dispatch: any, getState: any) => {
+  (filter: SearchFilter): AppThunk =>
+  (dispatch, getState) => {
     const { search } = getState();
     const newFilter = search?.activeFilter === filter ? null : filter;
     dispatch(setSearchFilter(newFilter));
@@ -46,13 +57,12 @@ export const resetSearchState = () => ({
 });
 
 export const fetchProprietors = (
-  query: any,
+  query: string,
   page = DEFAULT_PROPRIETOR_PAGE,
   pageSize?: number,
-) => {
-  return async (dispatch: any, getState: any) => {
-    const rawQuery = query ?? "";
-    const trimmedQuery = rawQuery.trim();
+): AppThunk<Promise<void>> => {
+  return async (dispatch, getState) => {
+    const trimmedQuery = query.trim();
 
     if (!trimmedQuery) {
       dispatch(clearSearchResults());
@@ -72,7 +82,7 @@ export const fetchProprietors = (
     dispatch({ type: "FETCH_PROPRIETORS_STARTED" });
 
     const response = await dispatch(
-      getRequest(
+      getRequest<ProprietorSearchResponse>(
         `/api/proprietors?searchTerm=${encodeURIComponent(
           safeQuery,
         )}&page=${page}&pageSize=${effectivePageSize}`,
@@ -106,7 +116,8 @@ export const fetchProprietors = (
 };
 
 export const fetchProprietorPage =
-  (page: any) => (dispatch: any, getState: any) => {
+  (page: number): AppThunk =>
+  (dispatch, getState) => {
     const { search } = getState();
 
     if (search?.activeFilter !== "proprietor") return;
@@ -120,7 +131,8 @@ export const fetchProprietorPage =
   };
 
 export const selectProprietorResult =
-  (proprietor: ProprietorResult) => async (dispatch: any) => {
+  (proprietor: ProprietorResult): AppThunk<Promise<void>> =>
+  async (dispatch) => {
     const proprietorName = proprietor?.proprietorName || "";
 
     if (!proprietorName) return;

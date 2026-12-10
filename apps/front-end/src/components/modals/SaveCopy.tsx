@@ -15,12 +15,12 @@ const SaveCopy = () => {
         </Modal>
 
     const saveMap = async () => {
-        await dispatch(saveCurrentMap(true) as any);
+        await dispatch(saveCurrentMap(true));
         dispatch({
             type: 'CLOSE_MODAL',
             payload: 'saveCopy'
         });
-        dispatch(loadNewestMap() as any);
+        dispatch(loadNewestMap());
     }
 
     return <Modal id="saveCopy" padding={true}>

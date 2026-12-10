@@ -1,4 +1,7 @@
-import { useGoCardlessDropin } from '@gocardless/react-dropin';
+import {
+    useGoCardlessDropin,
+    GoCardlessDropinOptions,
+} from '@gocardless/react-dropin';
 
 type Props = {
     billingRequestFlowID: string;
@@ -7,17 +10,20 @@ type Props = {
 };
 
 const GoCardlessModal = ({ billingRequestFlowID, setMandate, closeModal }: Props) => {
-    const config = ({
+    const config: GoCardlessDropinOptions = {
         billingRequestFlowID: billingRequestFlowID,
         environment: "sandbox", // either live or sandbox
-        onSuccess: (billingRequest: any, billingRequestFlow: any) => {
-            setMandate(billingRequest.mandate_request.links.mandate);
+        onSuccess: (billingRequest) => {
+            const mandate = billingRequest.mandate_request?.links?.mandate;
+            if (mandate) {
+                setMandate(mandate);
+            }
             closeModal();
         },
-        onExit: (error: any, metadata: any) => {
+        onExit: () => {
             closeModal();
         },
-    });
+    };
 
     const {
         open, exit, ready, error,

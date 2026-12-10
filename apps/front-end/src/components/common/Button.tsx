@@ -1,11 +1,8 @@
 import React from "react";
 
-type Props = {
+type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   buttonClass?: string;
-  type?: "button" | "submit" | "reset";
-  children?: React.ReactNode;
   buttonAction?: React.MouseEventHandler<HTMLButtonElement>;
-  [key: string]: any;
 };
 
 const Button = ({ buttonClass, type, children, buttonAction, ...buttonProps }: Props) => {

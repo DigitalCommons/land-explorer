@@ -46,12 +46,12 @@ const MapLayerKey = () => {
 
   const keyContent = visibleLayerIds
     .map((id) => {
-      if (!(layers as any)[id]) {
+      if (!layers[id]) {
         console.warn(`Missing definition for layer ${id}`);
         return null;
       }
 
-      const { data, name } = (layers as any)[id];
+      const { data, name } = layers[id];
 
       // Skip if no data is available for the layer
       if (!data || Object.keys(data).length === 0) {

@@ -1,7 +1,8 @@
 import { useAppDispatch, useAppSelector } from '@/hooks/react-redux';
 import iconChevron from '../../assets/img/icon-chevron.svg';
+import type { Marker } from '@/reducers/MarkersReducer';
 
-const MarkerSection = ({ marker }: { marker: any }) => {
+const MarkerSection = ({ marker }: { marker: Marker }) => {
     const dispatch = useAppDispatch();
     const currentMarker = useAppSelector((state) => state.markers.currentMarker);
 

@@ -8,13 +8,13 @@ const SaveSnapshot = () => {
     const [name, setName] = useState('');
 
     const saveMap = async () => {
-        await dispatch(saveCurrentMap(false, true, name) as any);
+        await dispatch(saveCurrentMap(false, true, name));
         dispatch({
             type: 'CLOSE_MODAL',
             payload: 'saveSnapshot'
         });
         setName('');
-        dispatch(loadNewestMap() as any);
+        dispatch(loadNewestMap());
     }
 
     return <Modal id="saveSnapshot" padding={true}>

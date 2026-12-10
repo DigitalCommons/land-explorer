@@ -1,4 +1,5 @@
 import { isMobile } from "react-device-detect";
+import type { AppThunk } from "@/store";
 
 /**
  * Set the read-only state. Read-only should be enabled if any of the following are true:
@@ -8,8 +9,8 @@ import { isMobile } from "react-device-detect";
  * - we're on a mobile device
  * - the map is locked by another user
  */
-export const updateReadOnly = () => {
-  return (dispatch: any, getState: any) => {
+export const updateReadOnly = (): AppThunk => {
+  return (dispatch, getState) => {
     const { isSnapshot, writeAccess } = getState().mapMeta;
     const isOnline = getState().connectivity.isOnline;
     const isLockedByOtherUser =

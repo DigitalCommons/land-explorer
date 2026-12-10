@@ -1,5 +1,6 @@
 import { io, Socket } from "socket.io-client";
 import constants from "../constants";
+import type { AppThunk } from "@/store";
 import { reloadCurrentMap } from "./MapActions";
 import { updateReadOnly } from "./ReadOnlyActions";
 
@@ -7,8 +8,8 @@ const socket: Socket = io(constants.ROOT_URL as string, {
   autoConnect: false,
 });
 
-export const establishSocketConnection = () => {
-  return (dispatch: any, getState: any) => {
+export const establishSocketConnection = (): AppThunk => {
+  return (dispatch, getState) => {
     socket.removeAllListeners(); // to avoid duplicate listeners
 
     socket.on("connect", () => {
@@ -42,15 +43,15 @@ export const establishSocketConnection = () => {
   };
 };
 
-export const notifyServerOfCurrentMap = () => {
-  return (_dispatch: any, getState: any) => {
+export const notifyServerOfCurrentMap = (): AppThunk => {
+  return (_dispatch, getState) => {
     const { currentMapId } = getState().mapMeta;
     socket.emit("currentMap", currentMapId);
   };
 };
 
-export const closeSocketConnection = () => {
-  return (_dispatch: any, _getState: any) => {
+export const closeSocketConnection = (): AppThunk => {
+  return () => {
     socket.removeAllListeners();
     socket.disconnect();
   };

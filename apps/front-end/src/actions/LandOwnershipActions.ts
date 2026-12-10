@@ -2,11 +2,14 @@ import { getRequest } from "./RequestActions";
 import { autoSave } from "./MapActions";
 import { Polygon } from "geojson";
 import {
+  HighlightedProperties,
   PolygonGeom,
   Property,
   PropertyDisplayType,
+  RelatedProperties,
 } from "@/reducers/LandOwnershipReducer";
 import { LEFT_PANE_TRAY } from "@/reducers/LeftPaneReducer";
+import type { AppThunk } from "@/store";
 
 type OwnershipPolygon = { polyId: number; geom: unknown };
 
@@ -29,15 +32,15 @@ export const fetchPropertiesInBox = (
   sw_lat: number,
   ne_lng: number,
   ne_lat: number,
-) => {
-  return async (dispatch: any, getState: any) => {
+): AppThunk<Promise<void>> => {
+  return async (dispatch, getState) => {
     dispatch({ type: "SET_LOADING_PROPERTIES", payload: true });
 
     const propertiesType = getState().landOwnership.activeDisplay;
 
     const properties = propertiesType
       ? await dispatch(
-          getRequest(
+          getRequest<{ [titleNo: string]: Property }>(
             `/api/ownership?sw_lng=${sw_lng}&sw_lat=${sw_lat}&ne_lng=${ne_lng}&ne_lat=${ne_lat}&type=${propertiesType}`,
           ),
         )
@@ -50,8 +53,10 @@ export const fetchPropertiesInBox = (
   };
 };
 
-export const highlightProperties = (properties: any) => {
-  return (dispatch: any) => {
+export const highlightProperties = (
+  properties: HighlightedProperties,
+): AppThunk => {
+  return (dispatch) => {
     dispatch({
       type: "HIGHLIGHT_PROPERTIES",
       payload: properties,
@@ -59,8 +64,10 @@ export const highlightProperties = (properties: any) => {
   };
 };
 
-export const clearHighlightedProperties = (propertyTitleNos: string[]) => {
-  return (dispatch: any) => {
+export const clearHighlightedProperties = (
+  propertyTitleNos: string[],
+): AppThunk => {
+  return (dispatch) => {
     dispatch({
       type: "CLEAR_HIGHLIGHTED_PROPERTIES",
       payload: propertyTitleNos,
@@ -68,16 +75,16 @@ export const clearHighlightedProperties = (propertyTitleNos: string[]) => {
   };
 };
 
-export const clearAllHighlightedProperties = () => {
-  return (dispatch: any) => {
+export const clearAllHighlightedProperties = (): AppThunk => {
+  return (dispatch) => {
     dispatch({
       type: "CLEAR_ALL_HIGHLIGHTED_PROPERTIES",
     });
   };
 };
 
-export const setActiveProperty = (titleNo: string) => {
-  return (dispatch: any, getState: any) => {
+export const setActiveProperty = (titleNo: string): AppThunk => {
+  return (dispatch, getState) => {
     // First clear the active property to trigger scroll to the property, even if it was already
     // active
     dispatch({
@@ -116,8 +123,8 @@ export const fetchPropertyOwnerships = (
   selectedYear: number,
   currentYear: number,
   proprietorName: string,
-) => {
-  return async (dispatch: any) => {
+): AppThunk<Promise<void>> => {
+  return async (dispatch) => {
     if (selectedYear === currentYear) {
       dispatch(fetchRelatedProperties(proprietorName));
     } else {
@@ -127,8 +134,10 @@ export const fetchPropertyOwnerships = (
 };
 
 // This method fetches related properties for the current year
-export const fetchRelatedProperties = (proprietorName: string) => {
-  return async (dispatch: any) => {
+export const fetchRelatedProperties = (
+  proprietorName: string,
+): AppThunk<Promise<void>> => {
+  return async (dispatch) => {
     const controller = startOwnershipRequest();
 
     dispatch({
@@ -146,7 +155,7 @@ export const fetchRelatedProperties = (proprietorName: string) => {
     dispatch({ type: "FETCH_RELATED_PROPERTIES_LOADING" });
 
     const relatedPropertiesTitleMap = await dispatch(
-      getRequest(
+      getRequest<RelatedProperties>(
         `/api/search?proprietorName=${encodeURIComponent(proprietorName)}`,
         controller.signal,
       ),
@@ -175,8 +184,8 @@ export const fetchPropertyOwnershipByYear = (
   year: number,
   proprietorName: string,
   companyRegNum?: string,
-) => {
-  return async (dispatch: any) => {
+): AppThunk<Promise<void>> => {
+  return async (dispatch) => {
     const controller = startOwnershipRequest();
 
     // A prior search may have left polygons on the map for a different proprietor or year - clear
@@ -195,8 +204,9 @@ export const fetchPropertyOwnershipByYear = (
       )}`;
     }
 
-    const propertyOwnershipsForYear: ProprietorOwnershipsResponse | null =
-      await dispatch(getRequest(url, controller.signal));
+    const propertyOwnershipsForYear = await dispatch(
+      getRequest<ProprietorOwnershipsResponse>(url, controller.signal),
+    );
 
     // A newer request has superseded this one - let it own the state update.
     if (controller !== latestOwnershipRequestController) {
@@ -242,8 +252,10 @@ export const fetchPropertyOwnershipByYear = (
   };
 };
 
-export const togglePropertyDisplay = (type: PropertyDisplayType) => {
-  return (dispatch: any) => {
+export const togglePropertyDisplay = (
+  type: PropertyDisplayType,
+): AppThunk<Promise<boolean>> => {
+  return (dispatch) => {
     dispatch({ type: "TOGGLE_PROPERTY_DISPLAY", payload: type });
     return dispatch(autoSave());
   };

@@ -2,7 +2,7 @@ type Props = {
   address: string | null;
   area: number;
   perimeter: number;
-  polyIds: any[];
+  polyIds: string[];
   unregistered: boolean;
   freehold: boolean;
 };

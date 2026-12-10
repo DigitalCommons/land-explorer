@@ -4,7 +4,7 @@ import { LngLat, Action } from "../types";
 
 type DrawingType = "Polygon" | "LineString";
 
-type Drawing = {
+export type Drawing = {
   uuid: string;
   type: DrawingType;
   name: string;

@@ -110,7 +110,7 @@ export const MyMaps = ({ stage, setStage, closeModal }: Props) => {
           onClick={() => {
             console.log("Open saved map", active.id);
             if (active.id) {
-              dispatch(openMap(active.id) as any);
+              dispatch(openMap(active.id));
               close();
             }
           }}
