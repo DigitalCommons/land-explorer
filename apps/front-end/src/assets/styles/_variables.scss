@@ -13,7 +13,7 @@ $xlarge: "1200px";
 $retina: "(min--moz-device-pixel-ratio: 1.5), (-o-min-device-pixel-ratio: 3/2),(-webkit-min-device-pixel-ratio: 1.5),(min-device-pixel-ratio: 1.5),(min-resolution: 144dpi),(min-resolution: 1.5dppx)";
 $ie: "(-ms-high-contrast: none), (-ms-high-contrast: active_";
 
-/*from https://css-tricks.com/snippets/css/media-queries-for-standard-devices/*/
+// from https://css-tricks.com/snippets/css/media-queries-for-standard-devices/
 //iphone 4
 $iphone4: "(min-device-width: 320px) and (max-device-width: 480px) and (-webkit-min-device-pixel-ratio: 2)";
 $iphone4_p: "(min-device-width: 320px) and (max-device-width: 480px) and (-webkit-min-device-pixel-ratio: 2) and (orientation: portrait)";
@@ -53,36 +53,36 @@ $midNeutral3: #d8d8d8;
 $lightNeutral: #f5f5f5;
 
 // resilient green spaces palette
-$allotments: #8EA637;
-$communityGardens: #165F8C;
+$allotments: #8ea637;
+$communityGardens: #165f8c;
 $communityFarms: #403116;
-$incredibleEdible: #BF800B;
-$orchards: #BF573F;
+$incredibleEdible: #bf800b;
+$orchards: #bf573f;
 
 // notifications
-$warningNotificationBackground: #FFF1CE;
-$warningNotificationColor: #FFC16B;
+$warningNotificationBackground: #fff1ce;
+$warningNotificationColor: #ffc16b;
 
 // New ownership layer colours
-$companyOwned: #BE4A97; // magenta
-$privatelyOwned: #39ABB3; // turquoise
+$companyOwned: #be4a97; // magenta
+$privatelyOwned: #39abb3; // turquoise
 $selectedProperty: #244673; // blue
-$unregisteredProperty: #B85800; // orange
+$unregisteredProperty: #b85800; // orange
 
 $defaultFontFamily: "Lato", sans-serif;
 
 /** Mixins **/
 @mixin button-scaffold(
-  $padding: 0px,
-  $margin: 0px,
-  $backgroundColor: transparent,
-  $border: none,
-  $cursor: pointer
+	$padding: 0px,
+	$margin: 0px,
+	$backgroundColor: transparent,
+	$border: none,
+	$cursor: pointer
 ) {
-  padding: $padding;
-  margin: $margin;
-  background-color: $backgroundColor;
-  border: $border;
-  cursor: $cursor;
-  box-sizing: border-box;
+	padding: $padding;
+	margin: $margin;
+	background-color: $backgroundColor;
+	border: $border;
+	cursor: $cursor;
+	box-sizing: border-box;
 }
