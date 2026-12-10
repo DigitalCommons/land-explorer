@@ -13,7 +13,7 @@ const MapLandDataLayers = () => {
       <Source
         tileJsonSource={{
           type: "vector",
-          url: "mapbox://joolzt.ay7acj73,joolzt.9edhyytu,joolzt.6dd4p92w,joolzt.50odxxr1,joolzt.cpacrvmx,joolzt.c3j1rh4t,joolzt.75llshed,joolzt.4i2tzpgj,kingmob.8cgpa2xi,joolzt.flood-risk-zone",
+          url: "mapbox://joolzt.ay7acj73,joolzt.9edhyytu,joolzt.6dd4p92w,joolzt.50odxxr1,joolzt.cpacrvmx,joolzt.c3j1rh4t,joolzt.greenbelt-2026,joolzt.4i2tzpgj,kingmob.8cgpa2xi,joolzt.flood-risk-zone",
         }}
         id="composite"
       />
@@ -230,7 +230,7 @@ const MapLandDataLayers = () => {
         id="local-authority-greenbelt-bou-9r44t6"
         type="fill"
         sourceId="composite"
-        sourceLayer="Local_Authority_Greenbelt_bou-9r44t6"
+        sourceLayer="greenbelt"
         minZoom={8}
         layout={{
           visibility: "visible",
