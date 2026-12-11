@@ -40,6 +40,8 @@ export default defineConfig({
 		commonjsOptions: {
 			transformMixedEsModules: true,
 		},
+		// Match Tailwind v4's minimum browsers
+		target: ["chrome111", "edge111", "firefox128", "safari16.4"],
 	},
 	optimizeDeps: {
 		include: ["mapbox-gl", "react-mapbox-gl"],
