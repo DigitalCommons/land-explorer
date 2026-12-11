@@ -1,3 +1,8 @@
+# Editor settings for the whole monorepo. See https://editorconfig.org
+#
+# Biome (biome.json) does the actual formatting of JS/TS, JSON, CSS/SCSS,
+# Markdown and YAML. These settings make editors agree with it while typing,
+# and cover files Biome doesn't format (Dockerfiles, shell scripts, .env etc.).
 root = true
 
 [*]
@@ -5,10 +10,23 @@ charset = utf-8
 end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
+indent_style = tab
+# How wide a tab is displayed (editors, GitHub diffs)
+indent_size = 2
+
+# YAML doesn't allow tabs
+[*.{yml,yaml}]
 indent_style = space
 indent_size = 2
 
+# Not formatted by Biome; the existing files use spaces
+[{*.sh,Dockerfile,*.Dockerfile}]
+indent_style = space
+indent_size = 2
+
+# Biome formats Markdown with 2-space indents
 [*.md]
-indent_size = 4
-max_line_length = 100
+indent_style = space
+indent_size = 2
+# Two trailing spaces are a line break in Markdown
 trim_trailing_whitespace = false
