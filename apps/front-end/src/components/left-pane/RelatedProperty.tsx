@@ -1,16 +1,16 @@
-import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import * as turf from "@turf/turf";
+import { PropsWithChildren } from "react";
+import iconArrowGreen from "@/assets/img/icon-arrow-green.svg";
+import iconArrowGrey from "@/assets/img/icon-arrow-grey.svg";
+import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
+import { cn } from "@/lib/utils";
+import { Property } from "@/reducers/LandOwnershipReducer";
 import {
 	clearHighlightedProperties,
 	highlightProperties,
 } from "../../actions/LandOwnershipActions";
 import { setLngLat, setZoom } from "../../actions/MapActions";
 import { Button } from "../ui/button";
-import { PropsWithChildren } from "react";
-import { cn } from "@/lib/utils";
-import iconArrowGrey from "@/assets/img/icon-arrow-grey.svg";
-import iconArrowGreen from "@/assets/img/icon-arrow-green.svg";
-import { Property } from "@/reducers/LandOwnershipReducer";
 
 const RelatedProperty = ({ property }: { property: Property }) => {
 	const dispatch = useAppDispatch();

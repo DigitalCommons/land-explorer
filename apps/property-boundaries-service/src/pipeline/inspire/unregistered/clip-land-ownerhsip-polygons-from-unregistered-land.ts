@@ -11,8 +11,8 @@
 //
 // Example usage: node --loader ts-node/esm src/pipeline/inspire/unregistered/clip-land-ownerhsip-polygons-from-unregistered-land.ts "2025-07-28 17:22:41"
 
-import { Feature, MultiPolygon, Polygon } from "geojson";
 import * as turf from "@turf/turf";
+import { Feature, MultiPolygon, Polygon } from "geojson";
 import moment from "moment-timezone";
 import {
 	bulkCreateUnregisteredLandPolygons,

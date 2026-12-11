@@ -1,17 +1,18 @@
 import { useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import MapboxMap from "../components/map/MapboxMap";
-import TopBar from "../components/top-bar/TopBar";
-import Tooltips from "../components/common/Tooltips";
-import ControlButtons from "../components/map-controls/ControlButtons";
-import { getMyMaps, openMap } from "../actions/MapActions";
-import { getUserDetails, getAskForFeedback } from "../actions/UserActions";
-import NoConnectionToast from "../components/map/NoConnectionToast";
-import {
-	establishSocketConnection,
-	closeSocketConnection,
-} from "../actions/WebSocketActions";
 import { Spinner } from "@/components/ui/spinner";
+import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
+import { getMyMaps, openMap } from "../actions/MapActions";
+import { getAskForFeedback, getUserDetails } from "../actions/UserActions";
+import {
+	closeSocketConnection,
+	establishSocketConnection,
+} from "../actions/WebSocketActions";
+import Tooltips from "../components/common/Tooltips";
+import MapboxMap from "../components/map/MapboxMap";
+import NoConnectionToast from "../components/map/NoConnectionToast";
+import ControlButtons from "../components/map-controls/ControlButtons";
+import TopBar from "../components/top-bar/TopBar";
+
 /**
  * Renders the map once the user's details have loaded, and a spinner until then.
  */

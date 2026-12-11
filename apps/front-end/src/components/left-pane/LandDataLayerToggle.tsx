@@ -1,6 +1,6 @@
+import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { autoSave } from "../../actions/MapActions";
 import LeftPaneToggle from "./LeftPaneToggle";
-import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 
 type Props = {
 	title: string;

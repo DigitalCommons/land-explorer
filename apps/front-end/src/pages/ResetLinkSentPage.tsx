@@ -1,9 +1,9 @@
-import { ResetLinkSent } from "@/components/auth/reset-link-sent";
-import { Spinner } from "@/components/ui/spinner";
-import { authClient } from "@/lib/auth/auth-client";
 import { useSession } from "@better-auth-ui/react";
 import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
+import { ResetLinkSent } from "@/components/auth/reset-link-sent";
+import { Spinner } from "@/components/ui/spinner";
+import { authClient } from "@/lib/auth/auth-client";
 
 type ResetLinkSentProps = { updateBgImage: (n: number) => void };
 

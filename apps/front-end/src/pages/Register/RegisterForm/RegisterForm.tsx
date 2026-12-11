@@ -1,8 +1,3 @@
-import { Link } from "react-router-dom";
-import { useForm, useWatch } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { faXmark } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
 	getAuthLinkURL,
 	isPasswordCompromisedError,
@@ -13,18 +8,24 @@ import {
 	useFetchOptions,
 	useSignUpEmail,
 } from "@better-auth-ui/react";
+import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { zodResolver } from "@hookform/resolvers/zod";
 import type { BetterFetchError } from "better-auth/react";
+import { useForm, useWatch } from "react-hook-form";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
 	Card,
+	CardContent,
+	CardDescription,
 	CardHeader,
 	CardTitle,
-	CardDescription,
-	CardContent,
 } from "@/components/ui/card";
-import { Button, buttonVariants } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
+import RegisterFormFields from "./RegisterFormFields";
 import {
 	defaultValues,
 	mapServerErrors,
@@ -32,7 +33,6 @@ import {
 	registerSchema,
 	toRegistrationDetails,
 } from "./RegisterFormSchema";
-import RegisterFormFields from "./RegisterFormFields";
 
 /**
  * Our registration form, submitted through Better Auth's email sign-up.

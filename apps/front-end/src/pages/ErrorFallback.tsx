@@ -1,5 +1,5 @@
-import TopBar from "../components/top-bar/TopBar";
 import Button from "../components/common/Button";
+import TopBar from "../components/top-bar/TopBar";
 
 type Props = { error: Error };
 

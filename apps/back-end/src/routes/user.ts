@@ -1,25 +1,25 @@
 import {
 	Request,
-	ResponseToolkit,
 	ResponseObject,
+	ResponseToolkit,
 	ServerRoute,
 } from "@hapi/hapi";
-import {
-	getUserById,
-	createUserFeedback,
-	getAskForFeedback,
-	trackUserEvent,
-	getAnalyticsUserHash,
-} from "../queries/query";
-import { User } from "../queries/database";
-import { LoggedInRequest } from "./request_types";
-import { Event } from "../instrument";
 import Joi from "joi";
+import { Event } from "../instrument";
+import { User } from "../queries/database";
+import {
+	createUserFeedback,
+	getAnalyticsUserHash,
+	getAskForFeedback,
+	getUserById,
+	trackUserEvent,
+} from "../queries/query";
+import { computeAnalyticsConsent } from "../userAnalyticsConsent";
+import { LoggedInRequest } from "./request_types";
 import {
 	UpdateAnalyticsConsentRequest,
 	UpdateUserGuidePromptSeenRequest,
 } from "./user.types";
-import { computeAnalyticsConsent } from "../userAnalyticsConsent";
 
 /**
  * Return the details of authenticated user

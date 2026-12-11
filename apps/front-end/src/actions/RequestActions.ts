@@ -1,6 +1,6 @@
 import axios from "axios";
-import constants from "../constants";
 import type { AppThunk } from "@/store";
+import constants from "../constants";
 
 /**
  * Make a GET request to the given API endpoint.

@@ -1,9 +1,9 @@
 import sgMail from "@sendgrid/mail";
-import { renderResetPasswordEmail } from "./templates/ResetPasswordEmail";
-import { logoAttachment } from "./logoAttachment";
 import { User } from "better-auth";
+import { logoAttachment } from "./logoAttachment";
 import { renderVerificationEmail } from "./templates/EmailVerificationEmail";
 import { renderRegisteredEmail } from "./templates/RegisteredEmail";
+import { renderResetPasswordEmail } from "./templates/ResetPasswordEmail";
 
 export const RESET_PASSWORD_EXPIRY_SECONDS = 60 * 60; // 1 hour (better-auth default)
 export const VERIFICATION_CODE_EXPIRY_SECONDS = 15 * 60;

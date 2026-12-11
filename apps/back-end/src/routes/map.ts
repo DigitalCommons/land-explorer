@@ -1,45 +1,45 @@
 import {
 	Request,
-	ResponseToolkit,
 	ResponseObject,
+	ResponseToolkit,
 	ServerRoute,
 } from "@hapi/hapi";
+import { EventEmitter } from "events";
 import { Op } from "sequelize";
 import { v4 as uuidv4 } from "uuid";
-import { Validation } from "../validation";
+import { ItemType } from "../enums";
+import { Event } from "../instrument";
+import { Map, User, UserMap, UserMapAccess } from "../queries/database";
+import {
+	bulkCreateMapMemberships,
+	createMap,
+	createPublicMapView,
+	getGeoJsonFeaturesForMap,
+	getMapMarkers,
+	getMapPolygonsAndLines,
+	getUserEmailsWithSharedMapAccess,
+	grantMapAccessByEmails,
+	SaveMapData,
+	trackUserMapEvent,
+	updateMap,
+	updateMapLngLat,
+	updateMapZoom,
+} from "../queries/map";
+import {
+	createLine,
+	createMarker,
+	createPolygon,
+	updateLine,
+	updateMarker,
+	updatePolygon,
+} from "../queries/object";
 import {
 	getLandOwnershipTitlesInBbox,
 	searchOwner,
 	trackUserEvent,
 } from "../queries/query";
-import {
-	createMap,
-	updateMap,
-	updateMapZoom,
-	updateMapLngLat,
-	getMapMarkers,
-	bulkCreateMapMemberships,
-	getMapPolygonsAndLines,
-	getUserEmailsWithSharedMapAccess,
-	grantMapAccessByEmails,
-	trackUserMapEvent,
-	createPublicMapView,
-	getGeoJsonFeaturesForMap,
-	SaveMapData,
-} from "../queries/map";
-import {
-	createMarker,
-	createPolygon,
-	createLine,
-	updateMarker,
-	updatePolygon,
-	updateLine,
-} from "../queries/object";
-import { Map, User, UserMap, UserMapAccess } from "../queries/database";
-import { ItemType } from "../enums";
-import { EventEmitter } from "events";
+import { Validation } from "../validation";
 import { tryLockMap } from "../websockets/locking";
-import { Event } from "../instrument";
 import { LoggedInRequest } from "./request_types";
 
 const eventEmitter = new EventEmitter();

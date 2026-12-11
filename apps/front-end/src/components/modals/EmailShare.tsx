@@ -1,13 +1,13 @@
-import { useState, useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { isEqual } from "lodash";
-import constants from "../../constants";
-import Modal from "./Modal";
+import { useEffect, useState } from "react";
+import { postRequest } from "@/actions/RequestActions";
+import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { getMyMaps } from "../../actions/MapActions";
+import constants from "../../constants";
 import Button from "../common/Button";
 import Dropdown, { DropdownOption } from "../common/Dropdown";
 import PillBadge from "../common/PillBadge";
-import { postRequest } from "@/actions/RequestActions";
+import Modal from "./Modal";
 
 const accessOptions: DropdownOption<number>[] = [
 	{

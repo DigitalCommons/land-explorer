@@ -1,6 +1,6 @@
+import { range } from "lodash";
 import React, { useState } from "react";
 import { Motion, spring } from "react-motion";
-import { range } from "lodash";
 
 function reinsert(arr: number[], from: number, to: number) {
 	const _arr = arr.slice(0);

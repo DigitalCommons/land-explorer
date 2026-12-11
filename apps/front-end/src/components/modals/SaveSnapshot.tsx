@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAppDispatch } from "@/hooks/react-redux";
+import { loadNewestMap, saveCurrentMap } from "../../actions/MapActions";
 import Modal from "./Modal";
-import { saveCurrentMap, loadNewestMap } from "../../actions/MapActions";
 
 const SaveSnapshot = () => {
 	const dispatch = useAppDispatch();

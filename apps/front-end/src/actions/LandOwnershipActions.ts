@@ -1,5 +1,3 @@
-import { getRequest } from "./RequestActions";
-import { autoSave } from "./MapActions";
 import { Polygon } from "geojson";
 import {
 	HighlightedProperties,
@@ -10,6 +8,8 @@ import {
 } from "@/reducers/LandOwnershipReducer";
 import { LEFT_PANE_TRAY } from "@/reducers/LeftPaneReducer";
 import type { AppThunk } from "@/store";
+import { autoSave } from "./MapActions";
+import { getRequest } from "./RequestActions";
 
 type OwnershipPolygon = { polyId: number; geom: unknown };
 

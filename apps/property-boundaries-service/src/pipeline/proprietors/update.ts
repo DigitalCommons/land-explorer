@@ -1,10 +1,10 @@
 import { createHash } from "crypto";
 import chunk from "lodash.chunk";
+import { Settings } from "meilisearch";
 import { getMeiliClient } from "../../clients/meilisearch/client.js";
 import { getDistinctProprietorNames } from "../../queries/proprietor-query.js";
 import { logger } from "../logger.js";
 import { notifyMatrix } from "../util.js";
-import { Settings } from "meilisearch";
 
 const PROPRIETORS_INDEX = "proprietors";
 const PROPRIETORS_NEW_INDEX = "proprietors_new";

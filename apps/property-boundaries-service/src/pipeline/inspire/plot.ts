@@ -1,7 +1,8 @@
-import path from "path";
-import { plot, Layout } from "nodeplotlib";
 import fs from "fs";
+import { Layout, plot } from "nodeplotlib";
+import path from "path";
 import { StatsCollection, StatsForEachCouncil } from "./analyse-all.js";
+
 // import { percentile } from "stats-lite";
 
 const analysisPath = path.resolve("./analysis");

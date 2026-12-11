@@ -35,9 +35,9 @@ import {
 	InputGroupButton,
 	InputGroupInput,
 } from "@/components/ui/input-group";
+import { getFriendlyAuthErrorMessage } from "@/lib/auth/auth-error-message";
 import { useSignInContinuation } from "@/lib/auth/use-sign-in-continuation";
 import { cn } from "@/lib/utils";
-import { getFriendlyAuthErrorMessage } from "@/lib/auth/auth-error-message";
 import {
 	isAuthFormFieldInvalid,
 	setAuthFormServerError,

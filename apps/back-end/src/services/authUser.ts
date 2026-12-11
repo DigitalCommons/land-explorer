@@ -1,22 +1,22 @@
+import { tryGetCurrentAuthEndpointContext } from "@better-auth/core/context";
 import {
 	APIError,
 	GenericEndpointContext,
-	User,
 	getCurrentAdapter,
+	User,
 } from "better-auth";
 import { createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
-import { tryGetCurrentAuthEndpointContext } from "@better-auth/core/context";
-import { Validation } from "../validation";
 import { signUpToMarketing } from "../clients/buttondown.client";
+import { sendRegisteredEmail } from "../emails/email";
+import { Event } from "../instrument";
 import {
 	getUserById,
 	migrateGuestUserMap,
 	toUserRow,
 	trackUserEvent,
 } from "../queries/query";
-import { Event } from "../instrument";
 import { APP_USER_MODEL } from "../utils/appUserPlugin";
-import { sendRegisteredEmail } from "../emails/email";
+import { Validation } from "../validation";
 
 // Our registration form signs up through this endpoint, sending the details we
 // keep on our own `user` table alongside Better Auth's name, email and password

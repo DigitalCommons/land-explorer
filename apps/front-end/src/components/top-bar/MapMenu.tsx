@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { openModal } from "../../actions/ModalActions";
 import iconChevron from "../../assets/img/icon-chevron.svg";

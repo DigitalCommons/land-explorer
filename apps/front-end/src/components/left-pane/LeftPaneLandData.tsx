@@ -1,15 +1,15 @@
 import React from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import LeftPaneTray from "./LeftPaneTray";
-import LeftPaneToggle from "./LeftPaneToggle";
-import Draggable from "./Draggable";
-import LandDataLayerToggle from "./LandDataLayerToggle";
-import AdminBoundaryOptions from "./AdminBoundaryOptions";
 import { toggleDataGroup } from "../../actions/DataGroupActions";
 import { togglePropertyDisplay } from "../../actions/LandOwnershipActions";
-import LeftPaneNotification from "./left-pane-notification/LeftPaneNotification";
-import DataLayersContainer from "./DataLayersContainer";
 import { LEFT_PANE_TRAY, LeftPaneTrayId } from "../../reducers/LeftPaneReducer";
+import AdminBoundaryOptions from "./AdminBoundaryOptions";
+import DataLayersContainer from "./DataLayersContainer";
+import Draggable from "./Draggable";
+import LandDataLayerToggle from "./LandDataLayerToggle";
+import LeftPaneToggle from "./LeftPaneToggle";
+import LeftPaneTray from "./LeftPaneTray";
+import LeftPaneNotification from "./left-pane-notification/LeftPaneNotification";
 
 type Props = {
 	open: boolean;

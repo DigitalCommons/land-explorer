@@ -1,19 +1,19 @@
 import axios from "axios";
 import chunk from "lodash.chunk";
 import {
-	deleteAllLandOwnerships,
-	bulkDeleteLandOwnerships,
 	bulkCreateOrUpdateLandOwnerships,
+	bulkDeleteLandOwnerships,
+	deleteAllLandOwnerships,
 	getLatestOwnershipDataDate,
 	setPipelineLatestOwnershipData,
 } from "../../queries/query.js";
+import { logger } from "../logger.js";
+import { notifyMatrix } from "../util.js";
 import {
 	getDatasetHistory,
 	getLatestDatasets,
 	pipeZippedCsvFromUrlIntoFun,
 } from "./helpers.js";
-import { logger } from "../logger.js";
-import { notifyMatrix } from "../util.js";
 
 /**
  * Ensure the land_ownerships DB table is up-to-date.

@@ -1,6 +1,6 @@
-import Button from "../common/Button";
-import { openModal } from "../../actions/ModalActions";
 import { useAppDispatch } from "@/hooks/react-redux";
+import { openModal } from "../../actions/ModalActions";
+import Button from "../common/Button";
 
 const FeedbackTab = () => {
 	const dispatch = useAppDispatch();

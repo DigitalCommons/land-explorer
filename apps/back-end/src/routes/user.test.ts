@@ -1,9 +1,10 @@
 // Chai provides assertions (e.g. expect, assert)
+
+import { Server } from "@hapi/hapi";
 import { expect } from "chai";
 // Sinon provides mocks, spies, stubs, etc. We use them to replace and control the behaviour of code
 // that is external to our test unit, or to verify how out test unit interfaces with external code.
 import { assert, createSandbox, fake, match, SinonSpy } from "sinon";
-import { Server } from "@hapi/hapi";
 import { init } from "../server";
 
 // Dependencies to be stubbed https://sinonjs.org/how-to/stub-dependency/

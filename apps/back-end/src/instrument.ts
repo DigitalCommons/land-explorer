@@ -1,6 +1,6 @@
 import * as Sentry from "@sentry/node";
-import Mixpanel from "mixpanel";
 import dotenv from "dotenv";
+import Mixpanel from "mixpanel";
 
 dotenv.config();
 

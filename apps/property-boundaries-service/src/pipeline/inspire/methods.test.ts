@@ -1,11 +1,12 @@
 // // Chai provides assertions (e.g. expect, assert)
+
+import * as turf from "@turf/turf";
 import { expect } from "chai";
 // // Sinon provides mocks, spies, stubs, etc. We use them to replace and control the behaviour of code
 // // that is external to our test unit, or to verify how out test unit interfaces with external code.
 import { createSandbox } from "sinon";
-import { comparePolygons } from "./methods.js";
 import { Match } from "./match.js";
-import * as turf from "@turf/turf";
+import { comparePolygons } from "./methods.js";
 
 // We plug all our fakes, spies, etc into the system under test using a sandbox. This makes it
 // easier to clean them up after each test.

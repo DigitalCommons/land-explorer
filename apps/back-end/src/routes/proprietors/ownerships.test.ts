@@ -1,9 +1,9 @@
+import { Server } from "@hapi/hapi";
 import { expect } from "chai";
 import { createSandbox, fake } from "sinon";
-import { Server } from "@hapi/hapi";
-import { init } from "../../server";
 import { ProprietorOwnershipsResponse } from "../../clients/pbs/proprietor-ownerships";
 import { Event } from "../../instrument";
+import { init } from "../../server";
 import { auth } from "../../utils/auth";
 
 // Dependencies to be stubbed

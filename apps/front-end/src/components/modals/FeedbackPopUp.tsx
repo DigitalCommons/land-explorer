@@ -1,9 +1,9 @@
-import { useEffect, useRef, ChangeEvent } from "react";
+import { ChangeEvent, useEffect, useRef } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import Modal from "./Modal";
 import { openModal } from "../../actions/ModalActions";
-import Button from "../common/Button";
 import { setAskForFeedback } from "../../actions/UserActions";
+import Button from "../common/Button";
+import Modal from "./Modal";
 
 const FeedbackPopUp = () => {
 	const dispatch = useAppDispatch();

@@ -1,9 +1,9 @@
+import axios from "axios";
 import { useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import axios from "axios";
+import iconDownloadComplete from "../../assets/img/icon-download-complete.svg";
 import constants from "../../constants";
 import Modal from "./Modal";
-import iconDownloadComplete from "../../assets/img/icon-download-complete.svg";
 
 const Download = () => {
 	const currentMapId = useAppSelector((state) => state.mapMeta.currentMapId);

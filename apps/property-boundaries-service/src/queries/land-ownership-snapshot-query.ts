@@ -1,8 +1,8 @@
 import chunk from "lodash.chunk";
 import { QueryTypes } from "sequelize";
+import { LandOwnershipSnapshotRow } from "../pipeline/ownership-snapshots/land-ownership-snapshot-mapper.js";
 import { sequelize } from "./database.js";
 import { LandOwnershipSnapshotModel } from "./models.js";
-import { LandOwnershipSnapshotRow } from "../pipeline/ownership-snapshots/land-ownership-snapshot-mapper.js";
 
 // Each CSV row can expand into up to 4 snapshot rows (one per proprietor slot), so we cap the size
 // of each bulkCreate call to avoid hitting MySQL's max_allowed_packet limit on large chunks.

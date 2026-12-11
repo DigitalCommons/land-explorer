@@ -1,7 +1,7 @@
-import { MODE } from "../DrawingPopup";
-import Spinner from "../../../common/Spinner";
-import iconTickGreen from "../../../../assets/img/icon-tick--green.svg";
 import iconCross from "../../../../assets/img/icon-cross.svg";
+import iconTickGreen from "../../../../assets/img/icon-tick--green.svg";
+import Spinner from "../../../common/Spinner";
+import { MODE } from "../DrawingPopup";
 
 type Props = {
 	mode: string;

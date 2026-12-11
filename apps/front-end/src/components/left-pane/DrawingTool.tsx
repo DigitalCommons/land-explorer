@@ -3,12 +3,12 @@ import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 // Import tool icons (regular and active/white versions)
 import iconDropPin from "../../assets/img/icon-drop-pin.svg";
 import iconDropPinWhite from "../../assets/img/icon-drop-pin--white.svg";
-import iconPolygon from "../../assets/img/icon-polygon.svg";
-import iconPolygonWhite from "../../assets/img/icon-polygon--white.svg";
-import iconLine from "../../assets/img/icon-line.svg";
-import iconLineWhite from "../../assets/img/icon-line--white.svg";
 import iconEdit from "../../assets/img/icon-edit.svg";
 import iconEditWhite from "../../assets/img/icon-edit--white.svg";
+import iconLine from "../../assets/img/icon-line.svg";
+import iconLineWhite from "../../assets/img/icon-line--white.svg";
+import iconPolygon from "../../assets/img/icon-polygon.svg";
+import iconPolygonWhite from "../../assets/img/icon-polygon--white.svg";
 
 const toolIcons = {
 	"drop-pin": { default: iconDropPin, white: iconDropPinWhite },

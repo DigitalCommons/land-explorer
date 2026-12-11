@@ -1,8 +1,8 @@
-import React from "react";
-import { MODE } from "../DrawingPopup";
+import { faLayerGroup, faMap } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMap, faLayerGroup } from "@fortawesome/free-solid-svg-icons";
+import React from "react";
 import iconCancel from "../../../../assets/img/icon-cancel.svg";
+import { MODE } from "../DrawingPopup";
 
 const COPY_TO = {
 	MAP: "map",

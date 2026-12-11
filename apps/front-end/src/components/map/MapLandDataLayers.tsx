@@ -1,6 +1,6 @@
 import React from "react";
+import { Layer, Source } from "react-mapbox-gl";
 import { useAppSelector } from "@/hooks/react-redux";
-import { Source, Layer } from "react-mapbox-gl";
 
 const MapLandDataLayers = () => {
 	const { landDataLayers } = useAppSelector((state) => state.landDataLayers);

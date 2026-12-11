@@ -1,5 +1,5 @@
-import Modal from "./Modal";
 import Spinner from "../common/Spinner";
+import Modal from "./Modal";
 
 const Location = () => (
 	<Modal id="location" padding={true}>

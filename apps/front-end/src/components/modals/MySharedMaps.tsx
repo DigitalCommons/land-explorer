@@ -1,9 +1,9 @@
+import moment from "moment";
 import { useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import { openMap } from "../../actions/MapActions";
-import moment from "moment";
-import constants from "../../constants";
 import { MyMap } from "@/reducers/MyMapsReducer";
+import { openMap } from "../../actions/MapActions";
+import constants from "../../constants";
 
 type Props = {
 	stage: string;

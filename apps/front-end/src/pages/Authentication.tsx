@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import TopBar from "../components/top-bar/TopBar";
-import FourOhFour from "./FourOhFour";
-import BackgroundImage from "../components/common/BackgroundImage";
-import Login from "./Login";
 import { SignOut } from "@/components/auth/sign-out";
+import BackgroundImage from "../components/common/BackgroundImage";
+import TopBar from "../components/top-bar/TopBar";
+import AuthCallbackPage from "./AuthCallbackPage";
 import ForgottenPasswordPage from "./ForgottenPasswordPage";
+import FourOhFour from "./FourOhFour";
+import Login from "./Login";
 import ResetLinkSentPage from "./ResetLinkSentPage";
 import ResetPasswordPage from "./ResetPasswordPage";
 import SignUpPage from "./SignUpPage";
 import VerifyEmailPage from "./VerifyEmailPage";
-import AuthCallbackPage from "./AuthCallbackPage";
 
 const Authentication = () => {
 	const [image, setImage] = useState(0);

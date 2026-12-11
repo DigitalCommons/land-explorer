@@ -1,6 +1,6 @@
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import Modal from "./Modal";
 import { loadNewestMap, saveCurrentMap } from "../../actions/MapActions";
+import Modal from "./Modal";
 
 const SaveCopy = () => {
 	const dispatch = useAppDispatch();

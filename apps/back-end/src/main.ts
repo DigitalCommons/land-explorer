@@ -1,5 +1,5 @@
-import { init, start } from "./server";
 import dotenv from "dotenv";
+import { init, start } from "./server";
 
 dotenv.config();
 
