@@ -9,7 +9,7 @@ Source files are backed up on the storage box under `mapbox-layer-sources`.
 | Layer | Tileset ID | Source layer | Last uploaded | Source | URL | Downloaded | Licence |
 |---|---|---|---|---|---|---|---|
 | Agricultural Land Classification | joolzt.ay7acj73 | Provisional_Agricultural_Land-ab795l | 2018-05-17 | Natural England | | | |
-| Soils | joolzt.9edhyytu | NATIONAL_FOREST_ESTATE_SOIL_G-18j2ga | 2018-05-17 | Forestry Commission | | | |
+| Soils | joolzt.9edhyytu | NATIONAL_FOREST_ESTATE_SOIL_G-18j2ga | 2018-05-17 | Forestry Commission (National Forest Estate, England, Scotland and Wales) | | | |
 | Greenbelt | joolzt.greenbelt-2026 | greenbelt | 2026-12-09 | planning.data.gov.uk | https://www.planning.data.gov.uk/dataset/green-belt | 2026-12-09 | OGL v3.0 |
 | Brownfield | joolzt.4i2tzpgj | NCC_Brownfield_Sites | 2018-05-30 | planning.data.gov.uk | | | |
 | Wards (and unitary electoral divisions) | joolzt.wards-2026 | wards | 2026-12-02 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
@@ -19,6 +19,8 @@ Source files are backed up on the storage box under `mapbox-layer-sources`.
 | London Assembly constituencies | joolzt.london-2026 | london | 2026-12-03 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Scottish Parliament regions and Senedd constituencies | joolzt.scotland-wales-2026 | scotland_wales | 2026-12-03 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Parishes and communities | joolzt.parishes-2026 | parishes | 2026-12-04 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
+
+Soils: `joolzt.soils-2026` (source layer `soils`) is uploaded from [Forestry England Soils](https://data-forestry.opendata.arcgis.com/datasets/ff0829d1f35a417399802319991602bb) (downloaded 2026-12-11, OGL v3.0), with `S1_Group` derived from the soil code. It is not switched on yet, as it covers England only and the current tileset also covers Scotland and Wales.
 
 ### Other land data layers (not listed in #258)
 
