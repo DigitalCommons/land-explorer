@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import esmock from "esmock";
 import sinon from "sinon";
-import { DataSet } from "./response.types.js";
+import type { DataSet } from "./response.types.js";
 
 describe("gov-api client", () => {
 	let sandbox: sinon.SinonSandbox;

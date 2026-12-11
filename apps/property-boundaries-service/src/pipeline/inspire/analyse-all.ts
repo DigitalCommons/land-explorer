@@ -13,7 +13,7 @@ import {
 	hitMaxRetriesForAPolygon,
 	insertAllAcceptedPendingPolygons,
 	markPolygonDeletion,
-	PendingPolygon,
+	type PendingPolygon,
 	rejectPendingPolygon,
 	resetAllPendingPolygons,
 	setPipelineLastPolyAnalysed,

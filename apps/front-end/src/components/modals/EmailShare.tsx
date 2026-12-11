@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { getMyMaps } from "../../actions/MapActions";
 import constants from "../../constants";
 import Button from "../common/Button";
-import Dropdown, { DropdownOption } from "../common/Dropdown";
+import Dropdown, { type DropdownOption } from "../common/Dropdown";
 import PillBadge from "../common/PillBadge";
 import Modal from "./Modal";
 
@@ -184,6 +184,6 @@ const EmailShare = () => {
 };
 
 const emailRegexp =
-	/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+	/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
 export default EmailShare;

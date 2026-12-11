@@ -1,6 +1,6 @@
 import * as turf from "@turf/turf";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import { Property } from "@/reducers/LandOwnershipReducer";
+import type { Property } from "@/reducers/LandOwnershipReducer";
 import {
 	clearHighlightedProperties,
 	setActiveProperty,

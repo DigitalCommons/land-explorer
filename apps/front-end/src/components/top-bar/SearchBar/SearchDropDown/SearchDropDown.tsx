@@ -1,7 +1,7 @@
-import { SearchBoxSuggestion } from "@mapbox/search-js-core";
+import type { SearchBoxSuggestion } from "@mapbox/search-js-core";
 import React from "react";
 import { isMobile } from "react-device-detect";
-import { ProprietorResult } from "../../../../types";
+import type { ProprietorResult } from "../../../../types";
 import formatProprietorName from "../../../../utils/formatProprietorName";
 
 type Props = {

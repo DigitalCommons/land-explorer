@@ -18,8 +18,8 @@ const ControlButtons = () => {
 			navigator.geolocation.getCurrentPosition(
 				(position) => {
 					console.log("geolocation position", position);
-					let lat = position.coords.latitude;
-					let lng = position.coords.longitude;
+					const lat = position.coords.latitude;
+					const lng = position.coords.longitude;
 					dispatch(closeModal("location"));
 					dispatch(setZoom([17]));
 					dispatch(setLngLat(lng, lat));

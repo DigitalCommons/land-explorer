@@ -1,5 +1,5 @@
 import { ChevronLeft, ShieldLock, User, UserRoundGroup } from "lucide-react";
-import { ComponentType, useEffect, useState } from "react";
+import { type ComponentType, useEffect, useState } from "react";
 import { closeModal } from "@/actions/ModalActions";
 import { ChangeEmailOtp } from "@/components/auth/email-otp/change-email-otp";
 import { UserProfile } from "@/components/auth/settings/account/user-profile";

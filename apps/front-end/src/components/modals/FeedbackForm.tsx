@@ -1,7 +1,7 @@
 // FeedbackForm.js
 
 import axios from "axios";
-import { FormEvent } from "react";
+import type { FormEvent } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { openModal } from "../../actions/ModalActions";
 import constants from "../../constants";

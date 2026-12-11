@@ -2,9 +2,9 @@ import {
 	optInAndSetAnalyticsUser,
 	optOutAndResetAnalyticsUser,
 } from "@/analytics";
-import { OrgDetails, UserPayload } from "@/reducers/UserReducer";
-import { AppDispatch, RootState } from "@/store";
-import { UserGuideStatusData } from "@/types/user";
+import type { OrgDetails, UserPayload } from "@/reducers/UserReducer";
+import { type AppDispatch, RootState } from "@/store";
+import type { UserGuideStatusData } from "@/types/user";
 import {
 	getRequest,
 	postRequest,

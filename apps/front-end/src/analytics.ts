@@ -1,6 +1,6 @@
 import mixpanel from "mixpanel-browser";
 import constants from "@/constants";
-import { AnalyticsEvent } from "./types/analytics-events";
+import type { AnalyticsEvent } from "./types/analytics-events";
 
 const analyticsEnabled = !!constants.MIXPANEL_TOKEN;
 

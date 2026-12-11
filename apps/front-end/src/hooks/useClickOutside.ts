@@ -1,4 +1,4 @@
-import { RefObject, useEffect } from "react";
+import { type RefObject, useEffect } from "react";
 
 const useClickOutside = <T extends HTMLElement>(
 	ref: RefObject<T | null>,

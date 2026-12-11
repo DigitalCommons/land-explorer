@@ -3,7 +3,7 @@ import {
 	faLocationDot,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React from "react";
+import type React from "react";
 import { Marker } from "react-mapbox-gl";
 import DrawingPopup from "./DrawingPopup/DrawingPopup";
 

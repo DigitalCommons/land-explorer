@@ -3,7 +3,7 @@ import { createSandbox, fake } from "sinon";
 import { Event } from "../instrument";
 import {
 	compareMapDataChangesAndSendAnalytics,
-	SaveMapData,
+	type SaveMapData,
 	trackUserMapEvent,
 } from "./map";
 

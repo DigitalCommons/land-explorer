@@ -1,5 +1,5 @@
-import { UserGuideStatusData } from "@/types/user";
-import { Action } from "../types";
+import type { UserGuideStatusData } from "@/types/user";
+import type { Action } from "../types";
 
 export type User = {
 	id: string;
@@ -132,12 +132,13 @@ export default (state: User = getInitialState(), action: UserAction): User => {
 				...state,
 				...(action.payload as AnalyticsConsentStatus),
 			};
-		case "USER_GUIDE_PROMPT_SEEN":
+		case "USER_GUIDE_PROMPT_SEEN": {
 			const payload = action.payload as UserGuideStatusData;
 			return {
 				...state,
 				userGuidePromptSeen: payload.userGuidePromptSeen,
 			};
+		}
 		case "USER_ORGANISATION_DETAILS_UPDATED":
 			return {
 				...state,

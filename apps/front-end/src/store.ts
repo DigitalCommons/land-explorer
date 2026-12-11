@@ -4,7 +4,7 @@ import type { ThunkAction } from "redux-thunk";
 import { thunk as ReduxThunk } from "redux-thunk";
 import constants from "./constants";
 import rootReducer from "./reducers/rootReducer";
-import { Action } from "./types";
+import type { Action } from "./types";
 
 // Enable Redux DevTools if in dev mode
 console.log("dev mode: ", constants.DEV_MODE);

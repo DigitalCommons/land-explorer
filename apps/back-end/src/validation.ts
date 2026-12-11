@@ -1,5 +1,3 @@
-"use strict";
-
 const Joi = require("joi");
 const query = require("./queries/query");
 
@@ -207,7 +205,7 @@ export class Validation {
 	}
 
 	addErrorMessage(key: string, message: string) {
-		if (this.errors.hasOwnProperty(key)) {
+		if (Object.hasOwn(this.errors, key)) {
 			this.errors[key].push(message);
 		} else {
 			this.errors[key] = [message];

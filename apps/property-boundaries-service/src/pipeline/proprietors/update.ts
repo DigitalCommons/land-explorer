@@ -1,6 +1,6 @@
 import { createHash } from "crypto";
 import chunk from "lodash.chunk";
-import { Settings } from "meilisearch";
+import type { Settings } from "meilisearch";
 import { getMeiliClient } from "../../clients/meilisearch/client.js";
 import { getDistinctProprietorNames } from "../../queries/proprietor-query.js";
 import { logger } from "../logger.js";

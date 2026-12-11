@@ -1,5 +1,5 @@
 import {
-	GoCardlessDropinOptions,
+	type GoCardlessDropinOptions,
 	useGoCardlessDropin,
 } from "@gocardless/react-dropin";
 

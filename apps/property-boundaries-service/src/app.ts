@@ -1,5 +1,5 @@
 import "dotenv/config";
-import Hapi, { Server } from "@hapi/hapi";
+import Hapi, { type Server } from "@hapi/hapi";
 import qs from "qs";
 import { initMeiliSearch } from "./clients/meilisearch/client.js";
 import { logger } from "./pipeline/logger.js";

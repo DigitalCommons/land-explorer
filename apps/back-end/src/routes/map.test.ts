@@ -1,4 +1,4 @@
-import { Server } from "@hapi/hapi";
+import type { Server } from "@hapi/hapi";
 import { expect } from "chai";
 import { createSandbox, fake } from "sinon";
 import { UserMapAccess } from "../queries/database";

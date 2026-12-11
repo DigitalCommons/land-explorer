@@ -1,5 +1,5 @@
 import axios from "axios";
-import { DataSet, FullDatasetResponse } from "./response.types.js";
+import type { DataSet, FullDatasetResponse } from "./response.types.js";
 
 const GOV_API_TIMEOUT_MS = 30000;
 export const govApiClient = axios.create({

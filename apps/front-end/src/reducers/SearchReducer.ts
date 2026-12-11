@@ -1,4 +1,4 @@
-import { Action, ProprietorResult } from "../types";
+import type { Action, ProprietorResult } from "../types";
 
 export type SearchFilter = "proprietor" | "location";
 

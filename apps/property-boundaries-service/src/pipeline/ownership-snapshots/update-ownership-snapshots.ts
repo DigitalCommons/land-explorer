@@ -3,7 +3,7 @@ import {
 	getFullOverseasDataset,
 	getFullUKDataset,
 } from "../../clients/gov-api/client.js";
-import { DataSet } from "../../clients/gov-api/response.types.js";
+import type { DataSet } from "../../clients/gov-api/response.types.js";
 import { bulkCreateLandOwnershipSnapshots } from "../../queries/land-ownership-snapshot-query.js";
 import {
 	getLatestOwnershipSnapshotDataDate,
@@ -22,10 +22,10 @@ const EARLIEST_DATE_TO_PROCESS = new Date(2017, 11, 31); // The earliest end of 
  * The table inserts a row per proprietor, title number and snapshot date
  */
 export const updateOwnershipSnapshots = async () => {
-	let latestOwnershipSnapshotDataDate =
+	const latestOwnershipSnapshotDataDate =
 		await getLatestOwnershipSnapshotDataDate();
 
-	let dateToProcessFrom: Date = await getDateToProcessFrom(
+	const dateToProcessFrom: Date = await getDateToProcessFrom(
 		latestOwnershipSnapshotDataDate,
 	);
 
@@ -44,7 +44,7 @@ export const updateOwnershipSnapshots = async () => {
 	});
 
 	// loop through each year from dateToProcessFrom to the end of last year and process the ownership snapshot data for that year
-	for (let year of yearsToProcess) {
+	for (const year of yearsToProcess) {
 		const success = await downloadAndProcessOwnershipSnapshotDataForYear(
 			year.getFullYear(),
 		);

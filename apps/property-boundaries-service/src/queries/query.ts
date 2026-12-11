@@ -1,8 +1,8 @@
 import * as turf from "@turf/turf";
-import { Feature, MultiPolygon, Polygon } from "geojson";
+import type { Feature, MultiPolygon, Polygon } from "geojson";
 import { customAlphabet } from "nanoid";
-import pino from "pino";
-import { Op, QueryTypes, WhereOptions } from "sequelize";
+import type pino from "pino";
+import { Op, QueryTypes, type WhereOptions } from "sequelize";
 import { Match } from "../pipeline/inspire/match.js";
 import {
 	getRunningPipelineKey,

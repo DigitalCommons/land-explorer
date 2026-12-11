@@ -1,4 +1,4 @@
-import { Action } from "../types";
+import type { Action } from "../types";
 
 export const LEFT_PANE_TRAY = {
 	NONE: "",

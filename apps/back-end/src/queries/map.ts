@@ -3,7 +3,7 @@ import * as Sentry from "@sentry/node";
 import { atomizeChangeset, diff } from "json-diff-ts";
 import { Op } from "sequelize";
 import { v4 as uuidv4 } from "uuid";
-import { Event, EventName } from "../instrument";
+import { Event, type EventName } from "../instrument";
 import { computeAnalyticsConsent } from "../userAnalyticsConsent";
 import {
 	DataGroup,
