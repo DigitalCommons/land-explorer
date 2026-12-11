@@ -1,4 +1,4 @@
-import {
+import type {
 	Request,
 	ResponseObject,
 	ResponseToolkit,
@@ -19,7 +19,7 @@ import {
 	getMapPolygonsAndLines,
 	getUserEmailsWithSharedMapAccess,
 	grantMapAccessByEmails,
-	SaveMapData,
+	type SaveMapData,
 	trackUserMapEvent,
 	updateMap,
 	updateMapLngLat,
@@ -40,7 +40,7 @@ import {
 } from "../queries/query";
 import { Validation } from "../validation";
 import { tryLockMap } from "../websockets/locking";
-import { LoggedInRequest } from "./request_types";
+import type { LoggedInRequest } from "./request_types";
 
 const eventEmitter = new EventEmitter();
 
@@ -435,7 +435,7 @@ async function getMapSharedTo(
 ): Promise<ResponseObject> {
 	const { eid } = request.params;
 
-	let userMap = await UserMap.findOne({
+	const userMap = await UserMap.findOne({
 		where: {
 			user_id: request.auth.credentials.user_id,
 			map_id: eid,
@@ -487,7 +487,7 @@ async function shareMap(
 
 	const { eid, users } = request.payload;
 
-	let userMap = await UserMap.findOne({
+	const userMap = await UserMap.findOne({
 		where: {
 			user_id: request.auth.credentials.user_id,
 			map_id: eid,
@@ -521,16 +521,16 @@ async function deleteMap(
 	h: ResponseToolkit,
 	d: any,
 ): Promise<ResponseObject> {
-	let validation = new Validation();
+	const validation = new Validation();
 	await validation.validateEid(request.payload);
 
 	if (validation.fail()) {
 		return h.response(validation.errors).code(400);
 	}
 
-	let payload: any = request.payload;
+	const payload: any = request.payload;
 
-	let userMap = await UserMap.findOne({
+	const userMap = await UserMap.findOne({
 		where: {
 			user_id: request.auth.credentials.user_id,
 			map_id: payload.eid,
@@ -784,7 +784,7 @@ async function getLandOwnershipTitles(
 				]),
 			);
 			return h.response(titles).code(200);
-		case "pending":
+		case "pending": {
 			// These are the new boundaries from the latest INSPIRE pipeline run that are waiting to be
 			// permanently saved. Only super users should be able to view pending polygons.
 			const hasAccess = await User.findOne({
@@ -823,6 +823,7 @@ async function getLandOwnershipTitles(
 			);
 
 			return h.response(titles).code(200);
+		}
 		default:
 			return h.response("unknown ownership type").code(400);
 	}

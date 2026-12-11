@@ -1,6 +1,6 @@
 import "dotenv/config";
 import axios from "axios";
-import csvParser, { CsvParser } from "csv-parser";
+import csvParser, { type CsvParser } from "csv-parser";
 import * as unzip from "unzip-stream";
 import { logger } from "../logger.js";
 

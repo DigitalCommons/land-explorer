@@ -1,9 +1,8 @@
-"use strict";
 // Import this first!
 import "./instrument";
 
 import * as Boom from "@hapi/boom";
-import Hapi, { Request, Server } from "@hapi/hapi";
+import Hapi, { type Request, type Server } from "@hapi/hapi";
 // Now import other modules
 import * as Sentry from "@sentry/node";
 import { toNodeHandler } from "better-auth/node";
@@ -25,7 +24,7 @@ function index(request: Request): string {
 	return "Hello! Nice to have met you...";
 }
 
-export const init = async function (): Promise<Server> {
+export const init = async (): Promise<Server> => {
 	const corsOrigins = getCorsOrigins();
 
 	server = Hapi.server({
@@ -129,7 +128,7 @@ export const init = async function (): Promise<Server> {
 	return server;
 };
 
-export const start = async function (): Promise<void> {
+export const start = async (): Promise<void> => {
 	console.log(`Listening on ${server.settings.host}:${server.settings.port}`);
 	return server.start();
 };

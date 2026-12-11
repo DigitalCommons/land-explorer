@@ -29,7 +29,7 @@ import RegisterFormFields from "./RegisterFormFields";
 import {
 	defaultValues,
 	mapServerErrors,
-	RegisterFormValues,
+	type RegisterFormValues,
 	registerSchema,
 	toRegistrationDetails,
 } from "./RegisterFormSchema";

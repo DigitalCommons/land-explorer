@@ -1,4 +1,4 @@
-import { Request } from "@hapi/hapi";
+import type { Request } from "@hapi/hapi";
 
 // Define common request types
 

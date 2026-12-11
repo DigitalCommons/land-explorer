@@ -1,7 +1,7 @@
 import moment from "moment";
 import { useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import { MyMap } from "@/reducers/MyMapsReducer";
+import type { MyMap } from "@/reducers/MyMapsReducer";
 import { deleteMap, openMap } from "../../actions/MapActions";
 import constants from "../../constants";
 

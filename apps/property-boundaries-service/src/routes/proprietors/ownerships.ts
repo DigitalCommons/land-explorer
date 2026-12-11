@@ -1,4 +1,4 @@
-import {
+import type {
 	Request,
 	ResponseObject,
 	ResponseToolkit,

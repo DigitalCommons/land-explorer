@@ -2,7 +2,7 @@ import { expect } from "chai";
 import esmock from "esmock";
 import { afterEach, beforeEach, describe, it } from "mocha";
 import * as sinon from "sinon";
-import { type ProprietorDocument } from "./update.js";
+import type { ProprietorDocument } from "./update.js";
 
 describe("update proprietors", () => {
 	let sandbox: sinon.SinonSandbox;

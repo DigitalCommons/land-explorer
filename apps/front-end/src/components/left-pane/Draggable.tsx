@@ -1,5 +1,6 @@
 import { range } from "lodash";
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 import { Motion, spring } from "react-motion";
 
 function reinsert(arr: number[], from: number, to: number) {

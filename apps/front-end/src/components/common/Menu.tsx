@@ -1,5 +1,5 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
-import { PropsWithChildren } from "react";
+import type { Button as ButtonPrimitive } from "@base-ui/react/button";
+import type { PropsWithChildren } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 

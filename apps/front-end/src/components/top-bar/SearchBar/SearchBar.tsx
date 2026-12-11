@@ -1,9 +1,10 @@
 import {
 	SearchBoxCore,
-	SearchBoxSuggestion,
+	type SearchBoxSuggestion,
 	SessionToken,
 } from "@mapbox/search-js-core";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import type React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { isMobile } from "react-device-detect";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import {
@@ -24,7 +25,7 @@ import {
 import constants from "../../../constants";
 import useClickOutside from "../../../hooks/useClickOutside";
 import useDebounce from "../../../hooks/useDebounce";
-import { ProprietorResult } from "../../../types";
+import type { ProprietorResult } from "../../../types";
 import formatProprietorName from "../../../utils/formatProprietorName";
 import SearchDropdown from "./SearchDropDown/SearchDropDown";
 

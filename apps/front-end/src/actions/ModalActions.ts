@@ -1,4 +1,4 @@
-import { AppDispatch } from "@/store";
+import type { AppDispatch } from "@/store";
 import { getMyMaps } from "./MapActions";
 
 export const openModal = (name: string) => {

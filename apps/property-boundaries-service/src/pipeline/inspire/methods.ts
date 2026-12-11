@@ -1,6 +1,6 @@
 import "dotenv/config";
 import * as turf from "@turf/turf";
-import { Feature, MultiPolygon, Polygon } from "geojson";
+import type { Feature, MultiPolygon, Polygon } from "geojson";
 import NodeGeocoder from "node-geocoder";
 import stats from "stats-lite";
 import {
@@ -44,7 +44,7 @@ export const getExistingInspirePolygons = async (
  * Check equality of each coordinate lng-lat value within a small epsilon (precisionDP)
  */
 const areEqualCoords = (coords1: number[], coords2: number[]) => {
-	const epsilon = Math.pow(10, -precisionDP);
+	const epsilon = 10 ** -precisionDP;
 	return (
 		Math.abs(coords1[0] - coords2[0]) < epsilon &&
 		Math.abs(coords1[1] - coords2[1]) < epsilon

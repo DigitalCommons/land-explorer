@@ -1,4 +1,4 @@
-import { Action, LngLat } from "../types";
+import type { Action, LngLat } from "../types";
 
 // This reducer stores the drawn polygons and lines. Drawn markers are stored in the MarkersReducer.
 

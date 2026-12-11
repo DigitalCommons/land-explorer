@@ -1,10 +1,10 @@
 import * as turf from "@turf/turf";
-import { PropsWithChildren } from "react";
+import type { PropsWithChildren } from "react";
 import iconArrowGreen from "@/assets/img/icon-arrow-green.svg";
 import iconArrowGrey from "@/assets/img/icon-arrow-grey.svg";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { cn } from "@/lib/utils";
-import { Property } from "@/reducers/LandOwnershipReducer";
+import type { Property } from "@/reducers/LandOwnershipReducer";
 import {
 	clearHighlightedProperties,
 	highlightProperties,
@@ -15,7 +15,7 @@ import { Button } from "../ui/button";
 const RelatedProperty = ({ property }: { property: Property }) => {
 	const dispatch = useAppDispatch();
 	const highlighted = useAppSelector((state) =>
-		state.landOwnership.highlightedProperties.hasOwnProperty(property.title_no),
+		Object.hasOwn(state.landOwnership.highlightedProperties, property.title_no),
 	);
 
 	let lng: number;

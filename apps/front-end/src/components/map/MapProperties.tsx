@@ -1,5 +1,6 @@
 import * as turf from "@turf/turf";
-import React, { useEffect, useMemo } from "react";
+import type React from "react";
+import { useEffect, useMemo } from "react";
 import { Feature, GeoJSONLayer, Layer } from "react-mapbox-gl";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import {
