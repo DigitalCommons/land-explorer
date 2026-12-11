@@ -72,8 +72,9 @@ uses the same version as local development.
 
 - **Base rules:** the `recommended` preset.
 - **Formatting:** tabs, double quotes (Biome defaults otherwise). Biome also
-  formats JSON, CSS/SCSS and Markdown (including these docs), so CI fails on
-  unformatted `.md` files too.
+  formats JSON, CSS/SCSS, Markdown (including these docs) and YAML (always
+  2-space indents, since YAML doesn't allow tabs), so CI fails on unformatted
+  `.md` and `.yml` files too.
 - **Ignored files:** anything in `.gitignore` (build output in `lib/`, `dist/`,
   `build/`, etc.). Biome also never touches lockfiles such as
   `package-lock.json`.
