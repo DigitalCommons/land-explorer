@@ -16,7 +16,19 @@
 		"enabled": true,
 		"rules": {
 			"preset": "recommended",
-			"a11y": "warn",
+			"a11y": {
+				"useKeyWithClickEvents": "warn",
+				"noStaticElementInteractions": "warn",
+				"useGenericFontNames": "warn",
+				"noLabelWithoutControl": "warn",
+				"useSemanticElements": "warn",
+				"useKeyWithMouseEvents": "warn",
+				"useAltText": "warn",
+				"noSvgWithoutTitle": "warn",
+				"useButtonType": "warn",
+				"noAmbiguousAnchorText": "warn",
+				"useValidAnchor": "warn"
+			},
 			"correctness": {
 				"useExhaustiveDependencies": "warn",
 				"noUnreachable": "warn",
