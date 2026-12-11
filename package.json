@@ -13,7 +13,9 @@
 		"typecheck": "npm run typecheck -w apps/front-end --if-present",
 		"back-end:": "npm run -w apps/back-end",
 		"front-end:": "npm run -w apps/front-end",
-		"pbs:": "npm run -w apps/property-boundaries-service"
+		"pbs:": "npm run -w apps/property-boundaries-service",
+		"biome-check": "biome check",
+		"biome-check:fix": "biome check --write"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
