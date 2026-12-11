@@ -1,0 +1,23 @@
+# Bulk, tool-generated changes that git blame should skip, so blame shows
+# who last changed the code itself rather than who ran the formatter.
+#
+# GitHub uses this file automatically. For local `git blame`, run once:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+#
+# Add a commit here only if it is purely mechanical (formatting, import
+# sorting, automated lint fixes), and use the full hash.
+
+# Run the biome formatter npx biome format --write
+781bad82b7fd0d84dc28e7945925a1589c56ffeb
+
+# small formatting fixes (tailwind.css / _variables.scss)
+1e5ab77163b8af7927bb18680e30492ee1913fec
+
+# Run lint to organise imports
+348847ee00880544e7e102ec69c00b43fa41f173
+
+# fix formatting (server.ts re-indent)
+b72a9f8224dcbe73ca72e82cc7bf291bfa8af246
+
+# run npx biome check --write (Biome safe lint fixes)
+ae307365dcfa6efeadd91954f6b9e4b698a62b0c
