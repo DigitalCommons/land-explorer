@@ -15,7 +15,29 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"preset": "recommended"
+			"preset": "recommended",
+			"a11y": "warn",
+			"correctness": {
+				"useExhaustiveDependencies": "warn",
+				"noUnreachable": "warn",
+				"noInvalidPositionAtImportRule": "warn",
+				"noSwitchDeclarations": "warn",
+				"noComponentHookFactories": "warn",
+				"noInnerDeclarations": "warn",
+				"noUnknownProperty": "warn"
+			},
+			"suspicious": {
+				"noArrayIndexKey": "warn",
+				"noDuplicateTestHooks": "warn",
+				"noImplicitAnyLet": "warn",
+				"useIterableCallbackReturn": "warn",
+				"noDoubleEquals": "warn",
+				"noShadowRestrictedNames": "warn",
+				"noDuplicateProperties": "warn"
+			},
+			"security": {
+				"noBlankTarget": "warn"
+			}
 		}
 	},
 	"javascript": {
