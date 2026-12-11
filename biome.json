@@ -33,7 +33,6 @@
 				"useExhaustiveDependencies": "warn",
 				"noUnreachable": "warn",
 				"noInvalidPositionAtImportRule": "warn",
-				"noSwitchDeclarations": "warn",
 				"noComponentHookFactories": "warn",
 				"noInnerDeclarations": "warn",
 				"noUnknownProperty": "warn"
@@ -46,9 +45,6 @@
 				"noDoubleEquals": "warn",
 				"noShadowRestrictedNames": "warn",
 				"noDuplicateProperties": "warn"
-			},
-			"security": {
-				"noBlankTarget": "warn"
 			}
 		}
 	},
