@@ -1,6 +1,6 @@
 import {
-	useGoCardlessDropin,
 	GoCardlessDropinOptions,
+	useGoCardlessDropin,
 } from "@gocardless/react-dropin";
 
 type Props = {

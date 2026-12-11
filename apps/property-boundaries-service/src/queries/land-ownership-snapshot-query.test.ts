@@ -1,6 +1,6 @@
 import { expect } from "chai";
-import sinon from "sinon";
 import esmock from "esmock";
+import sinon from "sinon";
 import { LandOwnershipSnapshotRow } from "../pipeline/ownership-snapshots/land-ownership-snapshot-mapper";
 import { ProprietorOwnershipRecord } from "./land-ownership-snapshot-query";
 

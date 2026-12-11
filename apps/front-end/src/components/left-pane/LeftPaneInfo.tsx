@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import LeftPaneTray from "./LeftPaneTray";
-import MarkerSection from "./MarkerSection";
-import DrawingSection from "./DrawingSection";
-import PropertySection from "./property-section/PropertySection";
 import { clearAllHighlightedProperties } from "../../actions/LandOwnershipActions";
 import { Button } from "../ui/button";
+import DrawingSection from "./DrawingSection";
+import LeftPaneTray from "./LeftPaneTray";
+import MarkerSection from "./MarkerSection";
+import PropertySection from "./property-section/PropertySection";
 
 type Props = {
 	onClose: () => void;

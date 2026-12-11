@@ -1,10 +1,10 @@
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import LeftPaneInfo from "./LeftPaneInfo";
-import LeftPaneLandData from "./LeftPaneLandData";
-import LeftPaneDrawingTools from "./LeftPaneDrawingTools";
-import LeftPaneRelatedProperties from "./LeftPaneRelatedProperties";
 import { autoSave } from "../../actions/MapActions";
 import { LEFT_PANE_TRAY, LeftPaneTrayId } from "../../reducers/LeftPaneReducer";
+import LeftPaneDrawingTools from "./LeftPaneDrawingTools";
+import LeftPaneInfo from "./LeftPaneInfo";
+import LeftPaneLandData from "./LeftPaneLandData";
+import LeftPaneRelatedProperties from "./LeftPaneRelatedProperties";
 
 type Props = {
 	drawControl: any;

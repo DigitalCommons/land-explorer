@@ -1,8 +1,8 @@
-import { getRequest, postRequest } from "./RequestActions";
-import { autoSave } from "./MapActions";
-import type { AppThunk } from "@/store";
 import type { DataGroup } from "@/reducers/DataGroupsReducer";
+import type { AppThunk } from "@/store";
 import type { SavedObjectData } from "../types";
+import { autoSave } from "./MapActions";
+import { getRequest, postRequest } from "./RequestActions";
 
 /** A user group, returned by GET /api/user/datagroups, data groups nested. */
 type UserGroupResponse = {

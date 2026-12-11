@@ -1,5 +1,5 @@
-import { useAppSelector } from "@/hooks/react-redux";
 import { isMobile } from "react-device-detect";
+import { useAppSelector } from "@/hooks/react-redux";
 
 const MapBeingEditedToast = () => {
 	const { lockedByOtherUserInitials } = useAppSelector(

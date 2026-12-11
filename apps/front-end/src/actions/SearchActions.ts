@@ -1,9 +1,9 @@
 import type { AppThunk } from "@/store";
-import { getRequest } from "./RequestActions";
-import { fetchRelatedProperties } from "./LandOwnershipActions";
-import { ProprietorResult } from "../types";
 import { LEFT_PANE_TRAY } from "../reducers/LeftPaneReducer";
 import type { SearchFilter } from "../reducers/SearchReducer";
+import { ProprietorResult } from "../types";
+import { fetchRelatedProperties } from "./LandOwnershipActions";
+import { getRequest } from "./RequestActions";
 
 const DEFAULT_PROPRIETOR_PAGE = 1;
 const DEFAULT_PROPRIETOR_PAGE_SIZE = 10;

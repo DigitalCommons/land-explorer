@@ -1,6 +1,6 @@
 import { Lifecycle, ServerRoute } from "@hapi/hapi";
-import { updateUserOrganisationDetails } from "../services/userOrganisation";
 import Joi from "joi";
+import { updateUserOrganisationDetails } from "../services/userOrganisation";
 
 /** A text field that must be present but may be empty, with a friendly max length message */
 const textField = (label: string, max: number) =>

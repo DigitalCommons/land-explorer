@@ -2,15 +2,17 @@ import { useState } from "react";
 import { shallowEqual } from "react-redux";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import {
-	saveObjectToMap,
+	editDataGroupObjectInfo,
+	saveObjectToDataGroup,
+} from "../../../actions/DataGroupActions";
+import {
 	editMapObjectInfo,
+	saveObjectToMap,
 } from "../../../actions/MapActions";
-import { editDataGroupObjectInfo } from "../../../actions/DataGroupActions";
+import constants from "../../../constants";
 import PopupContent from "./PopupContent/PopupContent";
 import PopupCopy from "./PopupCopy/PopupCopy";
 import PopupStatus from "./PopupStatus/PopupStatus";
-import { saveObjectToDataGroup } from "../../../actions/DataGroupActions";
-import constants from "../../../constants";
 
 export const MODE = {
 	DISPLAY: "display",

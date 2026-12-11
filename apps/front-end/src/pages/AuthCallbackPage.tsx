@@ -1,5 +1,5 @@
-import { AuthCallback } from "@/components/auth/auth-result";
 import { useEffect } from "react";
+import { AuthCallback } from "@/components/auth/auth-result";
 
 type AuthCallbackPageProps = { updateBgImage: (n: number) => void };
 

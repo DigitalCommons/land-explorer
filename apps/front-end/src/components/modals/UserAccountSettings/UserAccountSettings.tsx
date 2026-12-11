@@ -1,22 +1,22 @@
+import { ChevronLeft, ShieldLock, User, UserRoundGroup } from "lucide-react";
+import { ComponentType, useEffect, useState } from "react";
+import { closeModal } from "@/actions/ModalActions";
+import { ChangeEmailOtp } from "@/components/auth/email-otp/change-email-otp";
+import { UserProfile } from "@/components/auth/settings/account/user-profile";
+import { ChangePassword } from "@/components/auth/settings/security/change-password";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
+import { cn } from "@/lib/utils";
+import { UserView } from "../../auth/user/user-view";
+import { Menu, MenuContent, MenuHeader, MenuItem } from "../../common/Menu";
+import { Button } from "../../ui/button";
 import {
 	Dialog,
 	DialogContent,
 	DialogFooter,
 	DialogTitle,
 } from "../../ui/dialog";
-import { closeModal } from "@/actions/ModalActions";
-import { Button } from "../../ui/button";
-import { ChevronLeft, ShieldLock, User, UserRoundGroup } from "lucide-react";
-import { UserView } from "../../auth/user/user-view";
-import { Menu, MenuContent, MenuHeader, MenuItem } from "../../common/Menu";
-import { ComponentType, useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
-import { Privacy } from "./Privacy";
-import { ChangeEmailOtp } from "@/components/auth/email-otp/change-email-otp";
-import { ChangePassword } from "@/components/auth/settings/security/change-password";
 import { OrganisationDetails } from "./OrganisationDetails";
-import { UserProfile } from "@/components/auth/settings/account/user-profile";
+import { Privacy } from "./Privacy";
 
 type UserAccountSection =
 	| "userProfile"

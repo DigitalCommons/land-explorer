@@ -1,8 +1,7 @@
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
-
+import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
-import { ReactNode } from "react";
 
 type SliderProps = SliderPrimitive.Root.Props & {
 	tooltipContent?: ReactNode;

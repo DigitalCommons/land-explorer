@@ -1,5 +1,5 @@
-import { ukPhoneRegexp, ukPostcodeRegexp } from "@/lib/validation";
 import { z } from "zod";
+import { ukPhoneRegexp, ukPostcodeRegexp } from "@/lib/validation";
 
 const maxCharsMessage = (n: number) => `Must not exceed ${n} characters`;
 const maxChars = (n: number) => z.string().max(n, maxCharsMessage(n));

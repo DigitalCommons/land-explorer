@@ -1,6 +1,6 @@
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import Modal from "./Modal";
 import { autoSave, newMap } from "../../actions/MapActions";
+import Modal from "./Modal";
 
 const NewMap = () => {
 	const dispatch = useAppDispatch();

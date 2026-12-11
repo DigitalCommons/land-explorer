@@ -1,8 +1,8 @@
+import * as turf from "@turf/turf";
 import { useEffect, useState } from "react";
 import { GeoJSONLayer, Marker } from "react-mapbox-gl";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import DrawingPopup from "./DrawingPopup/DrawingPopup";
-import * as turf from "@turf/turf";
 
 type Props = {
 	type: "marker" | "polygon" | "line";

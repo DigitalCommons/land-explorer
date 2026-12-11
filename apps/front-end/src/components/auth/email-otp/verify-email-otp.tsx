@@ -11,9 +11,9 @@ import { useAuth, useAuthPlugin } from "@better-auth-ui/react";
 import { useSelector } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
 import type { BetterFetchError } from "better-auth/react";
+import { cn } from "cn";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -34,7 +34,6 @@ import {
 	RESEND_COOLDOWN_SECONDS,
 	useResendCooldown,
 } from "@/lib/auth/use-resend-cooldown";
-import { cn } from "cn";
 import {
 	runAuthFormAction,
 	setAuthFormServerError,

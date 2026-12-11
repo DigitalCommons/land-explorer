@@ -1,13 +1,12 @@
+import { cn } from "cn";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { useId } from "react";
-
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import {
 	InputOTP,
 	InputOTPGroup,
 	InputOTPSlot,
 } from "@/components/ui/input-otp";
-import { cn } from "cn";
 
 export type OtpFieldProps = {
 	/** Visible label rendered above the slots. */

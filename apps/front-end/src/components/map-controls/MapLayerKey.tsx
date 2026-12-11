@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
-import { useAppSelector } from "@/hooks/react-redux";
+import { useEffect, useState } from "react";
 import { isMobile } from "react-device-detect";
-import Key from "./Key";
+import { useAppSelector } from "@/hooks/react-redux";
 import layers from "../../data/mapLayerKeyConfig";
+import Key from "./Key";
 
 const MapLayerKey = () => {
 	const { landDataLayers } = useAppSelector((state) => state.landDataLayers);

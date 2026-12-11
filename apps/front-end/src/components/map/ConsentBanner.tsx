@@ -1,7 +1,7 @@
-import { setAnalyticsConsent } from "@/actions/UserActions";
-import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { setAnalyticsConsent } from "@/actions/UserActions";
+import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 
 const ConsentBanner = () => {
 	const dispatch = useAppDispatch();

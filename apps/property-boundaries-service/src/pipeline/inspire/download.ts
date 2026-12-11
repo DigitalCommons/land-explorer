@@ -1,21 +1,21 @@
 import "dotenv/config";
-import { chromium } from "playwright";
-import path from "path";
-import fs from "fs";
-import { readdir, lstat, open, rm } from "fs/promises";
-import extract from "extract-zip";
-import { exec, spawn } from "child_process";
+import axios from "axios";
 import { wrapper } from "axios-cookiejar-support";
+import { exec, spawn } from "child_process";
+import extract from "extract-zip";
+import fs from "fs";
+import { lstat, open, readdir, rm } from "fs/promises";
+import path from "path";
+import { chromium } from "playwright";
 import { CookieJar } from "tough-cookie";
 import { promisify } from "util";
-import { logger } from "../logger.js";
 import {
 	deleteAllPendingPolygons,
 	getLastPipelineRun,
 	setPipelineLastCouncilDownloaded,
 } from "../../queries/query.js";
+import { logger } from "../logger.js";
 import { getLatestInspirePublishMonth } from "../util.js";
-import axios from "axios";
 
 // An array of different user agents for different versions of Chrome on Windows and Mac
 const userAgents = [

@@ -9,7 +9,7 @@ import {
 	UserPlus2,
 } from "lucide-react";
 import { isValidElement, type ReactElement, type ReactNode } from "react";
-
+import { openModal } from "@/actions/ModalActions";
 import { buttonVariants } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -20,11 +20,10 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAppDispatch } from "@/hooks/react-redux";
 import { cn } from "@/lib/utils";
 import { UserAvatar } from "./user-avatar";
 import { UserView } from "./user-view";
-import { openModal } from "@/actions/ModalActions";
-import { useAppDispatch } from "@/hooks/react-redux";
 
 /** Auth states a `UserButton` link can be visible in. */
 export type UserButtonLinkVisibility =

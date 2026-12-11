@@ -1,13 +1,14 @@
 // FeedbackForm.js
+
+import axios from "axios";
 import { FormEvent } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import axios from "axios";
-import useFeedbackForm from "../../hooks/useFeedbackForm";
-import Modal from "./Modal";
 import { openModal } from "../../actions/ModalActions";
+import constants from "../../constants";
+import useFeedbackForm from "../../hooks/useFeedbackForm";
 import Button from "../common/Button";
 import InputTextarea from "../common/InputTextarea";
-import constants from "../../constants";
+import Modal from "./Modal";
 
 const FeedbackForm = () => {
 	const dispatch = useAppDispatch();

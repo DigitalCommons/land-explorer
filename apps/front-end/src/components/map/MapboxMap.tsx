@@ -1,28 +1,20 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
-import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import { useDebounceCallback, useInterval } from "usehooks-ts";
 import mapboxgl, { MapMouseEvent } from "mapbox-gl";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import ReactMapboxGl, { Popup as MapboxPopup } from "react-mapbox-gl";
+import { useDebounceCallback, useInterval } from "usehooks-ts";
+import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
+
 // react-mapbox-gl's Popup d.ts omits children (React 18 types dropped implicit children)
 const Popup = MapboxPopup as React.ComponentType<
 	React.ComponentProps<typeof MapboxPopup> & { children?: React.ReactNode }
 >;
-import { v4 as uuidv4 } from "uuid";
-import * as turf from "@turf/turf";
+
 import MapboxDraw from "@mapbox/mapbox-gl-draw";
+import * as turf from "@turf/turf";
 import DrawControl from "react-mapbox-gl-draw";
+import { v4 as uuidv4 } from "uuid";
 import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
 import StaticMode from "@mapbox/mapbox-gl-draw-static-mode";
-import Markers from "./Markers";
-import MapLandDataLayers from "./MapLandDataLayers";
-import DrawingLayers from "./DrawingLayers";
-import ZoomWarning from "./ZoomWarning";
-import LeftPane from "../left-pane/LeftPane";
-import Modals from "../modals/Modals";
-import constants from "../../constants";
-import mapSources from "../../data/mapSources";
-import MapProperties from "./MapProperties";
-import MapDataGroups from "./MapDataGroups";
 import {
 	autoSave,
 	reloadCurrentMap,
@@ -30,18 +22,28 @@ import {
 	setZoom,
 	setZooming,
 } from "../../actions/MapActions";
-import FeedbackTab from "../common/FeedbackTab";
-import MapBeingEditedToast from "./MapBeingEditedToast";
-import AdministrativeBoundaryTooltip from "./AdministrativeBoundaryTooltip";
+import constants from "../../constants";
+import mapSources from "../../data/mapSources";
 import {
 	ADMIN_BOUNDARY_FILL_LAYER_IDS,
 	AdminBoundaryRow,
 	getAdminBoundaryRows,
 	hasAdminBoundaryLayer,
 } from "../../utils/adminBoundaries";
+import FeedbackTab from "../common/FeedbackTab";
+import LeftPane from "../left-pane/LeftPane";
 import BaseLayerMenu from "../map-controls/BaseLayerMenu";
 import MapLayerKey from "../map-controls/MapLayerKey";
+import Modals from "../modals/Modals";
+import AdministrativeBoundaryTooltip from "./AdministrativeBoundaryTooltip";
 import ConsentBanner from "./ConsentBanner";
+import DrawingLayers from "./DrawingLayers";
+import MapBeingEditedToast from "./MapBeingEditedToast";
+import MapDataGroups from "./MapDataGroups";
+import MapLandDataLayers from "./MapLandDataLayers";
+import MapProperties from "./MapProperties";
+import Markers from "./Markers";
+import ZoomWarning from "./ZoomWarning";
 
 // Set access token globally so all mapbox-gl instances share it
 mapboxgl.accessToken = constants.MAPBOX_TOKEN ?? "";

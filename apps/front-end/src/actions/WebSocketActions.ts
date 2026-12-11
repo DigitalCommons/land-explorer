@@ -1,6 +1,6 @@
 import { io, Socket } from "socket.io-client";
-import constants from "../constants";
 import type { AppThunk } from "@/store";
+import constants from "../constants";
 import { reloadCurrentMap } from "./MapActions";
 import { updateReadOnly } from "./ReadOnlyActions";
 

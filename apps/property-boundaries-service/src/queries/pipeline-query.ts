@@ -1,7 +1,7 @@
-import { Op } from "sequelize";
 import { format } from "date-fns";
-import { PipelineRunModel } from "./models.js";
+import { Op } from "sequelize";
 import { getRunningPipelineKey } from "../pipeline/util.js";
+import { PipelineRunModel } from "./models.js";
 
 /** Columns on pipeline_runs that track the latest date of data processed by that run. */
 export type LatestDataColumn =

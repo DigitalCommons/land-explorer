@@ -1,6 +1,6 @@
+import { Server } from "@hapi/hapi";
 import { expect } from "chai";
 import { assert, createSandbox, fake } from "sinon";
-import { Server } from "@hapi/hapi";
 import { init } from "../server";
 import { auth } from "../utils/auth";
 

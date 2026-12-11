@@ -1,8 +1,8 @@
-import { Socket, Server as SocketIOServer } from "socket.io";
 import { Server as HapiServer } from "@hapi/hapi";
-import { clearAllLocks, maybeUnlock, getUserWithLockOrNull } from "./locking";
+import { Socket, Server as SocketIOServer } from "socket.io";
 import { getCorsOrigins } from "../cors";
 import { auth } from "../utils/auth";
+import { clearAllLocks, getUserWithLockOrNull, maybeUnlock } from "./locking";
 
 /** The socket.io server object */
 export let io: SocketIOServer;

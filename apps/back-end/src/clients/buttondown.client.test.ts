@@ -1,6 +1,6 @@
+import { AxiosError } from "axios";
 import { expect } from "chai";
 import { assert, createSandbox } from "sinon";
-import { AxiosError } from "axios";
 import { buttonDownClient, signUpToMarketing } from "./buttondown.client";
 
 const sandbox = createSandbox();

@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import DataGroupPolygon from "./DataGroupPolygon";
-import DataGroupLine from "./DataGroupLine";
 import { loadDataGroups } from "../../actions/DataGroupActions";
+import DataGroupLine from "./DataGroupLine";
+import DataGroupPolygon from "./DataGroupPolygon";
 
 type Props = {
 	popupVisible: any;

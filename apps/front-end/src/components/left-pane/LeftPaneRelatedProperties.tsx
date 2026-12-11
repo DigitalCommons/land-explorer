@@ -1,18 +1,15 @@
+import { CircleX, SearchAlert } from "lucide-react";
 import { useEffect, useState } from "react";
-import LeftPaneTray from "./LeftPaneTray";
+import constants from "@/constants";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import RelatedProperty from "./RelatedProperty";
-import Pagination from "../common/Pagination";
+import { RelatedProperties } from "@/reducers/LandOwnershipReducer";
 import {
 	clearHighlightedProperties,
 	fetchPropertyOwnerships,
 	highlightProperties,
 } from "../../actions/LandOwnershipActions";
-import { Spinner } from "../ui/spinner";
+import Pagination from "../common/Pagination";
 import { Button } from "../ui/button";
-import { Separator } from "../ui/separator";
-import OwnershipYear from "./ownership-section/OwnershipYear";
-import { RelatedProperties } from "@/reducers/LandOwnershipReducer";
 import {
 	Empty,
 	EmptyContent,
@@ -21,10 +18,13 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from "../ui/empty";
-import { SearchAlert, CircleX } from "lucide-react";
 import { Label } from "../ui/label";
+import { Separator } from "../ui/separator";
+import { Spinner } from "../ui/spinner";
 import { Switch } from "../ui/switch";
-import constants from "@/constants";
+import LeftPaneTray from "./LeftPaneTray";
+import OwnershipYear from "./ownership-section/OwnershipYear";
+import RelatedProperty from "./RelatedProperty";
 
 type LeftPaneRelatedPropertiesProps = {
 	onClose: () => void;

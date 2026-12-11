@@ -1,6 +1,6 @@
 import { expect } from "chai";
-import sinon from "sinon";
 import esmock from "esmock";
+import sinon from "sinon";
 
 describe("updateOwnershipSnapshots", function () {
 	let sandbox: sinon.SinonSandbox;

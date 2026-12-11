@@ -1,6 +1,6 @@
-import React, { useId, useState } from "react";
 import { faGear } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import React, { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import {
@@ -8,8 +8,8 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-import iconChevron from "../../assets/img/icon-chevron.svg";
 import { cn } from "@/lib/utils";
+import iconChevron from "../../assets/img/icon-chevron.svg";
 
 type Props = {
 	children: React.ReactNode;

@@ -1,22 +1,22 @@
 import {
 	Request,
-	ResponseToolkit,
 	ResponseObject,
+	ResponseToolkit,
 	ServerRoute,
 } from "@hapi/hapi";
+import { v4 as uuidv4 } from "uuid";
 import {
+	createLine,
 	createMarker,
 	createPolygon,
-	createLine,
+	updateLine,
 	updateMarker,
 	updatePolygon,
-	updateLine,
 } from "../queries/object";
 import {
-	hasWriteAccessToDataGroup,
 	findAllDataGroupContentForUser,
+	hasWriteAccessToDataGroup,
 } from "../queries/query";
-import { v4 as uuidv4 } from "uuid";
 
 type DataGroupRequest = Request & {
 	auth: {

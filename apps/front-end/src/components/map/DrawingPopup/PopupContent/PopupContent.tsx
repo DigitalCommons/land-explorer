@@ -1,9 +1,9 @@
-import { MODE } from "../DrawingPopup";
-import constants from "../../../../constants";
+import iconCancel from "../../../../assets/img/icon-cancel.svg";
 import iconCopyNew from "../../../../assets/img/icon-copy-new.svg";
 import iconEditNew from "../../../../assets/img/icon-edit-new.svg";
-import iconCancel from "../../../../assets/img/icon-cancel.svg";
 import iconSave from "../../../../assets/img/icon-save.svg";
+import constants from "../../../../constants";
+import { MODE } from "../DrawingPopup";
 
 type Props = {
 	mode: string;

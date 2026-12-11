@@ -1,8 +1,8 @@
+import { Server } from "@hapi/hapi";
 import { expect } from "chai";
 import { createSandbox, fake } from "sinon";
-import { Server } from "@hapi/hapi";
-import { init } from "../../server";
 import { ProprietorSearchResponse } from "../../clients/pbs/proprietors";
+import { init } from "../../server";
 import { auth } from "../../utils/auth";
 
 // Dependencies to be stubbed

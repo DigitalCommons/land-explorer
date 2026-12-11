@@ -1,7 +1,7 @@
-import { fetchRelatedProperties } from "../../../../../actions/LandOwnershipActions";
-import Button from "../../../../common/Button";
 import { useAppDispatch } from "@/hooks/react-redux";
+import { fetchRelatedProperties } from "../../../../../actions/LandOwnershipActions";
 import { LEFT_PANE_TRAY } from "../../../../../reducers/LeftPaneReducer";
+import Button from "../../../../common/Button";
 
 type Props = {
 	name: string;

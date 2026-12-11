@@ -1,8 +1,8 @@
+import { useCallback, useEffect, useState } from "react";
 import { fetchPropertyOwnerships } from "@/actions/LandOwnershipActions";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import { useCallback, useEffect, useState } from "react";
 
 const OwnershipYear = () => {
 	const dispatch = useAppDispatch();

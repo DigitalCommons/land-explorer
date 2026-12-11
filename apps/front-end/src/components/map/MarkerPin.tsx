@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { Marker } from "react-mapbox-gl";
-import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import DrawingPopup from "./DrawingPopup/DrawingPopup";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
 	faCertificate,
 	faLocationDot,
 } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useState } from "react";
+import { Marker } from "react-mapbox-gl";
+import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
+import DrawingPopup from "./DrawingPopup/DrawingPopup";
 
 type Props = {
 	marker: any;

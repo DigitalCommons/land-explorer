@@ -1,9 +1,15 @@
-import { useState } from "react";
-import { Control, Controller, useWatch } from "react-hook-form";
 import { faEye, faEyeSlash } from "@fortawesome/free-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import TierCard from "../../../components/common/TierCard/TierCard";
-import constants from "../../../constants";
+import { useState } from "react";
+import { Control, Controller, useWatch } from "react-hook-form";
+import { PasswordStrengthMeter } from "@/components/auth/password-strength-meter";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+	Field,
+	FieldError,
+	FieldGroup,
+	FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
 	Select,
@@ -12,14 +18,8 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-	Field,
-	FieldGroup,
-	FieldLabel,
-	FieldError,
-} from "@/components/ui/field";
-import { PasswordStrengthMeter } from "@/components/auth/password-strength-meter";
+import TierCard from "../../../components/common/TierCard/TierCard";
+import constants from "../../../constants";
 import { RegisterFormValues } from "./RegisterFormSchema";
 
 const organisationTypeItems = {

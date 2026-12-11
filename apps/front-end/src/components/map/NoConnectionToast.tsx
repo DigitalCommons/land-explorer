@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import { setOnline, setOffline } from "../../actions/ConnectivityActions";
+import { setOffline, setOnline } from "../../actions/ConnectivityActions";
 
 const NoConnectionToast = () => {
 	const isOnline = useAppSelector((state) => state.connectivity.isOnline);

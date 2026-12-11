@@ -1,15 +1,15 @@
+import {
+	optInAndSetAnalyticsUser,
+	optOutAndResetAnalyticsUser,
+} from "@/analytics";
+import { OrgDetails, UserPayload } from "@/reducers/UserReducer";
 import { AppDispatch, RootState } from "@/store";
+import { UserGuideStatusData } from "@/types/user";
 import {
 	getRequest,
 	postRequest,
 	postRequestWithResponse,
 } from "./RequestActions";
-import {
-	optInAndSetAnalyticsUser,
-	optOutAndResetAnalyticsUser,
-} from "@/analytics";
-import { UserGuideStatusData } from "@/types/user";
-import { OrgDetails, UserPayload } from "@/reducers/UserReducer";
 
 export const getUserDetails = () => {
 	return async (dispatch: AppDispatch) => {

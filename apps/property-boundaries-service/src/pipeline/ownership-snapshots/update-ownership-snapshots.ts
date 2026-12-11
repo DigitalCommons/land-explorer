@@ -4,14 +4,14 @@ import {
 	getFullUKDataset,
 } from "../../clients/gov-api/client.js";
 import { DataSet } from "../../clients/gov-api/response.types.js";
+import { bulkCreateLandOwnershipSnapshots } from "../../queries/land-ownership-snapshot-query.js";
 import {
 	getLatestOwnershipSnapshotDataDate,
 	setPipelineLatestOwnershipSnapshotData,
 } from "../../queries/pipeline-query.js";
 import { logger } from "../logger.js";
-import { notifyMatrix } from "../util.js";
 import { pipeZippedCsvFromUrlIntoFun } from "../ownerships/helpers.js";
-import { bulkCreateLandOwnershipSnapshots } from "../../queries/land-ownership-snapshot-query.js";
+import { notifyMatrix } from "../util.js";
 import { mapRawOwnershipsToSnapshotRows } from "./land-ownership-snapshot-mapper.js";
 
 const EARLIEST_DATE_TO_PROCESS = new Date(2017, 11, 31); // The earliest end of year date for which we have ownership data

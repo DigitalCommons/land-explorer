@@ -1,18 +1,18 @@
+import { BookOpenIcon, HeartIcon, MapIcon } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import MapTitleBar from "./MapTitleBar";
-import MapMenu from "./MapMenu";
-import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import SearchBar from "./SearchBar/SearchBar";
-import constants from "@/constants";
-import { UserButton } from "@/components/auth/user/user-button";
 import { useMediaQuery } from "usehooks-ts";
-import { Button } from "@/components/ui/button";
-import { BookOpenIcon, HeartIcon, MapIcon } from "lucide-react";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { openModal } from "@/actions/ModalActions";
 import { trackEvent } from "@/analytics";
+import { UserButton } from "@/components/auth/user/user-button";
+import { Button } from "@/components/ui/button";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import constants from "@/constants";
+import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { cn } from "@/lib/utils";
+import MapMenu from "./MapMenu";
+import MapTitleBar from "./MapTitleBar";
+import SearchBar from "./SearchBar/SearchBar";
 
 type Props = {
 	limited?: boolean;

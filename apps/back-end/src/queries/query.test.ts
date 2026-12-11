@@ -1,19 +1,20 @@
 /// <reference types="mocha" />
 import { expect } from "chai";
 import { createSandbox, fake, type SinonSpy } from "sinon";
-import * as query from "./query";
+import * as instrument from "../instrument";
 import {
-	User,
-	UserGroupMembership,
+	DataGroup,
+	DataGroupMembership,
+	Line,
 	Marker,
 	Polygon,
-	Line,
-	DataGroup,
-	UserGroup,
-	DataGroupMembership,
 	sequelize,
+	User,
+	UserGroup,
+	UserGroupMembership,
 } from "../queries/database";
-import * as instrument from "../instrument";
+import * as query from "./query";
+
 const sandbox = createSandbox();
 
 describe("findAllDataGroupContentForUser", () => {

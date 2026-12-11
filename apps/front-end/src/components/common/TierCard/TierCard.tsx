@@ -1,9 +1,8 @@
-import { type KeyboardEvent } from "react";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
+import { type KeyboardEvent } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
 type TierCardProps = {
 	tierType: "Free" | "Paid";

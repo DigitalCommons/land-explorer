@@ -1,24 +1,25 @@
 // TODO: separate the functions in this file into more appropriate filenames
-import {
-	User,
-	UserMap,
-	PendingUserMap,
-	Marker,
-	Polygon,
-	Line,
-	DataGroup,
-	DataGroupMembership,
-	UserGroup,
-	UserGroupMembership,
-	UserFeedback,
-	UserGroupAccess,
-	sequelize,
-} from "./database";
+
 import { createHash } from "node:crypto";
 import axios from "axios";
 import { Op, QueryTypes } from "sequelize";
 import { EventName, trackRawEvent } from "../instrument";
 import { computeAnalyticsConsent } from "../userAnalyticsConsent";
+import {
+	DataGroup,
+	DataGroupMembership,
+	Line,
+	Marker,
+	PendingUserMap,
+	Polygon,
+	sequelize,
+	User,
+	UserFeedback,
+	UserGroup,
+	UserGroupAccess,
+	UserGroupMembership,
+	UserMap,
+} from "./database";
 
 export const getUserById = async (id: number): Promise<typeof User | null> => {
 	return await User.findOne({ where: { id } });

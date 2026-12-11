@@ -1,9 +1,8 @@
+import { generateId } from "@better-auth/core/utils/id";
+import bcrypt from "bcrypt";
 import { betterAuth } from "better-auth";
 import { emailOTP } from "better-auth/plugins";
-import { generateId } from "@better-auth/core/utils/id";
 import { createPool } from "mysql2/promise";
-import bcrypt from "bcrypt";
-import { APP_USER_MODEL, appUserPlugin } from "./appUserPlugin";
 import {
 	RESET_PASSWORD_EXPIRY_SECONDS,
 	sendPasswordReset,
@@ -17,6 +16,7 @@ import {
 	preRegistrationFlow,
 	preUserUpdateFlow,
 } from "../services/authUser";
+import { APP_USER_MODEL, appUserPlugin } from "./appUserPlugin";
 
 export const auth = betterAuth({
 	database: createPool({

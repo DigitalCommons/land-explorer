@@ -1,12 +1,12 @@
-import constants, { VERSION } from "../constants";
 import moment from "moment";
 import { v4 as uuidv4 } from "uuid";
-import { getRequest, postRequest } from "./RequestActions";
-import { updateReadOnly } from "./ReadOnlyActions";
-import { notifyServerOfCurrentMap } from "./WebSocketActions";
-import type { AppThunk } from "@/store";
 import type { MyMap } from "@/reducers/MyMapsReducer";
+import type { AppThunk } from "@/store";
+import constants, { VERSION } from "../constants";
 import type { SavedObjectData } from "../types";
+import { updateReadOnly } from "./ReadOnlyActions";
+import { getRequest, postRequest } from "./RequestActions";
+import { notifyServerOfCurrentMap } from "./WebSocketActions";
 
 export const getMyMaps = (): AppThunk<Promise<void>> => {
 	return async (dispatch) => {

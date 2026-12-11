@@ -1,5 +1,5 @@
-import { createAuthClient } from "better-auth/react";
 import { emailOTPClient } from "better-auth/client/plugins";
+import { createAuthClient } from "better-auth/react";
 import { resetToSignIn } from "./reset-to-sign-in";
 
 export const authClient = createAuthClient({

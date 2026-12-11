@@ -1,31 +1,31 @@
+import { createHash } from "node:crypto";
+import * as Sentry from "@sentry/node";
+import { atomizeChangeset, diff } from "json-diff-ts";
+import { Op } from "sequelize";
+import { v4 as uuidv4 } from "uuid";
+import { Event, EventName } from "../instrument";
+import { computeAnalyticsConsent } from "../userAnalyticsConsent";
 import {
-	Map,
-	User,
-	UserMap,
-	PendingUserMap,
-	UserMapAccess,
-	Marker,
-	Polygon,
-	Line,
-	MapMembership,
-	ItemTypeId,
 	DataGroup,
 	DataGroupId,
+	ItemTypeId,
+	Line,
+	Map,
+	MapMembership,
+	Marker,
+	PendingUserMap,
+	Polygon,
+	User,
+	UserMap,
+	UserMapAccess,
 } from "./database";
-import { Op } from "sequelize";
-import { createHash } from "node:crypto";
-import { v4 as uuidv4 } from "uuid";
+import * as mailer from "./mails";
 import {
 	getUserByEmail,
 	getUserById,
 	hashUserId,
 	trackUserEvent,
 } from "./query";
-import * as mailer from "./mails";
-import { Event, EventName } from "../instrument";
-import { computeAnalyticsConsent } from "../userAnalyticsConsent";
-import * as Sentry from "@sentry/node";
-import { atomizeChangeset, diff } from "json-diff-ts";
 
 const getMap = async (mapId: number) =>
 	await Map.findOne({

@@ -1,13 +1,8 @@
-import path from "path";
 import fs from "fs";
+import moment from "moment-timezone";
+import stringTable from "nodestringtable";
+import path from "path";
 import {
-	getExistingInspirePolygons,
-	comparePolygons,
-	findOldContainingOrContainedPoly,
-	coordsOverlapWithExistingPoly,
-} from "./methods.js";
-import {
-	PendingPolygon,
 	acceptPendingPolygon,
 	clipPendingPolygonsFromUnregisteredLand,
 	deleteAllPolygonsPendingDeletion,
@@ -18,16 +13,21 @@ import {
 	hitMaxRetriesForAPolygon,
 	insertAllAcceptedPendingPolygons,
 	markPolygonDeletion,
+	PendingPolygon,
 	rejectPendingPolygon,
 	resetAllPendingPolygons,
 	setPipelineLastPolyAnalysed,
 	setPipelineLatestInspireData,
 } from "../../queries/query.js";
-import moment from "moment-timezone";
-import stringTable from "nodestringtable";
 import { logger } from "../logger.js";
 import { getRunningPipelineKey, roundDecimalPlaces } from "../util.js";
 import { Match } from "./match.js";
+import {
+	comparePolygons,
+	coordsOverlapWithExistingPoly,
+	findOldContainingOrContainedPoly,
+	getExistingInspirePolygons,
+} from "./methods.js";
 
 const analysisFolder = path.resolve("./analysis");
 

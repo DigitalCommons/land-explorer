@@ -13,8 +13,10 @@ import { useAuth, useAuthPlugin, useSession } from "@better-auth-ui/react";
 import { useSelector } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
 import type { BetterFetchError } from "better-auth/react";
+import { cn } from "cn";
 import { CircleCheckIcon, Eye, EyeOff } from "lucide-react";
 import { useEffect, useReducer, useState } from "react";
+import { getUserDetails } from "@/actions/UserActions";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -27,10 +29,9 @@ import {
 	InputGroupInput,
 } from "@/components/ui/input-group";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getUserDetails } from "@/actions/UserActions";
 import { useAppDispatch } from "@/hooks/react-redux";
+import { getFriendlyAuthErrorMessage } from "@/lib/auth/auth-error-message";
 import { useResendCooldown } from "@/lib/auth/use-resend-cooldown";
-import { cn } from "cn";
 import {
 	isAuthFormFieldInvalid,
 	runAuthFormAction,
@@ -40,7 +41,6 @@ import {
 } from "../auth-form";
 import { OpenEmailButton } from "../open-email-button";
 import { OtpField } from "../otp-field";
-import { getFriendlyAuthErrorMessage } from "@/lib/auth/auth-error-message";
 
 type ChangeEmailStep = "email" | "password" | "code" | "changed";
 

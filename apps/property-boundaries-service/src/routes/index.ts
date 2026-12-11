@@ -1,24 +1,24 @@
 import {
-	ServerRoute,
 	Request,
 	ResponseObject,
 	ResponseToolkit,
+	ServerRoute,
 } from "@hapi/hapi";
+import { PipelineOptions, triggerPipelineRun } from "../pipeline/run.js";
 import {
-	getPendingPolygonsInSearchArea,
-	getPolygonsByProprietorName,
-	getPolygonsByIdInSearchArea,
-	getLocalAuthorityPolygonsInSearchArea,
+	Geometry,
 	getChurchOfEnglandPolygonsInSearchArea,
+	getLocalAuthorityPolygonsInSearchArea,
+	getPendingPolygonsInSearchArea,
+	getPolygonsByIdInSearchArea,
+	getPolygonsByProprietorName,
 	getSocialHousingPolygonsInSearchArea,
 	getUnregisteredPolygonsInSearchArea,
 	insertTestOwnership,
 	insertTestPolygon,
-	Geometry,
 } from "../queries/query.js";
-import { PipelineOptions, triggerPipelineRun } from "../pipeline/run.js";
-import { proprietorsRoute } from "./proprietors/proprietors.js";
 import { proprietorOwnershipsRoute } from "./proprietors/ownerships.js";
+import { proprietorsRoute } from "./proprietors/proprietors.js";
 
 type GetPolygonsInBoxRequest = Request & {
 	query: {

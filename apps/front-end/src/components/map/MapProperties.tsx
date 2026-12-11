@@ -1,15 +1,15 @@
-import React, { useEffect, useMemo } from "react";
-import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import * as turf from "@turf/turf";
-import { Layer, Feature, GeoJSONLayer } from "react-mapbox-gl";
-import constants from "../../constants";
-import LoadingData from "./LoadingData";
+import React, { useEffect, useMemo } from "react";
+import { Feature, GeoJSONLayer, Layer } from "react-mapbox-gl";
+import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import {
 	fetchPropertiesInBox,
 	highlightProperties,
 	setActiveProperty,
 } from "../../actions/LandOwnershipActions";
+import constants from "../../constants";
 import { LEFT_PANE_TRAY } from "../../reducers/LeftPaneReducer";
+import LoadingData from "./LoadingData";
 
 type Props = {
 	center: any;

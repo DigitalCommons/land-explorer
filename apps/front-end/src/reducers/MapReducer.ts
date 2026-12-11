@@ -1,4 +1,4 @@
-import { LngLat, Action } from "../types";
+import { Action, LngLat } from "../types";
 
 // TODO: this should probably be merged into MapMetaReducer since the distinction doesn't make a lot
 // of sense

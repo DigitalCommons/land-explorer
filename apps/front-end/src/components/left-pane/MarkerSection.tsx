@@ -1,6 +1,6 @@
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import iconChevron from "../../assets/img/icon-chevron.svg";
 import type { Marker } from "@/reducers/MarkersReducer";
+import iconChevron from "../../assets/img/icon-chevron.svg";
 
 const MarkerSection = ({ marker }: { marker: Marker }) => {
 	const dispatch = useAppDispatch();

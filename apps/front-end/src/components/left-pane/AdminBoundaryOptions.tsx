@@ -1,3 +1,7 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
+import z from "zod";
+import { autoSave } from "@/actions/MapActions";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
 	Field,
@@ -7,10 +11,6 @@ import {
 	FieldTitle,
 } from "@/components/ui/field";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import { autoSave } from "@/actions/MapActions";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
-import z from "zod";
 
 const LABEL_ID = "show-boundary-names-label";
 

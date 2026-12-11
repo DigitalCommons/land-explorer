@@ -1,9 +1,9 @@
-import { AuthProvider } from "@/components/auth/auth-provider";
-import { authClient } from "@/lib/auth/auth-client";
+import { emailOtpPlugin } from "@better-auth-ui/core/plugins/email-otp";
+import { QueryClient } from "@tanstack/react-query";
 import { ComponentProps, PropsWithChildren } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { QueryClient } from "@tanstack/react-query";
-import { emailOtpPlugin } from "@better-auth-ui/core/plugins/email-otp";
+import { AuthProvider } from "@/components/auth/auth-provider";
+import { authClient } from "@/lib/auth/auth-client";
 
 // Defined once at module level so React sees a stable component type across renders
 const RouterLink: ComponentProps<typeof AuthProvider>["Link"] = ({
