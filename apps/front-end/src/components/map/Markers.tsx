@@ -196,7 +196,6 @@ const Markers = ({ map, popupVisible, setPopupVisible }: Props) => {
 				</Marker>
 			)}
 			{allMarkers && (
-				// @ts-expect-error
 				<Cluster
 					ClusterMarkerFactory={ClusterMarker}
 					radius={clusterRadius}
