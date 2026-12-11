@@ -2,7 +2,7 @@ import { expect } from "chai";
 import esmock from "esmock";
 import sinon from "sinon";
 
-describe("updateOwnershipSnapshots", function () {
+describe("updateOwnershipSnapshots", () => {
 	let sandbox: sinon.SinonSandbox;
 	let clock: sinon.SinonFakeTimers | undefined;
 	let getFullUKDatasetStub: sinon.SinonStub;

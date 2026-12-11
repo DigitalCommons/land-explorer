@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto";
 import axios from "axios";
 import { Op, QueryTypes } from "sequelize";
-import { EventName, trackRawEvent } from "../instrument";
+import { type EventName, trackRawEvent } from "../instrument";
 import { computeAnalyticsConsent } from "../userAnalyticsConsent";
 import {
 	DataGroup,
@@ -51,7 +51,7 @@ export const getUserByEmail = async (email: string) => {
 /**
  * Check whether user with the given username exists (case-insensitive)
  */
-export const usernameExist = async (username: string): Promise<Boolean> => {
+export const usernameExist = async (username: string): Promise<boolean> => {
 	return (await getUserByEmail(username)) !== null;
 };
 
@@ -173,7 +173,7 @@ export const trackUserEvent = async (
 		trackRawEvent(event, { ...data, distinct_id: "USER_NOT_FOUND" });
 		return;
 	}
-	let analyticsConsent = computeAnalyticsConsent(user) ?? false;
+	const analyticsConsent = computeAnalyticsConsent(user) ?? false;
 
 	if (analyticsConsent) {
 		analyticsUserId = await hashUserId(user);
@@ -413,7 +413,7 @@ export const hasWriteAccessToDataGroup = async (
 		},
 	});
 
-	for (let membership of userGroupMemberships) {
+	for (const membership of userGroupMemberships) {
 		const dataGroupMembership = await DataGroupMembership.findOne({
 			where: {
 				user_group_id: membership.user_group_id,

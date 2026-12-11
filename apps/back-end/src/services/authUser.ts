@@ -1,9 +1,9 @@
 import { tryGetCurrentAuthEndpointContext } from "@better-auth/core/context";
 import {
 	APIError,
-	GenericEndpointContext,
+	type GenericEndpointContext,
 	getCurrentAdapter,
-	User,
+	type User,
 } from "better-auth";
 import { createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
 import { signUpToMarketing } from "../clients/buttondown.client";

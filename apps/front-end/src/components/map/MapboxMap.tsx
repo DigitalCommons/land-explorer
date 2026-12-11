@@ -1,5 +1,6 @@
-import mapboxgl, { MapMouseEvent } from "mapbox-gl";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import mapboxgl, { type MapMouseEvent } from "mapbox-gl";
+import type React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ReactMapboxGl, { Popup as MapboxPopup } from "react-mapbox-gl";
 import { useDebounceCallback, useInterval } from "usehooks-ts";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
@@ -26,7 +27,7 @@ import constants from "../../constants";
 import mapSources from "../../data/mapSources";
 import {
 	ADMIN_BOUNDARY_FILL_LAYER_IDS,
-	AdminBoundaryRow,
+	type AdminBoundaryRow,
 	getAdminBoundaryRows,
 	hasAdminBoundaryLayer,
 } from "../../utils/adminBoundaries";
@@ -50,7 +51,7 @@ mapboxgl.accessToken = constants.MAPBOX_TOKEN ?? "";
 
 // Create Map Component with settings
 const Map = ReactMapboxGl({
-	accessToken: constants.MAPBOX_TOKEN!!,
+	accessToken: constants.MAPBOX_TOKEN!,
 	scrollZoom: true,
 	dragRotate: false,
 	minZoom: 6,

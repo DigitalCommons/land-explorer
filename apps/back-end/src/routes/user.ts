@@ -1,4 +1,4 @@
-import {
+import type {
 	Request,
 	ResponseObject,
 	ResponseToolkit,
@@ -15,8 +15,8 @@ import {
 	trackUserEvent,
 } from "../queries/query";
 import { computeAnalyticsConsent } from "../userAnalyticsConsent";
-import { LoggedInRequest } from "./request_types";
-import {
+import type { LoggedInRequest } from "./request_types";
+import type {
 	UpdateAnalyticsConsentRequest,
 	UpdateUserGuidePromptSeenRequest,
 } from "./user.types";
@@ -131,7 +131,7 @@ async function updateAskForFeedback(
 	h: ResponseToolkit,
 	d: any,
 ): Promise<ResponseObject> {
-	let payload: any = request.payload;
+	const payload: any = request.payload;
 
 	if (typeof payload.askForFeedback !== "boolean") {
 		return h.response({ message: "Invalid askForFeedback value" }).code(400);

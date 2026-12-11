@@ -3,8 +3,8 @@ import sgMail from "@sendgrid/mail";
 sgMail.setApiKey(process.env.SENDGRID_API_KEY || "");
 
 const authRoute = "/auth";
-let sender = "landexplorer@digitalcommons.coop";
-let senderName = "Land Explorer";
+const sender = "landexplorer@digitalcommons.coop";
+const senderName = "Land Explorer";
 
 export const shareMapRegistered = async (
 	recipient: string,

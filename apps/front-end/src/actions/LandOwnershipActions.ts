@@ -1,5 +1,5 @@
-import { Polygon } from "geojson";
-import {
+import type { Polygon } from "geojson";
+import type {
 	HighlightedProperties,
 	PolygonGeom,
 	Property,

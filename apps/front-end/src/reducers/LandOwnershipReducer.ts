@@ -1,5 +1,5 @@
-import { Polygon } from "geojson";
-import { Action } from "../types";
+import type { Polygon } from "geojson";
+import type { Action } from "../types";
 
 export type PropertyDisplayType =
 	| "all"

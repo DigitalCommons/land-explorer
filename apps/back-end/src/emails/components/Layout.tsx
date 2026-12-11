@@ -64,7 +64,7 @@ export const EmailHeading = ({ children }: { children: ReactNode }) => (
 
 export const Paragraph = ({
 	children,
-	muted: muted,
+	muted,
 }: {
 	children: ReactNode;
 	muted?: boolean;

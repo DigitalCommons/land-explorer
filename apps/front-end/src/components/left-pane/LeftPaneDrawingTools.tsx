@@ -1,4 +1,7 @@
-import { LEFT_PANE_TRAY, LeftPaneTrayId } from "../../reducers/LeftPaneReducer";
+import {
+	LEFT_PANE_TRAY,
+	type LeftPaneTrayId,
+} from "../../reducers/LeftPaneReducer";
 import DrawingTool from "./DrawingTool";
 import LeftPaneTray from "./LeftPaneTray";
 

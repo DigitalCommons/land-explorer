@@ -1,4 +1,4 @@
-import { Server } from "@hapi/hapi";
+import type { Server } from "@hapi/hapi";
 import { expect } from "chai";
 import { assert, createSandbox, fake } from "sinon";
 import { init } from "../server";

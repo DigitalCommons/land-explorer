@@ -2,7 +2,7 @@ import { CircleX, SearchAlert } from "lucide-react";
 import { useEffect, useState } from "react";
 import constants from "@/constants";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import { RelatedProperties } from "@/reducers/LandOwnershipReducer";
+import type { RelatedProperties } from "@/reducers/LandOwnershipReducer";
 import {
 	clearHighlightedProperties,
 	fetchPropertyOwnerships,

@@ -1,4 +1,4 @@
-import { Lifecycle, ServerRoute } from "@hapi/hapi";
+import type { Lifecycle, ServerRoute } from "@hapi/hapi";
 import Joi from "joi";
 import { updateUserOrganisationDetails } from "../services/userOrganisation";
 

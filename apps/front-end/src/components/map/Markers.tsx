@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { Cluster, Marker } from "react-mapbox-gl";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { autoSave } from "../../actions/MapActions";
@@ -61,7 +61,7 @@ const Markers = ({ map, popupVisible, setPopupVisible }: Props) => {
 	const currentMarker = useAppSelector((state) => state.markers.currentMarker);
 
 	const handleMarkerClick = (_evt: any, marker: any) => {
-		// @ts-ignore
+		// @ts-expect-error
 		if (props.activeTool === "trash") {
 			dispatch({
 				type: "CLEAR_MARKER",
@@ -196,7 +196,7 @@ const Markers = ({ map, popupVisible, setPopupVisible }: Props) => {
 				</Marker>
 			)}
 			{allMarkers && (
-				// @ts-ignore
+				// @ts-expect-error
 				<Cluster
 					ClusterMarkerFactory={ClusterMarker}
 					radius={clusterRadius}

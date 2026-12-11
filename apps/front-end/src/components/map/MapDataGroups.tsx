@@ -1,4 +1,5 @@
-import React, { useEffect } from "react";
+import type React from "react";
+import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { loadDataGroups } from "../../actions/DataGroupActions";
 import DataGroupLine from "./DataGroupLine";

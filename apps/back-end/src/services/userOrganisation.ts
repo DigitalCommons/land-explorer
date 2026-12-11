@@ -1,6 +1,6 @@
-import { ResponseObject, ResponseToolkit } from "@hapi/hapi";
+import type { ResponseObject, ResponseToolkit } from "@hapi/hapi";
 import { User } from "../queries/database";
-import { LoggedInRequest } from "../routes/request_types";
+import type { LoggedInRequest } from "../routes/request_types";
 
 export type UpdateOrgDetailsRequest = LoggedInRequest & {
 	payload: {

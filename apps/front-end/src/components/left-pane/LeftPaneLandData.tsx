@@ -1,8 +1,11 @@
-import React from "react";
+import type React from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { toggleDataGroup } from "../../actions/DataGroupActions";
 import { togglePropertyDisplay } from "../../actions/LandOwnershipActions";
-import { LEFT_PANE_TRAY, LeftPaneTrayId } from "../../reducers/LeftPaneReducer";
+import {
+	LEFT_PANE_TRAY,
+	type LeftPaneTrayId,
+} from "../../reducers/LeftPaneReducer";
 import AdminBoundaryOptions from "./AdminBoundaryOptions";
 import DataLayersContainer from "./DataLayersContainer";
 import Draggable from "./Draggable";
@@ -33,7 +36,11 @@ const LeftPaneLandData = ({ open, active, onClose }: Props) => {
 	const description = (
 		<p className="land-data-description">
 			Want to add your own data to Land Explorer?{" "}
-			<a href="https://landexplorer.coop/#contact" target="_blank">
+			<a
+				href="https://landexplorer.coop/#contact"
+				target="_blank"
+				rel="noopener"
+			>
 				Contact Us.
 			</a>
 		</p>

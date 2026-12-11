@@ -1,7 +1,7 @@
 import fs from "fs";
-import { Layout, plot } from "nodeplotlib";
+import { type Layout, plot } from "nodeplotlib";
 import path from "path";
-import { StatsCollection, StatsForEachCouncil } from "./analyse-all.js";
+import type { StatsCollection, StatsForEachCouncil } from "./analyse-all.js";
 
 // import { percentile } from "stats-lite";
 

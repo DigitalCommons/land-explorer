@@ -1,4 +1,4 @@
-import { LngLat } from "./types";
+import type { LngLat } from "./types";
 
 /*
     PROD

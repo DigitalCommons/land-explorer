@@ -1,6 +1,6 @@
 import chunk from "lodash.chunk";
 import { QueryTypes } from "sequelize";
-import { LandOwnershipSnapshotRow } from "../pipeline/ownership-snapshots/land-ownership-snapshot-mapper.js";
+import type { LandOwnershipSnapshotRow } from "../pipeline/ownership-snapshots/land-ownership-snapshot-mapper.js";
 import { sequelize } from "./database.js";
 import { LandOwnershipSnapshotModel } from "./models.js";
 

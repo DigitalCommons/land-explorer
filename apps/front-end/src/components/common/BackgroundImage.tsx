@@ -1,4 +1,4 @@
-import { CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import image0 from "../../assets/img/bg/Image1b.jpg";
 import image1 from "../../assets/img/bg/Image2b.jpg";
 import image2 from "../../assets/img/bg/Image3b.jpg";

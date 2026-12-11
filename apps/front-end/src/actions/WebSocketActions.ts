@@ -1,4 +1,4 @@
-import { io, Socket } from "socket.io-client";
+import { io, type Socket } from "socket.io-client";
 import type { AppThunk } from "@/store";
 import constants from "../constants";
 import { reloadCurrentMap } from "./MapActions";

@@ -1,4 +1,4 @@
-import { User } from "./queries/database";
+import type { User } from "./queries/database";
 
 export function computeAnalyticsConsent(user: typeof User): boolean | null {
 	// User has never granted or denied consent

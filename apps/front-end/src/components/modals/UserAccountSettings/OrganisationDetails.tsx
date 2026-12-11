@@ -24,7 +24,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { ukPostcodeRegexp } from "@/lib/validation";
-import { OrgDetails } from "@/reducers/UserReducer";
+import type { OrgDetails } from "@/reducers/UserReducer";
 
 type Option = { value: string; label: string };
 

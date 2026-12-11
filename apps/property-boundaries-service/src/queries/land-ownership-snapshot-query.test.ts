@@ -1,8 +1,8 @@
 import { expect } from "chai";
 import esmock from "esmock";
 import sinon from "sinon";
-import { LandOwnershipSnapshotRow } from "../pipeline/ownership-snapshots/land-ownership-snapshot-mapper";
-import { ProprietorOwnershipRecord } from "./land-ownership-snapshot-query";
+import type { LandOwnershipSnapshotRow } from "../pipeline/ownership-snapshots/land-ownership-snapshot-mapper";
+import type { ProprietorOwnershipRecord } from "./land-ownership-snapshot-query";
 
 describe("bulkCreateLandOwnershipSnapshots", () => {
 	let sandbox: sinon.SinonSandbox;

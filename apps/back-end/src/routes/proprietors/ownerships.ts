@@ -1,9 +1,9 @@
-import { ResponseObject, ResponseToolkit, ServerRoute } from "@hapi/hapi";
+import type { ResponseObject, ResponseToolkit, ServerRoute } from "@hapi/hapi";
 import Joi from "joi";
 import { getProprietorOwnerships } from "../../clients/pbs/proprietor-ownerships";
 import { Event } from "../../instrument";
 import { trackUserEvent } from "../../queries/query";
-import { LoggedInRequest } from "../request_types";
+import type { LoggedInRequest } from "../request_types";
 
 const MINIMUM_OWNERSHIPS_YEAR: number = 2017;
 

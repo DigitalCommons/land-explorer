@@ -8,7 +8,7 @@ module.exports = {
             SELECT * FROM markers WHERE uuid ='';
         `);
 
-		for (let marker of markersWithoutUuids[0]) {
+		for (const marker of markersWithoutUuids[0]) {
 			const newUuid = uuidv4();
 
 			await queryInterface.sequelize.query(`

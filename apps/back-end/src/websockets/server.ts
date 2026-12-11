@@ -1,5 +1,5 @@
-import { Server as HapiServer } from "@hapi/hapi";
-import { Socket, Server as SocketIOServer } from "socket.io";
+import type { Server as HapiServer } from "@hapi/hapi";
+import { type Socket, Server as SocketIOServer } from "socket.io";
 import { getCorsOrigins } from "../cors";
 import { auth } from "../utils/auth";
 import { clearAllLocks, getUserWithLockOrNull, maybeUnlock } from "./locking";

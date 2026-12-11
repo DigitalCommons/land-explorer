@@ -1,4 +1,4 @@
-import { LoggedInRequest } from "./request_types";
+import type { LoggedInRequest } from "./request_types";
 
 type UpdateAnalyticsConsentPayload = {
 	analyticsConsent: boolean;

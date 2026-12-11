@@ -1,12 +1,12 @@
-import {
+import type {
 	Request,
 	ResponseObject,
 	ResponseToolkit,
 	ServerRoute,
 } from "@hapi/hapi";
-import { PipelineOptions, triggerPipelineRun } from "../pipeline/run.js";
+import { type PipelineOptions, triggerPipelineRun } from "../pipeline/run.js";
 import {
-	Geometry,
+	type Geometry,
 	getChurchOfEnglandPolygonsInSearchArea,
 	getLocalAuthorityPolygonsInSearchArea,
 	getPendingPolygonsInSearchArea,

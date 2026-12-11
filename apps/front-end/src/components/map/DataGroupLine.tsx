@@ -1,6 +1,6 @@
 import * as turf from "@turf/turf";
-import { Feature } from "geojson";
-import React from "react";
+import type { Feature } from "geojson";
+import type React from "react";
 import { GeoJSONLayer, Marker } from "react-mapbox-gl";
 import DrawingPopup from "./DrawingPopup/DrawingPopup";
 

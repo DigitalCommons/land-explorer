@@ -1,7 +1,7 @@
 import { faEye, faEyeSlash } from "@fortawesome/free-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
-import { Control, Controller, useWatch } from "react-hook-form";
+import { type Control, Controller, useWatch } from "react-hook-form";
 import { PasswordStrengthMeter } from "@/components/auth/password-strength-meter";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/select";
 import TierCard from "../../../components/common/TierCard/TierCard";
 import constants from "../../../constants";
-import { RegisterFormValues } from "./RegisterFormSchema";
+import type { RegisterFormValues } from "./RegisterFormSchema";
 
 const organisationTypeItems = {
 	"community-interest": "Community Interest",
@@ -536,6 +536,7 @@ const RegisterFormFields = ({ control }: Props) => {
 									target="_blank"
 									className="text-primary hover:underline"
 									href="/privacy-policy.pdf"
+									rel="noopener"
 								>
 									privacy policy
 								</a>{" "}
@@ -544,6 +545,7 @@ const RegisterFormFields = ({ control }: Props) => {
 									target="_blank"
 									className="text-primary hover:underline"
 									href="https://digitalcommons.coop/terms-of-use/"
+									rel="noopener"
 								>
 									terms of use
 								</a>

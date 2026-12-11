@@ -1,5 +1,5 @@
 import { combineReducers } from "redux";
-import { Action } from "../types";
+import type { Action } from "../types";
 import ConnectivityReducer from "./ConnectivityReducer";
 import DataGroupsReducer from "./DataGroupsReducer";
 import DrawingsReducer from "./DrawingsReducer";

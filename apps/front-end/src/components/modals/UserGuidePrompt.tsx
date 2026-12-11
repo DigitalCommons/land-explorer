@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import constants from "@/constants";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import { UserGuideStatusData } from "@/types/user";
+import type { UserGuideStatusData } from "@/types/user";
 import { closeModal, openModal } from "../../actions/ModalActions";
 import { setUserGuidePromptSeen } from "../../actions/UserActions";
 import userGuidePreview from "../../assets/img/user-guide-preview.png";

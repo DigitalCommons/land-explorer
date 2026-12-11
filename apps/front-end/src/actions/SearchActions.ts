@@ -1,7 +1,7 @@
 import type { AppThunk } from "@/store";
 import { LEFT_PANE_TRAY } from "../reducers/LeftPaneReducer";
 import type { SearchFilter } from "../reducers/SearchReducer";
-import { ProprietorResult } from "../types";
+import type { ProprietorResult } from "../types";
 import { fetchRelatedProperties } from "./LandOwnershipActions";
 import { getRequest } from "./RequestActions";
 

@@ -1,5 +1,5 @@
 import sgMail from "@sendgrid/mail";
-import { User } from "better-auth";
+import type { User } from "better-auth";
 import { logoAttachment } from "./logoAttachment";
 import { renderVerificationEmail } from "./templates/EmailVerificationEmail";
 import { renderRegisteredEmail } from "./templates/RegisteredEmail";

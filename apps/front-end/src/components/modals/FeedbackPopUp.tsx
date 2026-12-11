@@ -1,4 +1,4 @@
-import { ChangeEvent, useEffect, useRef } from "react";
+import { type ChangeEvent, useEffect, useRef } from "react";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { openModal } from "../../actions/ModalActions";
 import { setAskForFeedback } from "../../actions/UserActions";

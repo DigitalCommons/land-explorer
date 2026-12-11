@@ -2,7 +2,7 @@ import { runWithEndpointContext } from "@better-auth/core/context";
 import bcrypt from "bcrypt";
 import { APIError } from "better-auth";
 import { expect } from "chai";
-import { assert, createSandbox, fake, match, SinonStub } from "sinon";
+import { assert, createSandbox, fake, match, type SinonStub } from "sinon";
 import { Event } from "../instrument";
 import { APP_USER_MODEL } from "../utils/appUserPlugin";
 import {

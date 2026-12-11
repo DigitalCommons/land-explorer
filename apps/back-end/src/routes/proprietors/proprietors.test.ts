@@ -1,7 +1,7 @@
-import { Server } from "@hapi/hapi";
+import type { Server } from "@hapi/hapi";
 import { expect } from "chai";
 import { createSandbox, fake } from "sinon";
-import { ProprietorSearchResponse } from "../../clients/pbs/proprietors";
+import type { ProprietorSearchResponse } from "../../clients/pbs/proprietors";
 import { init } from "../../server";
 import { auth } from "../../utils/auth";
 

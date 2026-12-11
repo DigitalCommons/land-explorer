@@ -1,8 +1,8 @@
 import { expect } from "chai";
 import esmock from "esmock";
 import sinon from "sinon";
-import { RawOwnership } from "../../clients/gov-api/datasets.types.js";
-import { LandOwnershipSnapshotRow } from "./land-ownership-snapshot-mapper.js";
+import type { RawOwnership } from "../../clients/gov-api/datasets.types.js";
+import type { LandOwnershipSnapshotRow } from "./land-ownership-snapshot-mapper.js";
 
 describe("mapRawOwnershipsToSnapshotRows", () => {
 	let sandbox: sinon.SinonSandbox;

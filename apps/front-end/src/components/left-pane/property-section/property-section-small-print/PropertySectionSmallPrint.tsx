@@ -32,7 +32,11 @@ const PropertySectionSmallPrint = ({ title_no, unregistered }: Props) => {
 					<br />
 					Some data is displayed here for evaluation purposes only. For more
 					information{" "}
-					<a target="_blank" href={constants.LAND_OWNERSHIP_PROCESS_URL}>
+					<a
+						target="_blank"
+						href={constants.LAND_OWNERSHIP_PROCESS_URL}
+						rel="noopener"
+					>
 						click here
 					</a>
 					.

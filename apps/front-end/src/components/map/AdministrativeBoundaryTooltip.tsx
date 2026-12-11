@@ -1,4 +1,4 @@
-import { AdminBoundaryRow } from "../../utils/adminBoundaries";
+import type { AdminBoundaryRow } from "../../utils/adminBoundaries";
 
 interface Props {
 	rows: AdminBoundaryRow[];
