@@ -35,5 +35,21 @@
 				"organizeImports": "on"
 			}
 		}
-	}
+	},
+	"overrides": [
+		{
+			"includes": [
+				"apps/back-end/config/**",
+				"apps/back-end/migrations/**",
+				"apps/back-end/seeders/**"
+			],
+			"linter": {
+				"rules": {
+					"suspicious": {
+						"noRedundantUseStrict": "off"
+					}
+				}
+			}
+		}
+	]
 }
