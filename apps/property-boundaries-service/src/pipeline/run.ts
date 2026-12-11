@@ -1,4 +1,5 @@
 import "dotenv/config";
+import moment from "moment-timezone";
 import {
 	getLastPipelineRun,
 	getPipelineStartTimeIncludingInterruptions,
@@ -11,18 +12,17 @@ import {
 	startPipelineRun,
 	stopPipelineRun,
 } from "../queries/query.js";
-import { updateOwnerships } from "./ownerships/update.js";
-import { downloadAndBackupInspirePolygons } from "./inspire/download.js";
 import { analyseAllPendingPolygons } from "./inspire/analyse-all.js";
+import { downloadAndBackupInspirePolygons } from "./inspire/download.js";
+import { initLogger, logger } from "./logger.js";
+import { updateOwnershipSnapshots } from "./ownership-snapshots/update-ownership-snapshots.js";
+import { updateOwnerships } from "./ownerships/update.js";
 import { updateProprietorsIndex } from "./proprietors/update.js";
-import { logger, initLogger } from "./logger.js";
-import moment from "moment-timezone";
 import {
 	getLatestInspirePublishDate,
 	getRunningPipelineKey,
 	notifyMatrix,
 } from "./util.js";
-import { updateOwnershipSnapshots } from "./ownership-snapshots/update-ownership-snapshots.js";
 
 export type TaskOptions = {
 	inspireDataRestore?: boolean; // If true, restore INSPIRE data from our latest backup instead of downloading it from the gov website

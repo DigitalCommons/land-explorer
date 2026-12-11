@@ -1,4 +1,4 @@
-import { Marker, Polygon, Line, DataGroupId } from "./database";
+import { DataGroupId, Line, Marker, Polygon } from "./database";
 
 export const createMarker = async (
 	name: string,

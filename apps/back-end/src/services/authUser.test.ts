@@ -1,8 +1,10 @@
-import { expect } from "chai";
-import { assert, createSandbox, fake, match, SinonStub } from "sinon";
+import { runWithEndpointContext } from "@better-auth/core/context";
 import bcrypt from "bcrypt";
 import { APIError } from "better-auth";
-import { runWithEndpointContext } from "@better-auth/core/context";
+import { expect } from "chai";
+import { assert, createSandbox, fake, match, SinonStub } from "sinon";
+import { Event } from "../instrument";
+import { APP_USER_MODEL } from "../utils/appUserPlugin";
 import {
 	confirmPasswordForEmailChange,
 	postEmailVerificationFlow,
@@ -13,8 +15,6 @@ import {
 	preUserUpdateFlow,
 	splitName,
 } from "./authUser";
-import { APP_USER_MODEL } from "../utils/appUserPlugin";
-import { Event } from "../instrument";
 
 // Dependencies to be stubbed https://sinonjs.org/how-to/stub-dependency/
 const query = require("../queries/query");

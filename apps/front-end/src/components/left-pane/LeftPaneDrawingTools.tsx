@@ -1,6 +1,6 @@
-import LeftPaneTray from "./LeftPaneTray";
-import DrawingTool from "./DrawingTool";
 import { LEFT_PANE_TRAY, LeftPaneTrayId } from "../../reducers/LeftPaneReducer";
+import DrawingTool from "./DrawingTool";
+import LeftPaneTray from "./LeftPaneTray";
 
 type Props = {
 	open: boolean;

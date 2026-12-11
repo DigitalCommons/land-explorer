@@ -1,11 +1,10 @@
 import "dotenv/config";
-import Hapi from "@hapi/hapi";
-import { Server } from "@hapi/hapi";
+import Hapi, { Server } from "@hapi/hapi";
 import qs from "qs";
-import routes from "./routes/index.js";
-import { resumePipelineRunIfInterrupted } from "./pipeline/run.js";
-import { logger } from "./pipeline/logger.js";
 import { initMeiliSearch } from "./clients/meilisearch/client.js";
+import { logger } from "./pipeline/logger.js";
+import { resumePipelineRunIfInterrupted } from "./pipeline/run.js";
+import routes from "./routes/index.js";
 
 export const server: Server = Hapi.server({
 	port: process.env.PORT || 4000,

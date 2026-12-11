@@ -1,12 +1,12 @@
 import React from "react";
-import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import MarkerPin from "./MarkerPin";
-import DataGroupMarker from "./DataGroupMarker";
 import { Cluster, Marker } from "react-mapbox-gl";
+import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { autoSave } from "../../actions/MapActions";
-import iconMarkerRed from "../../assets/img/icon-marker-new--red.svg";
 import iconCurrentLocationBlue from "../../assets/img/icon-current-location--blue.svg";
+import iconMarkerRed from "../../assets/img/icon-marker-new--red.svg";
 import { LEFT_PANE_TRAY } from "../../reducers/LeftPaneReducer";
+import DataGroupMarker from "./DataGroupMarker";
+import MarkerPin from "./MarkerPin";
 
 const ClusterMarker = (
 	coordinates: any,

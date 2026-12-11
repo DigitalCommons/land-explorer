@@ -1,8 +1,8 @@
+import { Server } from "@hapi/hapi";
 import { expect } from "chai";
 import { createSandbox, fake } from "sinon";
-import { Server } from "@hapi/hapi";
-import { init } from "../server";
 import { UserMapAccess } from "../queries/database";
+import { init } from "../server";
 
 // Dependencies to be stubbed
 const Model = require("../queries/database");

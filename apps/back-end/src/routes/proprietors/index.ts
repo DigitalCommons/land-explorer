@@ -1,6 +1,6 @@
 import { ServerRoute } from "@hapi/hapi";
-import { proprietorsRoute } from "./proprietors";
 import { proprietorOwnershipsRoute } from "./ownerships";
+import { proprietorsRoute } from "./proprietors";
 
 export const proprietorRoutes: ServerRoute[] = [
 	proprietorsRoute,

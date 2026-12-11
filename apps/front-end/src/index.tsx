@@ -1,26 +1,25 @@
 import { createRoot } from "react-dom/client";
+import { ErrorBoundary } from "react-error-boundary";
 import { Provider } from "react-redux";
-import { BrowserRouter, Route, Navigate, Routes } from "react-router-dom";
-
-import MapApp from "./pages/MapApp";
-import FourOhFour from "./pages/FourOhFour";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { initializeMixpanel } from "./analytics";
 import Authentication from "./pages/Authentication";
 import ErrorFallback from "./pages/ErrorFallback";
-import { ErrorBoundary } from "react-error-boundary";
+import FourOhFour from "./pages/FourOhFour";
+import MapApp from "./pages/MapApp";
 import store from "./store";
-import { initializeMixpanel } from "./analytics";
 
 // Styles
 import "./tailwind.css";
 import "./index.css";
 import "./assets/styles/style.scss";
-import { TooltipProvider } from "./components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import AuthProviderWrapper from "./providers/AuthProviderWrapper";
-import { Toaster } from "./components/ui/sonner";
-import RequireAuth from "./components/layouts/RequireAuth";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import RequireAuth from "./components/layouts/RequireAuth";
+import { Toaster } from "./components/ui/sonner";
+import { TooltipProvider } from "./components/ui/tooltip";
 import { redirectOnUnauthorized } from "./lib/auth/redirect-on-unauthorized";
+import AuthProviderWrapper from "./providers/AuthProviderWrapper";
 
 const queryClient = new QueryClient();
 declare global {

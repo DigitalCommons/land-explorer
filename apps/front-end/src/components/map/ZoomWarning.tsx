@@ -1,6 +1,6 @@
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
-import constants from "../../constants";
 import { setZoom } from "../../actions/MapActions";
+import constants from "../../constants";
 
 type Props = {
 	show: boolean;

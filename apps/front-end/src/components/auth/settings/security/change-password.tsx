@@ -14,6 +14,7 @@ import {
 	useSession,
 } from "@better-auth-ui/react";
 import { useMutation } from "@tanstack/react-query";
+import { cn } from "cn";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -30,7 +31,6 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { getFriendlyAuthErrorMessage } from "@/lib/auth/auth-error-message";
-import { cn } from "cn";
 import {
 	isAuthFormFieldInvalid,
 	setAuthFormServerError,

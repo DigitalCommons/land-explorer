@@ -1,9 +1,9 @@
-import { Spinner } from "@/components/ui/spinner";
-import { authClient } from "@/lib/auth/auth-client";
 import { useSession } from "@better-auth-ui/react";
 import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
 import { VerifyEmailOtp } from "@/components/auth/email-otp/verify-email-otp";
+import { Spinner } from "@/components/ui/spinner";
+import { authClient } from "@/lib/auth/auth-client";
 
 type VerifyEmailProps = { updateBgImage: (n: number) => void };
 

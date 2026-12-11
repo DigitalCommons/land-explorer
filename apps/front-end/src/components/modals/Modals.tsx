@@ -1,16 +1,16 @@
-import OpenMap from "./OpenMap";
-import NewMap from "./NewMap";
-import Location from "./Location";
-import EmailShare from "./EmailShare";
 import Download from "./Download";
-import LinkShare from "./LinkShare";
-import SaveCopy from "./SaveCopy";
-import SaveSnapshot from "./SaveSnapshot";
+import EmailShare from "./EmailShare";
 import FeedbackForm from "./FeedbackForm";
 import FeedbackPopUp from "./FeedbackPopUp";
 import FeedbackSuccess from "./FeedbackSuccess";
-import UserGuidePrompt from "./UserGuidePrompt";
+import LinkShare from "./LinkShare";
+import Location from "./Location";
+import NewMap from "./NewMap";
+import OpenMap from "./OpenMap";
+import SaveCopy from "./SaveCopy";
+import SaveSnapshot from "./SaveSnapshot";
 import UserAccountSettings from "./UserAccountSettings/UserAccountSettings";
+import UserGuidePrompt from "./UserGuidePrompt";
 
 const Modals = () => (
 	<div>

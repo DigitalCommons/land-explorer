@@ -1,7 +1,7 @@
-import { PropsWithChildren } from "react";
-import { Button } from "../ui/button";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
+import { PropsWithChildren } from "react";
 import { cn } from "@/lib/utils";
+import { Button } from "../ui/button";
 
 export const Menu = ({
 	children,

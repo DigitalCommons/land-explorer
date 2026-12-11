@@ -1,13 +1,13 @@
+import * as turf from "@turf/turf";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
+import { Property } from "@/reducers/LandOwnershipReducer";
 import {
-	setActiveProperty,
 	clearHighlightedProperties,
+	setActiveProperty,
 } from "../../../actions/LandOwnershipActions";
-import PropertySectionHeader from "./property-section-header/PropertySectionHeader";
 import OverviewDetails from "./overview-details/OverviewDetails";
 import OwnershipDetails from "./ownership-details/OwnershipDetails";
-import * as turf from "@turf/turf";
-import { Property } from "@/reducers/LandOwnershipReducer";
+import PropertySectionHeader from "./property-section-header/PropertySectionHeader";
 
 type Props = {
 	property: Property;

@@ -1,9 +1,9 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { isMobile } from "react-device-detect";
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import { loadNewestMap, saveCurrentMap } from "../../actions/MapActions";
-import { isMobile } from "react-device-detect";
-import iconTickGreen from "../../assets/img/icon-tick--green.svg";
 import iconCross from "../../assets/img/icon-cross.svg";
+import iconTickGreen from "../../assets/img/icon-tick--green.svg";
 
 const UNTITLED_NAME = "Untitled Map";
 

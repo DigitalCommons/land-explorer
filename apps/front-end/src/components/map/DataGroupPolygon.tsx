@@ -1,5 +1,5 @@
 import React from "react";
-import { Marker, GeoJSONLayer } from "react-mapbox-gl";
+import { GeoJSONLayer, Marker } from "react-mapbox-gl";
 import DrawingPopup from "./DrawingPopup/DrawingPopup";
 
 type Props = {

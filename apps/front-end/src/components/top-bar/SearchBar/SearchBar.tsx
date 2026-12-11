@@ -1,32 +1,32 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import {
 	SearchBoxCore,
 	SearchBoxSuggestion,
 	SessionToken,
 } from "@mapbox/search-js-core";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { isMobile } from "react-device-detect";
+import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
+import {
+	clearSearchMarker,
+	setLngLat,
+	setSearchMarker,
+} from "../../../actions/MapActions";
+import {
+	clearSearchResults,
+	fetchProprietorPage,
+	fetchProprietors,
+	selectProprietorResult,
+	setDropdownOpen,
+	setSearchFilter,
+	setSearchQuery,
+	toggleSearchFilter,
+} from "../../../actions/SearchActions";
 import constants from "../../../constants";
 import useClickOutside from "../../../hooks/useClickOutside";
 import useDebounce from "../../../hooks/useDebounce";
-import {
-	setSearchMarker,
-	clearSearchMarker,
-	setLngLat,
-} from "../../../actions/MapActions";
-import {
-	fetchProprietors,
-	fetchProprietorPage,
-	setDropdownOpen,
-	clearSearchResults,
-	setSearchQuery,
-	toggleSearchFilter,
-	setSearchFilter,
-	selectProprietorResult,
-} from "../../../actions/SearchActions";
-import SearchDropdown from "./SearchDropDown/SearchDropDown";
-import formatProprietorName from "../../../utils/formatProprietorName";
 import { ProprietorResult } from "../../../types";
+import formatProprietorName from "../../../utils/formatProprietorName";
+import SearchDropdown from "./SearchDropDown/SearchDropDown";
 
 type Props = {
 	expanded: boolean;

@@ -1,9 +1,9 @@
-import { createStore, applyMiddleware, compose } from "redux";
 import { composeWithDevTools } from "@redux-devtools/extension";
-import { thunk as ReduxThunk } from "redux-thunk";
+import { applyMiddleware, compose, createStore } from "redux";
 import type { ThunkAction } from "redux-thunk";
-import rootReducer from "./reducers/rootReducer";
+import { thunk as ReduxThunk } from "redux-thunk";
 import constants from "./constants";
+import rootReducer from "./reducers/rootReducer";
 import { Action } from "./types";
 
 // Enable Redux DevTools if in dev mode

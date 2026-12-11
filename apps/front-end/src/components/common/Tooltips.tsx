@@ -1,6 +1,6 @@
+import { isMobile } from "react-device-detect";
 import ReactTooltip from "react-tooltip";
 import { useAppSelector } from "@/hooks/react-redux";
-import { isMobile } from "react-device-detect";
 
 const tooltipDelay = 100;
 

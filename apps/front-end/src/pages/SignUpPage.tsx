@@ -1,9 +1,9 @@
-import RegisterForm from "@/pages/Register/RegisterForm/RegisterForm";
-import { Spinner } from "@/components/ui/spinner";
-import { authClient } from "@/lib/auth/auth-client";
 import { useSession } from "@better-auth-ui/react";
 import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
+import { Spinner } from "@/components/ui/spinner";
+import { authClient } from "@/lib/auth/auth-client";
+import RegisterForm from "@/pages/Register/RegisterForm/RegisterForm";
 
 type SignUpProps = { updateBgImage: (n: number) => void };
 

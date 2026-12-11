@@ -1,7 +1,7 @@
-import { ResponseToolkit, ResponseObject, ServerRoute } from "@hapi/hapi";
+import { ResponseObject, ResponseToolkit, ServerRoute } from "@hapi/hapi";
 import Joi from "joi";
-import { LoggedInRequest } from "../request_types";
 import { searchProprietors } from "../../clients/pbs/proprietors";
+import { LoggedInRequest } from "../request_types";
 
 const DEFAULT_PAGE: number = 1;
 const DEFAULT_PAGE_SIZE: number = 10;

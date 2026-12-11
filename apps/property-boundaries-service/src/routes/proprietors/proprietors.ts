@@ -1,11 +1,11 @@
 import {
-	ServerRoute,
 	Request,
 	ResponseObject,
 	ResponseToolkit,
+	ServerRoute,
 } from "@hapi/hapi";
-import { getMeiliClient } from "../../clients/meilisearch/client.js";
 import Joi from "joi";
+import { getMeiliClient } from "../../clients/meilisearch/client.js";
 import { logger } from "../../pipeline/logger.js";
 
 export const PROPRIETORS_INDEX = "proprietors";

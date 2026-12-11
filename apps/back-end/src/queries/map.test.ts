@@ -1,11 +1,11 @@
 import { expect } from "chai";
 import { createSandbox, fake } from "sinon";
+import { Event } from "../instrument";
 import {
-	trackUserMapEvent,
 	compareMapDataChangesAndSendAnalytics,
 	SaveMapData,
+	trackUserMapEvent,
 } from "./map";
-import { Event } from "../instrument";
 
 // Dependencies to be stubbed
 const Model = require("./database");

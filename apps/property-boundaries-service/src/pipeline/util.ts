@@ -1,6 +1,6 @@
-import { hostname } from "os";
 import axios from "axios";
 import moment from "moment-timezone";
+import { hostname } from "os";
 
 /** Use this to store the current pipeline key */
 let pipelineKey: string;

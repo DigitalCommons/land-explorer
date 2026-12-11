@@ -1,8 +1,8 @@
-import React from "react";
 import { SearchBoxSuggestion } from "@mapbox/search-js-core";
-import formatProprietorName from "../../../../utils/formatProprietorName";
+import React from "react";
 import { isMobile } from "react-device-detect";
 import { ProprietorResult } from "../../../../types";
+import formatProprietorName from "../../../../utils/formatProprietorName";
 
 type Props = {
 	showInitialSearchMessage: boolean;

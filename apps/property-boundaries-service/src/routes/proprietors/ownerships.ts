@@ -1,8 +1,8 @@
 import {
-	ServerRoute,
 	Request,
 	ResponseObject,
 	ResponseToolkit,
+	ServerRoute,
 } from "@hapi/hapi";
 import Joi from "joi";
 import { logger } from "../../pipeline/logger.js";

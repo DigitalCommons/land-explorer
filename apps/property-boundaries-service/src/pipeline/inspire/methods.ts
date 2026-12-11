@@ -1,14 +1,14 @@
 import "dotenv/config";
 import * as turf from "@turf/turf";
-import stats from "stats-lite";
+import { Feature, MultiPolygon, Polygon } from "geojson";
 import NodeGeocoder from "node-geocoder";
+import stats from "stats-lite";
 import {
 	getPendingPolygonsInSearchArea,
 	getPolygonsByIdInSearchArea,
 	pendingPolygonExists,
 } from "../../queries/query.js";
 import { logger } from "../logger.js";
-import { Feature, Polygon, MultiPolygon } from "geojson";
 import { Match } from "./match.js";
 
 export const precisionDP = 6; // round coords to this many decimal places, since the distance is negligible and it avoids issues with turf

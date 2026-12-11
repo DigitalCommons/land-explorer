@@ -1,7 +1,7 @@
 import { expect } from "chai";
-import * as sinon from "sinon";
-import { describe, it, beforeEach, afterEach } from "mocha";
 import esmock from "esmock";
+import { afterEach, beforeEach, describe, it } from "mocha";
+import * as sinon from "sinon";
 import { type ProprietorDocument } from "./update.js";
 
 describe("update proprietors", () => {

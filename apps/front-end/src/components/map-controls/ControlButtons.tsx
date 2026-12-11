@@ -1,12 +1,12 @@
 import { useAppDispatch, useAppSelector } from "@/hooks/react-redux";
 import {
+	setCurrentLocation,
 	setLngLat,
+	setZoom,
 	zoomIn,
 	zoomOut,
-	setZoom,
-	setCurrentLocation,
 } from "../../actions/MapActions";
-import { openModal, closeModal } from "../../actions/ModalActions";
+import { closeModal, openModal } from "../../actions/ModalActions";
 
 const ControlButtons = () => {
 	const dispatch = useAppDispatch();

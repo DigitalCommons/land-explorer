@@ -1,9 +1,9 @@
-import { AuthError } from "@/components/auth/auth-result";
-import { ResetPassword } from "@/components/auth/reset-password";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { InfoIcon } from "lucide-react";
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
+import { AuthError } from "@/components/auth/auth-result";
+import { ResetPassword } from "@/components/auth/reset-password";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 type ResetPasswordProps = { updateBgImage: (n: number) => void };
 
