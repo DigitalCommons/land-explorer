@@ -1,22 +1,22 @@
-import { RefObject, useEffect } from "react";
+import { type RefObject, useEffect } from "react";
 
 const useClickOutside = <T extends HTMLElement>(
-  ref: RefObject<T | null>,
-  handler: () => void
+	ref: RefObject<T | null>,
+	handler: () => void,
 ) => {
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) {
-        handler();
-      }
-    };
+	useEffect(() => {
+		const handleClickOutside = (event: MouseEvent) => {
+			if (ref.current && !ref.current.contains(event.target as Node)) {
+				handler();
+			}
+		};
 
-    document.addEventListener("click", handleClickOutside);
+		document.addEventListener("click", handleClickOutside);
 
-    return () => {
-      document.removeEventListener("click", handleClickOutside);
-    };
-  }, [ref, handler]);
+		return () => {
+			document.removeEventListener("click", handleClickOutside);
+		};
+	}, [ref, handler]);
 };
 
 export default useClickOutside;

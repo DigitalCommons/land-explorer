@@ -29,7 +29,18 @@ services:
     ports:
       - "23306:3306"
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--protocol=TCP", "-uroot", "-pdevroot", "--silent"]
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "127.0.0.1",
+          "--protocol=TCP",
+          "-uroot",
+          "-pdevroot",
+          "--silent",
+        ]
       interval: 5s
       timeout: 5s
       retries: 30
@@ -63,7 +74,12 @@ services:
       args:
         NODE_VERSION: ${NODE_VERSION:-24}
     container_name: lx-be-migrate
-    command: ["sh", "-c", "npx sequelize-cli db:create || true; npx sequelize-cli db:migrate; if [ \"$$SEED_DEMO_DATA\" = true ]; then npx sequelize-cli db:seed:all; fi"]
+    command:
+      [
+        "sh",
+        "-c",
+        'npx sequelize-cli db:create || true; npx sequelize-cli db:migrate; if [ "$$SEED_DEMO_DATA" = true ]; then npx sequelize-cli db:seed:all; fi',
+      ]
     environment:
       NODE_ENV: development
       SEED_DEMO_DATA: "true" # idempotent - tracked like migrations
@@ -120,7 +136,12 @@ services:
       args:
         NODE_VERSION: ${NODE_VERSION:-24}
     container_name: lx-pbs-migrate
-    command: ["sh", "-c", "npx sequelize-cli db:create || true; npx sequelize-cli db:migrate"]
+    command:
+      [
+        "sh",
+        "-c",
+        "npx sequelize-cli db:create || true; npx sequelize-cli db:migrate",
+      ]
     environment:
       NODE_ENV: development
       DB_HOST: mysql

@@ -1,13 +1,13 @@
 import axios from "axios";
-import { DataSet, FullDatasetResponse } from "./response.types.js";
+import type { DataSet, FullDatasetResponse } from "./response.types.js";
 
 const GOV_API_TIMEOUT_MS = 30000;
 export const govApiClient = axios.create({
-  baseURL: process.env.GOV_API_URL,
-  headers: {
-    Authorization: process.env.GOV_API_KEY,
-  },
-  timeout: GOV_API_TIMEOUT_MS,
+	baseURL: process.env.GOV_API_URL,
+	headers: {
+		Authorization: process.env.GOV_API_KEY,
+	},
+	timeout: GOV_API_TIMEOUT_MS,
 });
 
 /**
@@ -16,14 +16,14 @@ export const govApiClient = axios.create({
  * @param year The year for which to retrieve data.
  */
 export const getFullUKDataset = async (
-  month: number,
-  year: number,
+	month: number,
+	year: number,
 ): Promise<DataSet> => {
-  const paddedMonth = String(month).padStart(2, "0");
-  const response = await govApiClient.get<FullDatasetResponse>(
-    `/datasets/history/ccod/CCOD_FULL_${year}_${paddedMonth}.zip`,
-  );
-  return { downloadUrl: response.data.result.download_url };
+	const paddedMonth = String(month).padStart(2, "0");
+	const response = await govApiClient.get<FullDatasetResponse>(
+		`/datasets/history/ccod/CCOD_FULL_${year}_${paddedMonth}.zip`,
+	);
+	return { downloadUrl: response.data.result.download_url };
 };
 
 /**
@@ -32,12 +32,12 @@ export const getFullUKDataset = async (
  * @param year The year for which to retrieve data.
  */
 export const getFullOverseasDataset = async (
-  month: number,
-  year: number,
+	month: number,
+	year: number,
 ): Promise<DataSet> => {
-  const paddedMonth = String(month).padStart(2, "0");
-  const response = await govApiClient.get<FullDatasetResponse>(
-    `/datasets/history/ocod/OCOD_FULL_${year}_${paddedMonth}.zip`,
-  );
-  return { downloadUrl: response.data.result.download_url };
+	const paddedMonth = String(month).padStart(2, "0");
+	const response = await govApiClient.get<FullDatasetResponse>(
+		`/datasets/history/ocod/OCOD_FULL_${year}_${paddedMonth}.zip`,
+	);
+	return { downloadUrl: response.data.result.download_url };
 };

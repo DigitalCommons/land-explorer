@@ -1,35 +1,36 @@
 // TODO: separate the functions in this file into more appropriate filenames
-import {
-  User,
-  UserMap,
-  PendingUserMap,
-  Marker,
-  Polygon,
-  Line,
-  DataGroup,
-  DataGroupMembership,
-  UserGroup,
-  UserGroupMembership,
-  UserFeedback,
-  UserGroupAccess,
-  sequelize,
-} from "./database";
+
 import { createHash } from "node:crypto";
 import axios from "axios";
 import { Op, QueryTypes } from "sequelize";
-import { EventName, trackRawEvent } from "../instrument";
+import { type EventName, trackRawEvent } from "../instrument";
 import { computeAnalyticsConsent } from "../userAnalyticsConsent";
+import {
+	DataGroup,
+	DataGroupMembership,
+	Line,
+	Marker,
+	PendingUserMap,
+	Polygon,
+	sequelize,
+	User,
+	UserFeedback,
+	UserGroup,
+	UserGroupAccess,
+	UserGroupMembership,
+	UserMap,
+} from "./database";
 
 export const getUserById = async (id: number): Promise<typeof User | null> => {
-  return await User.findOne({ where: { id } });
+	return await User.findOne({ where: { id } });
 };
 
 export const getUserInitials = async (id: number): Promise<string | null> => {
-  const user: any = await User.findOne({ where: { id } });
-  return user === null
-    ? null
-    : (user.first_name || "?")[0].toUpperCase() +
-        (user.last_name || "?")[0].toUpperCase();
+	const user: any = await User.findOne({ where: { id } });
+	return user === null
+		? null
+		: (user.first_name || "?")[0].toUpperCase() +
+				(user.last_name || "?")[0].toUpperCase();
 };
 
 /**
@@ -39,19 +40,19 @@ export const getUserInitials = async (id: number): Promise<string | null> => {
  * case-insensitive.
  */
 export const getUserByEmail = async (email: string) => {
-  return await User.findOne({
-    where: {
-      username: email,
-    },
-    raw: true,
-  });
+	return await User.findOne({
+		where: {
+			username: email,
+		},
+		raw: true,
+	});
 };
 
 /**
  * Check whether user with the given username exists (case-insensitive)
  */
-export const usernameExist = async (username: string): Promise<Boolean> => {
-  return (await getUserByEmail(username)) !== null;
+export const usernameExist = async (username: string): Promise<boolean> => {
+	return (await getUserByEmail(username)) !== null;
 };
 
 /**
@@ -61,26 +62,26 @@ export const usernameExist = async (username: string): Promise<Boolean> => {
  * Data should already be validated.
  */
 export const toUserRow = (data: any) => {
-  return {
-    username: data.username,
-    enabled: 1,
-    access: 2,
-    is_super_user: 0,
-    first_name: data.firstName,
-    last_name: data.lastName,
-    address1: data.address1,
-    address2: data.address2,
-    city: data.city, // #158
-    postcode: data.postcode,
-    phone: data.phone,
-    organisation_number: data.organisationNumber,
-    organisation: data.organisation,
-    organisation_activity: data.organisationSubType,
-    organisation_type: data.organisationType,
-    account_type: data.accountType, // #157
-    marketing: data.marketing,
-    council_id: data.username.endsWith("rbkc.gov.uk") ? 1 : 0,
-  };
+	return {
+		username: data.username,
+		enabled: 1,
+		access: 2,
+		is_super_user: 0,
+		first_name: data.firstName,
+		last_name: data.lastName,
+		address1: data.address1,
+		address2: data.address2,
+		city: data.city, // #158
+		postcode: data.postcode,
+		phone: data.phone,
+		organisation_number: data.organisationNumber,
+		organisation: data.organisation,
+		organisation_activity: data.organisationSubType,
+		organisation_type: data.organisationType,
+		account_type: data.accountType, // #157
+		marketing: data.marketing,
+		council_id: data.username.endsWith("rbkc.gov.uk") ? 1 : 0,
+	};
 };
 
 /**
@@ -91,51 +92,51 @@ export const toUserRow = (data: any) => {
  * @returns The number of maps that were shared with the user and migrated
  */
 export const migrateGuestUserMap = async (
-  user: typeof User,
+	user: typeof User,
 ): Promise<number> => {
-  const userMapData = (
-    await PendingUserMap.findAll({
-      where: {
-        email_address: user.username,
-      },
-    })
-  )
-    // map to format ready to be inserted to user_map table
-    .map((pendingUserMap: any) => {
-      return {
-        access: pendingUserMap.access,
-        viewed: 0,
-        map_id: pendingUserMap.map_id,
-        user_id: user.id,
-      };
-    });
+	const userMapData = (
+		await PendingUserMap.findAll({
+			where: {
+				email_address: user.username,
+			},
+		})
+	)
+		// map to format ready to be inserted to user_map table
+		.map((pendingUserMap: any) => {
+			return {
+				access: pendingUserMap.access,
+				viewed: 0,
+				map_id: pendingUserMap.map_id,
+				user_id: user.id,
+			};
+		});
 
-  const mapsCount = userMapData.length;
+	const mapsCount = userMapData.length;
 
-  // bulk create the user map
-  await UserMap.bulkCreate(userMapData);
+	// bulk create the user map
+	await UserMap.bulkCreate(userMapData);
 
-  // Now delete user map from pendingUserMap
-  await PendingUserMap.destroy({
-    where: {
-      email_address: user.username,
-    },
-  });
+	// Now delete user map from pendingUserMap
+	await PendingUserMap.destroy({
+		where: {
+			email_address: user.username,
+		},
+	});
 
-  return mapsCount;
+	return mapsCount;
 };
-
-
 
 /**
  * The anonymised ID the front end should identify the user as in Mixpanel, or "" if the user
  * hasn't consented or analytics isn't configured (so the front end must not track them).
  */
-export const getAnalyticsUserHash = async (user: typeof User): Promise<string> => {
-  if (!process.env.ANALYTICS_PEPPER || !computeAnalyticsConsent(user)) {
-    return "";
-  }
-  return hashUserId(user);
+export const getAnalyticsUserHash = async (
+	user: typeof User,
+): Promise<string> => {
+	if (!process.env.ANALYTICS_PEPPER || !computeAnalyticsConsent(user)) {
+		return "";
+	}
+	return hashUserId(user);
 };
 
 /**
@@ -143,12 +144,12 @@ export const getAnalyticsUserHash = async (user: typeof User): Promise<string> =
  * pepper, to anonymize it for analytics.
  */
 export const hashUserId = async (user: typeof User) => {
-  const saltAndPepperedInput = `${user.id}${user.username}${process.env.ANALYTICS_PEPPER}`;
+	const saltAndPepperedInput = `${user.id}${user.username}${process.env.ANALYTICS_PEPPER}`;
 
-  return createHash("sha256")
-    .update(saltAndPepperedInput)
-    .digest("hex")
-    .substring(0, 16); // truncate to length of 16 chars
+	return createHash("sha256")
+		.update(saltAndPepperedInput)
+		.digest("hex")
+		.substring(0, 16); // truncate to length of 16 chars
 };
 
 /**
@@ -160,49 +161,49 @@ export const hashUserId = async (user: typeof User) => {
  * @param data - Any additional data to include with the event
  */
 export const trackUserEvent = async (
-  sessionId: string,
-  userId: number,
-  event: EventName,
-  data?: any,
+	sessionId: string,
+	userId: number,
+	event: EventName,
+	data?: any,
 ) => {
-  let analyticsUserId = sessionId; // default to sessionId if we don't have consent to use the hashed user ID
-  const user = await getUserById(userId);
-  if (!user) {
-    console.error(`User with not found for tracking event ${event}`);
-    trackRawEvent(event, { ...data, distinct_id: "USER_NOT_FOUND" });
-    return;
-  }
-  let analyticsConsent = computeAnalyticsConsent(user) ?? false;
+	let analyticsUserId = sessionId; // default to sessionId if we don't have consent to use the hashed user ID
+	const user = await getUserById(userId);
+	if (!user) {
+		console.error(`User with not found for tracking event ${event}`);
+		trackRawEvent(event, { ...data, distinct_id: "USER_NOT_FOUND" });
+		return;
+	}
+	const analyticsConsent = computeAnalyticsConsent(user) ?? false;
 
-  if (analyticsConsent) {
-    analyticsUserId = await hashUserId(user);
-    // Include data on which user groups the user is a member of
-    const userGroups = await sequelize.query(
-      `SELECT ug.name
+	if (analyticsConsent) {
+		analyticsUserId = await hashUserId(user);
+		// Include data on which user groups the user is a member of
+		const userGroups = await sequelize.query(
+			`SELECT ug.name
       FROM user_group_memberships ugm
       JOIN user_groups ug ON ugm.user_group_id = ug.iduser_groups
       WHERE ugm.user_id = :userId`,
-      {
-        replacements: { userId },
-        type: QueryTypes.SELECT,
-      },
-    );
+			{
+				replacements: { userId },
+				type: QueryTypes.SELECT,
+			},
+		);
 
-    const userGroupNames: string[] = userGroups
-      ? userGroups.map((ug: { name: string }) => ug.name)
-      : [];
+		const userGroupNames: string[] = userGroups
+			? userGroups.map((ug: { name: string }) => ug.name)
+			: [];
 
-    trackRawEvent(event, {
-      ...data,
-      distinct_id: analyticsUserId,
-      user_groups: userGroupNames,
-    });
-  } else {
-    trackRawEvent(event, {
-      ...data,
-      distinct_id: analyticsUserId,
-    });
-  }
+		trackRawEvent(event, {
+			...data,
+			distinct_id: analyticsUserId,
+			user_groups: userGroupNames,
+		});
+	} else {
+		trackRawEvent(event, {
+			...data,
+			distinct_id: analyticsUserId,
+		});
+	}
 };
 
 /**
@@ -211,38 +212,38 @@ export const trackUserEvent = async (
  * a dummy title_no of the form "unknown_<poly_id>".
  */
 export const groupPolysByTitleNo = (
-  polygons: any[],
+	polygons: any[],
 ): { [title_no: string]: { polygons: any[]; [key: string]: any } } => {
-  const groupedPolygons: {
-    [title_no: string]: { polygons: any[]; [key: string]: any };
-  } = {};
+	const groupedPolygons: {
+		[title_no: string]: { polygons: any[]; [key: string]: any };
+	} = {};
 
-  polygons.forEach((polygon: any) => {
-    if (!polygon.title_no) {
-      // Create dummy title_no
-      polygon.title_no = `unknown_${polygon.poly_id}`;
-    }
+	polygons.forEach((polygon: any) => {
+		if (!polygon.title_no) {
+			// Create dummy title_no
+			polygon.title_no = `unknown_${polygon.poly_id}`;
+		}
 
-    const {
-      poly_id,
-      geom,
-      polyCreatedAt: createdAt,
-      polyUpdatedAt: updatedAt,
-      ...titleProperties
-    } = polygon;
+		const {
+			poly_id,
+			geom,
+			polyCreatedAt: createdAt,
+			polyUpdatedAt: updatedAt,
+			...titleProperties
+		} = polygon;
 
-    if (!groupedPolygons[polygon.title_no]) {
-      groupedPolygons[polygon.title_no] = { ...titleProperties, polygons: [] };
-    }
-    groupedPolygons[polygon.title_no].polygons.push({
-      poly_id,
-      geom,
-      createdAt,
-      updatedAt,
-    });
-  });
+		if (!groupedPolygons[polygon.title_no]) {
+			groupedPolygons[polygon.title_no] = { ...titleProperties, polygons: [] };
+		}
+		groupedPolygons[polygon.title_no].polygons.push({
+			poly_id,
+			geom,
+			createdAt,
+			updatedAt,
+		});
+	});
 
-  return groupedPolygons;
+	return groupedPolygons;
 };
 
 /**
@@ -259,31 +260,31 @@ export const groupPolysByTitleNo = (
  * as accepted
  */
 export const getLandOwnershipTitlesInBbox = async (
-  sw_lng: number,
-  sw_lat: number,
-  ne_lng: number,
-  ne_lat: number,
-  type?: string,
-  acceptedOnly?: boolean,
+	sw_lng: number,
+	sw_lat: number,
+	ne_lng: number,
+	ne_lat: number,
+	type?: string,
+	acceptedOnly?: boolean,
 ): Promise<{ [title_no: string]: { polygons: any[]; [key: string]: any } }> => {
-  const boundaryResponse = await axios.get(
-    `${process.env.BOUNDARY_SERVICE_URL}/boundaries`,
-    {
-      params: {
-        sw_lat,
-        sw_lng,
-        ne_lat,
-        ne_lng,
-        type,
-        acceptedOnly,
-        secret: process.env.BOUNDARY_SERVICE_SECRET,
-      },
-    },
-  );
+	const boundaryResponse = await axios.get(
+		`${process.env.BOUNDARY_SERVICE_URL}/boundaries`,
+		{
+			params: {
+				sw_lat,
+				sw_lng,
+				ne_lat,
+				ne_lng,
+				type,
+				acceptedOnly,
+				secret: process.env.BOUNDARY_SERVICE_SECRET,
+			},
+		},
+	);
 
-  const polygons = boundaryResponse.data;
+	const polygons = boundaryResponse.data;
 
-  return groupPolysByTitleNo(polygons);
+	return groupPolysByTitleNo(polygons);
 };
 
 /**
@@ -293,172 +294,172 @@ export const getLandOwnershipTitlesInBbox = async (
  * owned (or jointly owned) by the given proprietor.
  */
 export const searchOwner = async (
-  proprietorName: string,
-  signal?: AbortSignal,
+	proprietorName: string,
+	signal?: AbortSignal,
 ): Promise<{ [title_no: string]: { polygons: any[]; [key: string]: any } }> => {
-  const boundaryResponse = await axios.get(
-    `${process.env.BOUNDARY_SERVICE_URL}/search`,
-    {
-      params: {
-        proprietorName,
-        secret: process.env.BOUNDARY_SERVICE_SECRET,
-      },
-      signal,
-    },
-  );
+	const boundaryResponse = await axios.get(
+		`${process.env.BOUNDARY_SERVICE_URL}/search`,
+		{
+			params: {
+				proprietorName,
+				secret: process.env.BOUNDARY_SERVICE_SECRET,
+			},
+			signal,
+		},
+	);
 
-  const polygons = boundaryResponse.data ?? [];
+	const polygons = boundaryResponse.data ?? [];
 
-  return groupPolysByTitleNo(polygons);
+	return groupPolysByTitleNo(polygons);
 };
 
 export const findAllDataGroupContentForUser = async (userId: number) => {
-  const userGroupMemberships = await UserGroupMembership.findAll({
-    where: {
-      user_id: { [Op.or]: [userId, -1] }, // Include public user groups
-    },
-  });
+	const userGroupMemberships = await UserGroupMembership.findAll({
+		where: {
+			user_id: { [Op.or]: [userId, -1] }, // Include public user groups
+		},
+	});
 
-  const userGroups: any[] = [];
+	const userGroups: any[] = [];
 
-  for (const membership of userGroupMemberships) {
-    const userGroup = await UserGroup.findOne({
-      where: {
-        iduser_groups: membership.user_group_id,
-      },
-      raw: true,
-    });
-    userGroup.access = membership.access;
+	for (const membership of userGroupMemberships) {
+		const userGroup = await UserGroup.findOne({
+			where: {
+				iduser_groups: membership.user_group_id,
+			},
+			raw: true,
+		});
+		userGroup.access = membership.access;
 
-    // Check that user group actually exists
-    if (userGroup) {
-      const existingUserGroup = userGroups.find(
-        (group) => group.iduser_groups === userGroup.iduser_groups,
-      );
+		// Check that user group actually exists
+		if (userGroup) {
+			const existingUserGroup = userGroups.find(
+				(group) => group.iduser_groups === userGroup.iduser_groups,
+			);
 
-      // If the user group is already in the list, use the highest access level
-      if (existingUserGroup) {
-        existingUserGroup.access = Math.max(
-          existingUserGroup.access,
-          userGroup.access,
-        );
-      } else {
-        userGroups.push(userGroup);
-      }
-    }
-  }
+			// If the user group is already in the list, use the highest access level
+			if (existingUserGroup) {
+				existingUserGroup.access = Math.max(
+					existingUserGroup.access,
+					userGroup.access,
+				);
+			} else {
+				userGroups.push(userGroup);
+			}
+		}
+	}
 
-  const userGroupsAndData: any[] = [];
+	const userGroupsAndData: any[] = [];
 
-  for (const group of userGroups) {
-    const dataGroupMemberships = await DataGroupMembership.findAll({
-      where: {
-        user_group_id: group.iduser_groups,
-      },
-    });
+	for (const group of userGroups) {
+		const dataGroupMemberships = await DataGroupMembership.findAll({
+			where: {
+				user_group_id: group.iduser_groups,
+			},
+		});
 
-    const dataGroups: any[] = [];
+		const dataGroups: any[] = [];
 
-    for (const membership of dataGroupMemberships) {
-      const dataGroup = await DataGroup.findOne({
-        where: {
-          iddata_groups: membership.data_group_id,
-        },
-        raw: true,
-      });
-      // Check that data group actually exists
-      if (dataGroup) {
-        dataGroups.push(dataGroup);
-      }
-    }
+		for (const membership of dataGroupMemberships) {
+			const dataGroup = await DataGroup.findOne({
+				where: {
+					iddata_groups: membership.data_group_id,
+				},
+				raw: true,
+			});
+			// Check that data group actually exists
+			if (dataGroup) {
+				dataGroups.push(dataGroup);
+			}
+		}
 
-    for (const dataGroup of dataGroups) {
-      dataGroup.markers = await Marker.findAll({
-        where: {
-          data_group_id: dataGroup.iddata_groups,
-        },
-      });
-      dataGroup.polygons = await Polygon.findAll({
-        where: {
-          data_group_id: dataGroup.iddata_groups,
-        },
-      });
-      dataGroup.lines = await Line.findAll({
-        where: {
-          data_group_id: dataGroup.iddata_groups,
-        },
-      });
-    }
+		for (const dataGroup of dataGroups) {
+			dataGroup.markers = await Marker.findAll({
+				where: {
+					data_group_id: dataGroup.iddata_groups,
+				},
+			});
+			dataGroup.polygons = await Polygon.findAll({
+				where: {
+					data_group_id: dataGroup.iddata_groups,
+				},
+			});
+			dataGroup.lines = await Line.findAll({
+				where: {
+					data_group_id: dataGroup.iddata_groups,
+				},
+			});
+		}
 
-    userGroupsAndData.push({
-      name: group.name,
-      id: group.iduser_groups,
-      access: group.access,
-      dataGroups,
-    });
-  }
+		userGroupsAndData.push({
+			name: group.name,
+			id: group.iduser_groups,
+			access: group.access,
+			dataGroups,
+		});
+	}
 
-  return userGroupsAndData;
+	return userGroupsAndData;
 };
 
 export const hasWriteAccessToDataGroup = async (
-  userId: number,
-  dataGroupId: number,
+	userId: number,
+	dataGroupId: number,
 ): Promise<boolean> => {
-  const userGroupMemberships = await UserGroupMembership.findAll({
-    where: {
-      user_id: userId,
-      access: UserGroupAccess.Readwrite,
-    },
-  });
+	const userGroupMemberships = await UserGroupMembership.findAll({
+		where: {
+			user_id: userId,
+			access: UserGroupAccess.Readwrite,
+		},
+	});
 
-  for (let membership of userGroupMemberships) {
-    const dataGroupMembership = await DataGroupMembership.findOne({
-      where: {
-        user_group_id: membership.user_group_id,
-        data_group_id: dataGroupId,
-      },
-    });
+	for (const membership of userGroupMemberships) {
+		const dataGroupMembership = await DataGroupMembership.findOne({
+			where: {
+				user_group_id: membership.user_group_id,
+				data_group_id: dataGroupId,
+			},
+		});
 
-    if (dataGroupMembership) {
-      return true;
-    }
-  }
+		if (dataGroupMembership) {
+			return true;
+		}
+	}
 
-  return false;
+	return false;
 };
 
 export const createUserFeedback = async (
-  question_use_case: string,
-  question_impact: string,
-  question_who_benefits: string,
-  question_improvements: string,
-  user_id: number,
+	question_use_case: string,
+	question_impact: string,
+	question_who_benefits: string,
+	question_improvements: string,
+	user_id: number,
 ) => {
-  try {
-    // Create a new user feedback entry in the database
-    const userFeedback = await UserFeedback.create({
-      question_use_case,
-      question_impact,
-      question_who_benefits,
-      question_improvements,
-      user_id,
-      submission_date: new Date(), // Set the current date as the submission date
-    });
+	try {
+		// Create a new user feedback entry in the database
+		const userFeedback = await UserFeedback.create({
+			question_use_case,
+			question_impact,
+			question_who_benefits,
+			question_improvements,
+			user_id,
+			submission_date: new Date(), // Set the current date as the submission date
+		});
 
-    return userFeedback;
-  } catch (error: any) {
-    console.error(error.message);
-    throw new Error("Failed to create user feedback");
-  }
+		return userFeedback;
+	} catch (error: any) {
+		console.error(error.message);
+		throw new Error("Failed to create user feedback");
+	}
 };
 
 export const getAskForFeedback = async (userId: number): Promise<boolean> => {
-  const user = await getUserById(userId);
+	const user = await getUserById(userId);
 
-  if (!user) {
-    return false;
-  }
+	if (!user) {
+		return false;
+	}
 
-  return user.ask_for_feedback === true;
+	return user.ask_for_feedback === true;
 };

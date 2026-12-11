@@ -1,33 +1,33 @@
 {
-  "name": "land-explorer",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Land Explorer monorepo: front-end, back-end and property-boundaries-service as npm workspaces.",
-  "license": "MIT",
-  "workspaces": [
-    "apps/*"
-  ],
-  "scripts": {
-    "build": "npm run build -w apps/back-end --if-present && npm run build -w apps/property-boundaries-service --if-present && npm run build -w apps/front-end --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck -w apps/front-end --if-present",
-    "back-end:": "npm run -w apps/back-end",
-    "front-end:": "npm run -w apps/front-end",
-    "pbs:": "npm run -w apps/property-boundaries-service",
-    "prettier:check": "prettier -cu --no-color .",
-    "prettier:format": "prettier -wu --no-color ."
-  },
-  "devDependencies": {
-    "prettier": "3.1.1",
-    "rimraf": "^6.0.1"
-  },
-  "comments": {
-    "overrides": "Version pins carried over from the pre-monorepo per-app lockfiles. Candidates for removal now the root lockfile is the single source of truth."
-  },
-  "overrides": {
-    "@types/jsonwebtoken": "9.0.1",
-    "axios-cookiejar-support": {
-      "axios": "1.10.0"
-    }
-  }
+	"name": "land-explorer",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Land Explorer monorepo: front-end, back-end and property-boundaries-service as npm workspaces.",
+	"license": "MIT",
+	"workspaces": [
+		"apps/*"
+	],
+	"scripts": {
+		"build": "npm run build -w apps/back-end --if-present && npm run build -w apps/property-boundaries-service --if-present && npm run build -w apps/front-end --if-present",
+		"test": "npm run test --workspaces --if-present",
+		"typecheck": "npm run typecheck -w apps/front-end --if-present",
+		"back-end:": "npm run -w apps/back-end",
+		"front-end:": "npm run -w apps/front-end",
+		"pbs:": "npm run -w apps/property-boundaries-service",
+		"biome-check": "biome check",
+		"biome-check:fix": "biome check --write"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.10",
+		"rimraf": "^6.0.1"
+	},
+	"comments": {
+		"overrides": "Version pins carried over from the pre-monorepo per-app lockfiles. Candidates for removal now the root lockfile is the single source of truth."
+	},
+	"overrides": {
+		"@types/jsonwebtoken": "9.0.1",
+		"axios-cookiejar-support": {
+			"axios": "1.10.0"
+		}
+	}
 }

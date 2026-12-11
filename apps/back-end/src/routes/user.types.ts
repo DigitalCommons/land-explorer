@@ -1,19 +1,19 @@
-import { LoggedInRequest } from "./request_types";
+import type { LoggedInRequest } from "./request_types";
 
 type UpdateAnalyticsConsentPayload = {
-  analyticsConsent: boolean;
+	analyticsConsent: boolean;
 };
 
 export type UpdateAnalyticsConsentRequest = LoggedInRequest & {
-  payload: UpdateAnalyticsConsentPayload;
+	payload: UpdateAnalyticsConsentPayload;
 };
 
 type UpdateUserGuidePromptSeenPayload = {
-  userGuidePromptSeen: boolean;
-  viewedUserGuide: boolean;
-  viewedSource?: string;
+	userGuidePromptSeen: boolean;
+	viewedUserGuide: boolean;
+	viewedSource?: string;
 };
 
 export type UpdateUserGuidePromptSeenRequest = LoggedInRequest & {
-  payload: UpdateUserGuidePromptSeenPayload;
+	payload: UpdateUserGuidePromptSeenPayload;
 };

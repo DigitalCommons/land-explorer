@@ -1,101 +1,101 @@
-import { Socket, Server as SocketIOServer } from "socket.io";
-import { Server as HapiServer } from "@hapi/hapi";
-import { clearAllLocks, maybeUnlock, getUserWithLockOrNull } from "./locking";
+import type { Server as HapiServer } from "@hapi/hapi";
+import { type Socket, Server as SocketIOServer } from "socket.io";
 import { getCorsOrigins } from "../cors";
 import { auth } from "../utils/auth";
+import { clearAllLocks, getUserWithLockOrNull, maybeUnlock } from "./locking";
 
 /** The socket.io server object */
 export let io: SocketIOServer;
 
 export const setupWebsockets = (server: HapiServer): void => {
-  // Reset map locks in the memory and close any existing server before we create a new server
-  io?.close();
-  clearAllLocks();
+	// Reset map locks in the memory and close any existing server before we create a new server
+	io?.close();
+	clearAllLocks();
 
-  // Allow websocket (socket.io) connections from the same front-end origins
-  // the HTTP API allows (see src/cors.ts)
-  // An empty list imples no cross-origin config (same-origin only)
-  const corsOrigins = getCorsOrigins();
-  io = new SocketIOServer(
-    server.listener,
-    corsOrigins.length > 0 ? { cors: { origin: corsOrigins } } : {}
-  );
-  
-  io.use(async (socket, next) => {
-    try {
-      // implement authentication, using the same Better Auth session cookie as the
-      // Hapi "session" strategy. Reject sessions with no linked app user
-      const cookie = socket.handshake.headers.cookie ?? "";
-      const session = await auth.api.getSession({
-        headers: new Headers({cookie: cookie})
-      })
-      if (!session?.user.appUserId) return next(new Error("unauthorized"));
+	// Allow websocket (socket.io) connections from the same front-end origins
+	// the HTTP API allows (see src/cors.ts)
+	// An empty list imples no cross-origin config (same-origin only)
+	const corsOrigins = getCorsOrigins();
+	io = new SocketIOServer(
+		server.listener,
+		corsOrigins.length > 0 ? { cors: { origin: corsOrigins } } : {},
+	);
 
-      socket.data.userId = session.user.appUserId;
-      console.log("User websocket connected");
-      next();
-    } catch (err) {
-      console.log("Failed websocket authentication", err);
-      next(new Error("unauthorized"));
-    }
-  })  
+	io.use(async (socket, next) => {
+		try {
+			// implement authentication, using the same Better Auth session cookie as the
+			// Hapi "session" strategy. Reject sessions with no linked app user
+			const cookie = socket.handshake.headers.cookie ?? "";
+			const session = await auth.api.getSession({
+				headers: new Headers({ cookie: cookie }),
+			});
+			if (!session?.user.appUserId) return next(new Error("unauthorized"));
 
-  io.on("connection", (socket) => {
-    socket.on("disconnecting", () => {
-      console.log("User websocket disconnecting");
-      leaveAllMaps(socket);
-    });
+			socket.data.userId = session.user.appUserId;
+			console.log("User websocket connected");
+			next();
+		} catch (err) {
+			console.log("Failed websocket authentication", err);
+			next(new Error("unauthorized"));
+		}
+	});
 
-    socket.on("currentMap", async (mapId) => {
-      if (mapId === null) {
-        // null map id means a new untitled map was opened
-        console.log(`User opened a new untitled map`);
-        leaveAllMaps(socket);
-      } else {
-        if (getCurrentMapId(socket) != mapId) {
-          console.log(`User opened map`);
-          leaveAllMaps(socket);
-          socket.join(`${mapId}`);
-        }
+	io.on("connection", (socket) => {
+		socket.on("disconnecting", () => {
+			console.log("User websocket disconnecting");
+			leaveAllMaps(socket);
+		});
 
-        // Tell the user about who has the lock (or null if the map is unlocked)
-        const user = await getUserWithLockOrNull(mapId);
-        socket.emit("mapLock", {
-          mapId,
-          userId: user?.id ?? null,
-          userInitials: user?.initials ?? null,
-        });
-      }
-    });
-  });
-}
+		socket.on("currentMap", async (mapId) => {
+			if (mapId === null) {
+				// null map id means a new untitled map was opened
+				console.log(`User opened a new untitled map`);
+				leaveAllMaps(socket);
+			} else {
+				if (getCurrentMapId(socket) != mapId) {
+					console.log(`User opened map`);
+					leaveAllMaps(socket);
+					socket.join(`${mapId}`);
+				}
+
+				// Tell the user about who has the lock (or null if the map is unlocked)
+				const user = await getUserWithLockOrNull(mapId);
+				socket.emit("mapLock", {
+					mapId,
+					userId: user?.id ?? null,
+					userInitials: user?.initials ?? null,
+				});
+			}
+		});
+	});
+};
 
 /**
  * For a given socket belonging to a user, return the map ID they are currently viewing or null.
  */
 const getCurrentMapId = (userSocket: Socket): number | null => {
-  // A user is always in a 'room' with the name of its socket ID, and also may be in a room with the
-  // name of the map ID they are currently viewing (if they are viewing a map)
-  const currentMaps = [...userSocket.rooms].filter(
-    (room) => room !== userSocket.id // ignore socket ID room which a socket is always in
-  );
+	// A user is always in a 'room' with the name of its socket ID, and also may be in a room with the
+	// name of the map ID they are currently viewing (if they are viewing a map)
+	const currentMaps = [...userSocket.rooms].filter(
+		(room) => room !== userSocket.id, // ignore socket ID room which a socket is always in
+	);
 
-  if (currentMaps.length === 0) {
-    return null;
-  }
+	if (currentMaps.length === 0) {
+		return null;
+	}
 
-  // a user should only be in one map
-  return Number(currentMaps[0]);
+	// a user should only be in one map
+	return Number(currentMaps[0]);
 };
 
 /**
  * This should only be up to 1 map, but if something went wrong, this should leave all maps anyway.
  */
 const leaveAllMaps = (userSocket: Socket) => {
-  [...userSocket.rooms]
-    .filter((room) => room !== userSocket.id)
-    .forEach((mapId) => {
-      userSocket.leave(mapId);
-      maybeUnlock(Number(mapId), userSocket.data.userId);
-    });
+	[...userSocket.rooms]
+		.filter((room) => room !== userSocket.id)
+		.forEach((mapId) => {
+			userSocket.leave(mapId);
+			maybeUnlock(Number(mapId), userSocket.data.userId);
+		});
 };

@@ -9,22 +9,24 @@ In order to implement simultaneous editing to shared maps we will need to be abl
 We also need a way of immediately sending updates from the BE back to FE clients when changes are made, probably by using the WebSocket architecture created in [this PR](https://github.com/DigitalCommons/land-explorer-front-end/pull/310). We will need to investigate how this impacts the load on our servers, and also carefully think about when we want to use WebSockets vs standard HTTP requests.
 
 The following is the start of a list of endpoints needed that will impact all Viewers/Editors:
-* Markers - CRUD functions on coords, name, description
-* Lines - CRUD functions on start/end coords, name, description
-* Polys - CRUD functions on each coord (including the number of coords), name, description
-* Map name - Perhaps only editable by the map owner
+
+- Markers - CRUD functions on coords, name, description
+- Lines - CRUD functions on start/end coords, name, description
+- Polys - CRUD functions on each coord (including the number of coords), name, description
+- Map name - Perhaps only editable by the map owner
 
 The following is the start of a list of endpoints needed that will be unique for each map Viewer/Editors:
-* Zoom level
-* Map position
-* Layers visible
-* Search marker (or maybe change the way this works, so that it's just stored on the FE)
+
+- Zoom level
+- Map position
+- Layers visible
+- Search marker (or maybe change the way this works, so that it's just stored on the FE)
 
 This is a big project. Our agreed approach is that we will start to move strategically in this direction. When the opportunity arises within other work to create one or more of these endpoints, we will do this. It is unlikely we'll be able to get through all of these without specific funding at some point. We **need** to include unit tests in estimates so that we have full coverage of new features in this area. Any design will be complex and very susceptible to bugs.
 
 # Unit Test Coverage
 
-There is very low unit test coverage across LX. Our intention is to add unit tests to all new functionality. It is imperative that unit testing is costed into new projects. This means Developers adding unit test time to their estimates and Product folk ensuring this is included. 
+There is very low unit test coverage across LX. Our intention is to add unit tests to all new functionality. It is imperative that unit testing is costed into new projects. This means Developers adding unit test time to their estimates and Product folk ensuring this is included.
 
 **FAQ**
 

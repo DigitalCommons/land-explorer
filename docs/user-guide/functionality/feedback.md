@@ -13,6 +13,3 @@ While using the [Land Ownership layer ](left-toolbar/data-layers/land-ownership/
 If you'd like to stop this popup from showing in the future, just tick the 'Don't show this again' checkbox.
 
 <figure><img src="../.gitbook/assets/feedbackdontshow.png" alt=""><figcaption></figcaption></figure>
-
-
-

@@ -1,0 +1,85 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"ignoreUnknown": false
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab"
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"a11y": {
+				"useKeyWithClickEvents": "warn",
+				"noStaticElementInteractions": "warn",
+				"useGenericFontNames": "warn",
+				"noLabelWithoutControl": "warn",
+				"useSemanticElements": "warn",
+				"useKeyWithMouseEvents": "warn",
+				"useAltText": "warn",
+				"noSvgWithoutTitle": "warn",
+				"useButtonType": "warn",
+				"noAmbiguousAnchorText": "warn",
+				"useValidAnchor": "warn"
+			},
+			"correctness": {
+				"useExhaustiveDependencies": "warn",
+				"noUnreachable": "warn",
+				"noInvalidPositionAtImportRule": "warn",
+				"noComponentHookFactories": "warn",
+				"noInnerDeclarations": "warn",
+				"noUnknownProperty": "warn"
+			},
+			"suspicious": {
+				"noArrayIndexKey": "warn",
+				"noDuplicateTestHooks": "warn",
+				"noImplicitAnyLet": "warn",
+				"useIterableCallbackReturn": "warn",
+				"noDoubleEquals": "warn",
+				"noShadowRestrictedNames": "warn",
+				"noDuplicateProperties": "warn"
+			}
+		}
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double"
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"assist": {
+		"enabled": true,
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	},
+	"overrides": [
+		{
+			"includes": [
+				"apps/back-end/config/**",
+				"apps/back-end/migrations/**",
+				"apps/back-end/seeders/**"
+			],
+			"linter": {
+				"rules": {
+					"suspicious": {
+						"noRedundantUseStrict": "off"
+					}
+				}
+			}
+		}
+	]
+}
