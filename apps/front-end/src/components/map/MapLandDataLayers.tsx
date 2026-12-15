@@ -262,6 +262,35 @@ const MapLandDataLayers = () => {
       <Source
         tileJsonSource={{
           type: "vector",
+          url: "mapbox://joolzt.brma-2026",
+        }}
+        id="brma"
+      />
+      <Layer
+        id="brma-fill"
+        type="fill"
+        sourceId="brma"
+        sourceLayer="brma"
+        paint={{ "fill-opacity": 0 }}
+      />
+      <Layer
+        id="brma"
+        type="line"
+        sourceId="brma"
+        sourceLayer="brma"
+        minZoom={6}
+        layout={{
+          visibility: "visible",
+        }}
+        paint={{
+          "line-color": "hsla(20, 90%, 50%, 0.4)",
+          "line-width": 3,
+          "line-opacity": landDataLayers.indexOf("brma") !== -1 ? 1 : 0,
+        }}
+      />
+      <Source
+        tileJsonSource={{
+          type: "vector",
           url: "mapbox://joolzt.wards-2026",
         }}
         id="wards"

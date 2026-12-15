@@ -65,6 +65,8 @@ Using this layer you can view land that has not been registered with the Land Re
 
 **Counties**: Administrative areas of England.
 
+**Broad Rental Market Areas**: Areas used by the Valuation Office Agency and Rent Officers Wales to set Local Housing Allowance rates. England and Wales only.
+
 ### Adding your own layers
 
 It is also possible to add your own layers to [LandExplorer](https://app.landexplorer.coop). These can be from public datasets or private datasets, and can be made available to specific user groups, or to everyone. See [Collaborative Mapping](../../collaborative-mapping/) for more detail.

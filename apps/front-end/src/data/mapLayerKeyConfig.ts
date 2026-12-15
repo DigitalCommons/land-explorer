@@ -223,6 +223,12 @@ const layers: Record<string, LayerKeyConfig> = {
       "Devolved Powers": "hsl(320,97%,50%)",
     },
   },
+  brma: {
+    name: "Broad Rental Market Areas",
+    data: {
+      "Broad Rental Market Area": "hsl(20, 90%, 50%)",
+    },
+  },
   all: {
     name: "Land Ownership",
     data: {
