@@ -13,7 +13,7 @@ const MapLandDataLayers = () => {
       <Source
         tileJsonSource={{
           type: "vector",
-          url: "mapbox://joolzt.ay7acj73,joolzt.9edhyytu,joolzt.6dd4p92w,joolzt.50odxxr1,joolzt.cpacrvmx,joolzt.c3j1rh4t,joolzt.greenbelt-2026,joolzt.4i2tzpgj,kingmob.8cgpa2xi,joolzt.flood-risk-zone",
+          url: "mapbox://joolzt.alc-2026,joolzt.9edhyytu,joolzt.6dd4p92w,joolzt.50odxxr1,joolzt.cpacrvmx,joolzt.c3j1rh4t,joolzt.greenbelt-2026,joolzt.4i2tzpgj,kingmob.8cgpa2xi,joolzt.flood-risk-zone",
         }}
         id="composite"
       />
@@ -21,7 +21,7 @@ const MapLandDataLayers = () => {
         id="provisional-agricultural-land-ab795l"
         type="fill"
         sourceId="composite"
-        sourceLayer="Provisional_Agricultural_Land-ab795l"
+        sourceLayer="alc"
         minZoom={9}
         layout={{
           visibility: "visible",
