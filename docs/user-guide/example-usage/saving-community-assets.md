@@ -30,11 +30,8 @@ Start with a single address you already know is owned by the organisation you're
 
 **Resources**
 
-* [What Works: Successful Community Pubs](https://www.tnlcommunityfund.org.uk/media/insights/documents/Research-Report-5-Pubs-DIGITAL-1.pdf?mtime=20200306114520\&focal=none) by Power to Change 2017
-* [Community Shops ](https://plunkett.co.uk/wp-content/uploads/Better-Business-Report-Community-Shops.pdf)by Plunkett Foundation 2021
-* [Community Pubs](https://plunkett.co.uk/wp-content/uploads/Plunkett-Foundation-Better-Business-Report-2021-Community-Pubs.pdf) by Plunkett Foundation 2021
-* [Community business success guide to cafes](https://www.powertochange.org.uk/wp-content/uploads/2018/06/PTC_Cafes_A5_AW-1.pdf) by Power to Change 2018
-* [Village Halls, Rural Community Hubs and Buildings](https://www.powertochange.org.uk/wp-content/uploads/2018/08/Village-halls-open-call-report-Final.pdf) by Power to Change 2018
-
-
-
+- [What Works: Successful Community Pubs](https://www.tnlcommunityfund.org.uk/media/insights/documents/Research-Report-5-Pubs-DIGITAL-1.pdf?mtime=20200306114520\&focal=none) by Power to Change 2017
+- [Community Shops ](https://plunkett.co.uk/wp-content/uploads/Better-Business-Report-Community-Shops.pdf)by Plunkett Foundation 2021
+- [Community Pubs](https://plunkett.co.uk/wp-content/uploads/Plunkett-Foundation-Better-Business-Report-2021-Community-Pubs.pdf) by Plunkett Foundation 2021
+- [Community business success guide to cafes](https://www.powertochange.org.uk/wp-content/uploads/2018/06/PTC_Cafes_A5_AW-1.pdf) by Power to Change 2018
+- [Village Halls, Rural Community Hubs and Buildings](https://www.powertochange.org.uk/wp-content/uploads/2018/08/Village-halls-open-call-report-Final.pdf) by Power to Change 2018

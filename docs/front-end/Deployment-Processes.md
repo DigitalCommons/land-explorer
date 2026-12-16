@@ -25,8 +25,8 @@ You can also deploy code to the staging server manually, which may be necessary 
 1. Have your public ssh key added to the ssh file on the server.
 1. `ssh root@<hetzner-server-ip>`
 1. Navigate to the directory of the codebase being deployed e.g. `cd land-explorer-static` or `cd land-explorer-front-end` or `cd land-explorer-back-end`.
-    1. `git status` to check we are in the correct branch (e.g. 'main' on production)
-    1. `bash scripts/deploy.sh`. This will pull the latest code, build/transpile it, run any outstanding migration scripts, and reload the server.
-    1. Sometimes it's worth checking `git log` that your commit has actually been pulled.
+   1. `git status` to check we are in the correct branch (e.g. 'main' on production)
+   1. `bash scripts/deploy.sh`. This will pull the latest code, build/transpile it, run any outstanding migration scripts, and reload the server.
+   1. Sometimes it's worth checking `git log` that your commit has actually been pulled.
 
 If you are doing a release and there are changes to the Property Boundaries Service too, make sure to deploy there too! See the [PBS documentation](https://digitalcommons.github.io/property-boundaries-service/deployment/#subsequent-updates) for details on how to do this.

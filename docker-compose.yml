@@ -32,7 +32,18 @@ services:
       - mysql_data:/var/lib/mysql
       - ./apps/back-end/docker/mysql-init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--protocol=TCP", "-uroot", "-p${MYSQL_ROOT_PASSWORD}", "--silent"]
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "127.0.0.1",
+          "--protocol=TCP",
+          "-uroot",
+          "-p${MYSQL_ROOT_PASSWORD}",
+          "--silent",
+        ]
       interval: 5s
       timeout: 5s
       retries: 30
@@ -53,10 +64,20 @@ services:
       start_period: 10s
 
   be-migrate:
-    build: { context: ., dockerfile: apps/back-end/Dockerfile, args: { NODE_VERSION: "24" } }
+    build:
+      {
+        context: .,
+        dockerfile: apps/back-end/Dockerfile,
+        args: { NODE_VERSION: "24" },
+      }
     # Seeding is idempotent (seederStorage: sequelize tracks applied seeders).
     # SEED_DEMO_DATA=true on dev only; PR previews inherit it and self-seed.
-    command: ["sh", "-c", "npx sequelize-cli db:create || true; npx sequelize-cli db:migrate; if [ \"$$SEED_DEMO_DATA\" = true ]; then npx sequelize-cli db:seed:all; fi"]
+    command:
+      [
+        "sh",
+        "-c",
+        'npx sequelize-cli db:create || true; npx sequelize-cli db:migrate; if [ "$$SEED_DEMO_DATA" = true ]; then npx sequelize-cli db:seed:all; fi',
+      ]
     environment:
       NODE_ENV: production
       SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
@@ -69,7 +90,12 @@ services:
     restart: "no"
 
   back-end:
-    build: { context: ., dockerfile: apps/back-end/Dockerfile, args: { NODE_VERSION: "24" } }
+    build:
+      {
+        context: .,
+        dockerfile: apps/back-end/Dockerfile,
+        args: { NODE_VERSION: "24" },
+      }
     environment:
       NODE_ENV: production
       PORT: "4000"
@@ -94,10 +120,20 @@ services:
       be-migrate: { condition: service_completed_successfully }
 
   pbs-migrate:
-    build: { context: ., dockerfile: apps/property-boundaries-service/Dockerfile, args: { NODE_VERSION: "24" } }
+    build:
+      {
+        context: .,
+        dockerfile: apps/property-boundaries-service/Dockerfile,
+        args: { NODE_VERSION: "24" },
+      }
     # SEED_DEMO_DATA=true
     #   will seed the Penryn demo dataset for small real data - see seeders/
-    command: ["sh", "-c", "npx sequelize-cli db:create || true; npx sequelize-cli db:migrate; if [ \"$$SEED_DEMO_DATA\" = true ]; then npx sequelize-cli db:seed:all; fi"]
+    command:
+      [
+        "sh",
+        "-c",
+        'npx sequelize-cli db:create || true; npx sequelize-cli db:migrate; if [ "$$SEED_DEMO_DATA" = true ]; then npx sequelize-cli db:seed:all; fi',
+      ]
     environment:
       NODE_ENV: production
       SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
@@ -109,7 +145,12 @@ services:
     restart: "no"
 
   pbs:
-    build: { context: ., dockerfile: apps/property-boundaries-service/Dockerfile, args: { NODE_VERSION: "24" } }
+    build:
+      {
+        context: .,
+        dockerfile: apps/property-boundaries-service/Dockerfile,
+        args: { NODE_VERSION: "24" },
+      }
     environment:
       NODE_ENV: production
       PORT: "4000"
@@ -146,7 +187,12 @@ services:
   # Only runs if SEED_DEMO_DATA=true - so for PR builds and dev
   pbs-index:
     image: curlimages/curl:8.11.1
-    command: ["sh", "-c", "if [ \"$$SEED_DEMO_DATA\" = true ]; then curl -sf --retry 30 --retry-connrefused --retry-delay 5 \"http://$$PBS_HOST:4000/run-pipeline?startAtTask=updateProprietors&stopBeforeTask=downloadInspire&secret=$$SECRET\"; fi"]
+    command:
+      [
+        "sh",
+        "-c",
+        'if [ "$$SEED_DEMO_DATA" = true ]; then curl -sf --retry 30 --retry-connrefused --retry-delay 5 "http://$$PBS_HOST:4000/run-pipeline?startAtTask=updateProprietors&stopBeforeTask=downloadInspire&secret=$$SECRET"; fi',
+      ]
     environment:
       SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
       PBS_HOST: ${SERVICE_NAME_PBS:-pbs}

@@ -1,49 +1,52 @@
 import { combineReducers } from "redux";
-import MenuReducer from "./MenuReducer";
-import LeftPaneReducer from "./LeftPaneReducer";
-import ModalReducer from "./ModalReducer";
-import MapReducer from "./MapReducer";
-import MapBaseLayerReducer from "./MapBaseLayerReducer";
-import LandDataLayersReducer from "./LandDataLayersReducer";
-import UserReducer from "./UserReducer";
+import type { Action } from "../types";
+import ConnectivityReducer from "./ConnectivityReducer";
+import DataGroupsReducer from "./DataGroupsReducer";
+import DrawingsReducer from "./DrawingsReducer";
 import InformationReducer from "./InformationReducer";
 import InformationSectionsReducer from "./InformationSectionsReducer";
-import MarkersReducer from "./MarkersReducer";
-import DrawingsReducer from "./DrawingsReducer";
-import ReadOnlyReducer from "./ReadOnlyReducer";
-import MyMapsReducer from "./MyMapsReducer";
-import MapMetaReducer from "./MapMetaReducer";
+import LandDataLayersReducer from "./LandDataLayersReducer";
 import LandOwnershipReducer from "./LandOwnershipReducer";
-import DataGroupsReducer from "./DataGroupsReducer";
-import ConnectivityReducer from "./ConnectivityReducer";
+import LeftPaneReducer from "./LeftPaneReducer";
+import MapBaseLayerReducer from "./MapBaseLayerReducer";
+import MapMetaReducer from "./MapMetaReducer";
+import MapReducer from "./MapReducer";
+import MarkersReducer from "./MarkersReducer";
+import MenuReducer from "./MenuReducer";
+import ModalReducer from "./ModalReducer";
+import MyMapsReducer from "./MyMapsReducer";
+import ReadOnlyReducer from "./ReadOnlyReducer";
 import SearchReducer from "./SearchReducer";
-import { Action } from "../types";
+import UserReducer from "./UserReducer";
 
 const appReducer = combineReducers({
-  menu: MenuReducer,
-  leftPane: LeftPaneReducer,
-  modal: ModalReducer,
-  map: MapReducer,
-  mapBaseLayer: MapBaseLayerReducer,
-  landDataLayers: LandDataLayersReducer,
-  markers: MarkersReducer,
-  user: UserReducer,
-  information: InformationReducer,
-  informationSections: InformationSectionsReducer,
-  drawings: DrawingsReducer,
-  readOnly: ReadOnlyReducer,
-  myMaps: MyMapsReducer,
-  mapMeta: MapMetaReducer,
-  landOwnership: LandOwnershipReducer,
-  dataGroups: DataGroupsReducer,
-  connectivity: ConnectivityReducer,
-  search: SearchReducer,
+	menu: MenuReducer,
+	leftPane: LeftPaneReducer,
+	modal: ModalReducer,
+	map: MapReducer,
+	mapBaseLayer: MapBaseLayerReducer,
+	landDataLayers: LandDataLayersReducer,
+	markers: MarkersReducer,
+	user: UserReducer,
+	information: InformationReducer,
+	informationSections: InformationSectionsReducer,
+	drawings: DrawingsReducer,
+	readOnly: ReadOnlyReducer,
+	myMaps: MyMapsReducer,
+	mapMeta: MapMetaReducer,
+	landOwnership: LandOwnershipReducer,
+	dataGroups: DataGroupsReducer,
+	connectivity: ConnectivityReducer,
+	search: SearchReducer,
 });
 
 type RootState = ReturnType<typeof appReducer>;
 
-const rootReducer = (state: RootState | undefined, action: Action): RootState => {  
-  return appReducer(state, action);
+const rootReducer = (
+	state: RootState | undefined,
+	action: Action,
+): RootState => {
+	return appReducer(state, action);
 };
 
 export default rootReducer;

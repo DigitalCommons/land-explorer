@@ -1,4 +1,5 @@
-import { LngLat } from "./types";
+import type { LngLat } from "./types";
+
 /*
     PROD
         if doing a production build, change to true
@@ -14,66 +15,66 @@ import { LngLat } from "./types";
 */
 
 type Constants = {
-  DEV_MODE: boolean;
-  ROOT_URL: string | undefined;
-  OS_KEY: string | undefined;
-  GEOCODER_TOKEN: string | undefined;
-  MAPBOX_TOKEN: string | undefined;
-  USE_OS_TILES: boolean;
-  MAP_BOUNDS: [LngLat, LngLat];
-  LAND_DATA_LAYER_ZOOM_LEVEL: number;
-  PROPERTY_BOUNDARIES_ZOOM_LEVELS: {
-    all: number;
-    pending: number;
-    localAuthority: number;
-    churchOfEngland: number;
-    socialHousing: number;
-    unregistered: number;
-  };
-  MAP_ACCESS_READ_ONLY: number;
-  MAP_ACCESS_OWNER: number;
-  MAP_ACCESS_READ_WRITE: number;
-  DATAGROUP_ACCESS_READ_ONLY: number;
-  DATAGROUP_ACCESS_READ_WRITE: number;
-  MIXPANEL_TOKEN: string | undefined;
-  USER_GUIDE_URL: string;
-  LAND_OWNERSHIP_PROCESS_URL: string;
-  TIERS_URL: string;
+	DEV_MODE: boolean;
+	ROOT_URL: string | undefined;
+	OS_KEY: string | undefined;
+	GEOCODER_TOKEN: string | undefined;
+	MAPBOX_TOKEN: string | undefined;
+	USE_OS_TILES: boolean;
+	MAP_BOUNDS: [LngLat, LngLat];
+	LAND_DATA_LAYER_ZOOM_LEVEL: number;
+	PROPERTY_BOUNDARIES_ZOOM_LEVELS: {
+		all: number;
+		pending: number;
+		localAuthority: number;
+		churchOfEngland: number;
+		socialHousing: number;
+		unregistered: number;
+	};
+	MAP_ACCESS_READ_ONLY: number;
+	MAP_ACCESS_OWNER: number;
+	MAP_ACCESS_READ_WRITE: number;
+	DATAGROUP_ACCESS_READ_ONLY: number;
+	DATAGROUP_ACCESS_READ_WRITE: number;
+	MIXPANEL_TOKEN: string | undefined;
+	USER_GUIDE_URL: string;
+	LAND_OWNERSHIP_PROCESS_URL: string;
+	TIERS_URL: string;
 };
 
 const constants: Constants = {
-  DEV_MODE: import.meta.env.DEV,
-  ROOT_URL: import.meta.env.VITE_ROOT_URL ?? "",
-  OS_KEY: import.meta.env.VITE_OS_KEY,
-  GEOCODER_TOKEN: import.meta.env.VITE_GEOCODER_TOKEN,
-  MAPBOX_TOKEN: import.meta.env.VITE_MAPBOX_TOKEN,
-  USE_OS_TILES: true,
-  MAP_BOUNDS: [
-    { lat: 48.92789850164277, lng: -11.238012966001804 },
-    {
-      lat: 61.59762543319033,
-      lng: 2.7726241015535606,
-    },
-  ],
-  LAND_DATA_LAYER_ZOOM_LEVEL: 9,
-  PROPERTY_BOUNDARIES_ZOOM_LEVELS: {
-    all: 15,
-    pending: 15,
-    localAuthority: 14,
-    churchOfEngland: 13,
-    socialHousing: 13,
-    unregistered: 13,
-  },
-  // These values match up with the backend UserMapAccess enum
-  MAP_ACCESS_READ_ONLY: 1,
-  MAP_ACCESS_OWNER: 2,
-  MAP_ACCESS_READ_WRITE: 3,
-  DATAGROUP_ACCESS_READ_ONLY: 1,
-  DATAGROUP_ACCESS_READ_WRITE: 3,
-  MIXPANEL_TOKEN: import.meta.env.VITE_MIXPANEL_TOKEN,
-  USER_GUIDE_URL: import.meta.env.VITE_USER_GUIDE_URL,
-  LAND_OWNERSHIP_PROCESS_URL: import.meta.env.VITE_LAND_OWNERSHIP_PROCESS_URL,
-  TIERS_URL: import.meta.env.VITE_TIERS_URL
+	DEV_MODE: import.meta.env.DEV,
+	ROOT_URL: import.meta.env.VITE_ROOT_URL ?? "",
+	OS_KEY: import.meta.env.VITE_OS_KEY,
+	GEOCODER_TOKEN: import.meta.env.VITE_GEOCODER_TOKEN,
+	MAPBOX_TOKEN: import.meta.env.VITE_MAPBOX_TOKEN,
+	USE_OS_TILES: true,
+	MAP_BOUNDS: [
+		{ lat: 48.92789850164277, lng: -11.238012966001804 },
+		{
+			lat: 61.59762543319033,
+			lng: 2.7726241015535606,
+		},
+	],
+	LAND_DATA_LAYER_ZOOM_LEVEL: 9,
+	PROPERTY_BOUNDARIES_ZOOM_LEVELS: {
+		all: 15,
+		pending: 15,
+		localAuthority: 14,
+		churchOfEngland: 13,
+		socialHousing: 13,
+		unregistered: 13,
+	},
+	// These values match up with the backend UserMapAccess enum
+	MAP_ACCESS_READ_ONLY: 1,
+	MAP_ACCESS_OWNER: 2,
+	MAP_ACCESS_READ_WRITE: 3,
+	DATAGROUP_ACCESS_READ_ONLY: 1,
+	DATAGROUP_ACCESS_READ_WRITE: 3,
+	MIXPANEL_TOKEN: import.meta.env.VITE_MIXPANEL_TOKEN,
+	USER_GUIDE_URL: import.meta.env.VITE_USER_GUIDE_URL,
+	LAND_OWNERSHIP_PROCESS_URL: import.meta.env.VITE_LAND_OWNERSHIP_PROCESS_URL,
+	TIERS_URL: import.meta.env.VITE_TIERS_URL,
 };
 
 export const VERSION = "1.1";

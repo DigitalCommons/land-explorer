@@ -1,9 +1,9 @@
 "use strict";
 
 module.exports = {
-  async up(queryInterface, Sequelize) {
-    await queryInterface.sequelize.query(
-      `CREATE TABLE land_ownerships (
+	async up(queryInterface, Sequelize) {
+		await queryInterface.sequelize.query(
+			`CREATE TABLE land_ownerships (
         id int NOT NULL AUTO_INCREMENT,
         title_no varchar(255) NOT NULL,
         tenure varchar(255) NOT NULL,
@@ -46,10 +46,10 @@ module.exports = {
         PRIMARY KEY (id),
         UNIQUE KEY title_no (title_no),
         KEY proprietor_name_1 (proprietor_name_1(255))
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
-    );
-  },
-  async down(queryInterface, Sequelize) {
-    await queryInterface.sequelize.query(`DROP TABLE land_ownerships`);
-  },
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+		);
+	},
+	async down(queryInterface, Sequelize) {
+		await queryInterface.sequelize.query(`DROP TABLE land_ownerships`);
+	},
 };

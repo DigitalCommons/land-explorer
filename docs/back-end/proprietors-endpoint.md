@@ -28,10 +28,10 @@ GET /api/proprietors?searchTerm=Acme&page=1&pageSize=10
 
 ```json
 {
-  "results": [{ "id": "abc123", "proprietorName": "Acme Ltd" }],
-  "page": 1,
-  "pageSize": 10,
-  "totalResults": 42
+	"results": [{ "id": "abc123", "proprietorName": "Acme Ltd" }],
+	"page": 1,
+	"pageSize": 10,
+	"totalResults": 42
 }
 ```
 
@@ -47,8 +47,8 @@ GET /api/proprietors?searchTerm=Acme&page=1&pageSize=10
 
 ## Implementation
 
-| File                                                                                                     | Role                                                      |
+| File                                                                                                         | Role                                                      |
 | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| [src/routes/proprietors/proprietors.ts](../../apps/back-end/src/routes/proprietors/proprietors.ts)         | Route definition, input validation, client-abort handling |
-| [src/clients/pbs/proprietors.ts](../../apps/back-end/src/clients/pbs/proprietors.ts)                       | `searchProprietors()` - axios call to PBS `/proprietors`  |
+| [src/routes/proprietors/proprietors.ts](../../apps/back-end/src/routes/proprietors/proprietors.ts)           | Route definition, input validation, client-abort handling |
+| [src/clients/pbs/proprietors.ts](../../apps/back-end/src/clients/pbs/proprietors.ts)                         | `searchProprietors()` - axios call to PBS `/proprietors`  |
 | [src/routes/proprietors/proprietors.test.ts](../../apps/back-end/src/routes/proprietors/proprietors.test.ts) | Unit tests                                                |

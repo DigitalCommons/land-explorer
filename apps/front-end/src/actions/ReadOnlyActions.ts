@@ -10,23 +10,23 @@ import type { AppThunk } from "@/store";
  * - the map is locked by another user
  */
 export const updateReadOnly = (): AppThunk => {
-  return (dispatch, getState) => {
-    const { isSnapshot, writeAccess } = getState().mapMeta;
-    const isOnline = getState().connectivity.isOnline;
-    const isLockedByOtherUser =
-      getState().mapMeta.lockedByOtherUserInitials !== null;
+	return (dispatch, getState) => {
+		const { isSnapshot, writeAccess } = getState().mapMeta;
+		const isOnline = getState().connectivity.isOnline;
+		const isLockedByOtherUser =
+			getState().mapMeta.lockedByOtherUserInitials !== null;
 
-    // Update the read-only state based on the conditions
-    if (
-      !isOnline ||
-      isSnapshot ||
-      !writeAccess ||
-      isMobile ||
-      isLockedByOtherUser
-    ) {
-      dispatch({ type: "READ_ONLY_ON" });
-    } else {
-      dispatch({ type: "READ_ONLY_OFF" });
-    }
-  };
+		// Update the read-only state based on the conditions
+		if (
+			!isOnline ||
+			isSnapshot ||
+			!writeAccess ||
+			isMobile ||
+			isLockedByOtherUser
+		) {
+			dispatch({ type: "READ_ONLY_ON" });
+		} else {
+			dispatch({ type: "READ_ONLY_OFF" });
+		}
+	};
 };

@@ -14,12 +14,11 @@ internal API route, so the key itself never reaches the browser.
 
 We currently have three separate OS keys in play, on two different OS accounts:
 
-| Var                          | Where           | Account                                        | Used?                                          |
-| ----------------------------- | --------------- | ----------------------------------------------- | ----------------------------------------------- |
-| `VITE_OS_KEY`                 | front-end       | the OS account in **Bitwarden**                 | yes - map tile layer (see `mapSources.ts`)      |
-| `OS_NGD_API_KEY` (PBS)        | back-end (PBS)  | unknown account     | rarely - only by the one-off `initialise-unregistered-land-layer.ts` script, not run as part of the regular pipeline - this is a **premium-plan** API endpoint |
+| Var                    | Where          | Account                         | Used?                                                                                                                                                          |
+| ---------------------- | -------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_OS_KEY`          | front-end      | the OS account in **Bitwarden** | yes - map tile layer (see `mapSources.ts`)                                                                                                                     |
+| `OS_NGD_API_KEY` (PBS) | back-end (PBS) | unknown account                 | rarely - only by the one-off `initialise-unregistered-land-layer.ts` script, not run as part of the regular pipeline - this is a **premium-plan** API endpoint |
 
+The "unknown account" key (PBS's `OS_NGD_API_KEY`) is linked to an OS account we don't have login details for.
 
-The "unknown account" key (PBS's `OS_NGD_API_KEY`) is linked to an OS account we don't have login details for. 
 - `OS_NGD_API_KEY` in PBS is part of a one off script so isn't used as part of day to day operation. If we ever need this script again we might need to upgrade the new OS account to premium and replace this key.
-    

@@ -18,8 +18,6 @@ For privately owned properties you can find ownership information by taking the 
 
 <figure><img src="../../../../.gitbook/assets/lo-ug-3.png" alt=""><figcaption></figcaption></figure>
 
-
-
 The 'Check for Other Properties' button will search the database to find other properties that are owned by the same proprietor.
 
 <figure><img src="../../../../.gitbook/assets/lo-ug-4.png" alt=""><figcaption></figcaption></figure>
@@ -33,4 +31,3 @@ There is a third option for Land Ownership, and that is land for which the owner
 You can view unregistered land across England and Wales using the Unregistered Land layer. This will appear highlighted in a different colour as per the key.
 
 <figure><img src="../../../../.gitbook/assets/lo-ug-5.png" alt=""><figcaption></figcaption></figure>
-

@@ -3,17 +3,17 @@ import { pbsClient } from "./client";
 export type OwnershipPolygon = { polyId: number; geom: unknown };
 
 export type ProprietorOwnership = {
-  titleNumber: string;
-  address: string | null;
-  polygons: OwnershipPolygon[];
+	titleNumber: string;
+	address: string | null;
+	polygons: OwnershipPolygon[];
 };
 
 export type ProprietorOwnershipsResponse = {
-  proprietorName: string | null;
-  companyRegNumber: string | null;
-  year: number;
-  ownerships: ProprietorOwnership[];
-  totalResults: number;
+	proprietorName: string | null;
+	companyRegNumber: string | null;
+	year: number;
+	ownerships: ProprietorOwnership[];
+	totalResults: number;
 };
 
 /**
@@ -27,18 +27,18 @@ export type ProprietorOwnershipsResponse = {
  * @param signal optional AbortSignal to cancel the request
  */
 export const getProprietorOwnerships = async (
-  year: number,
-  proprietorName: string | undefined,
-  companyRegNo: string | undefined,
-  signal?: AbortSignal,
+	year: number,
+	proprietorName: string | undefined,
+	companyRegNo: string | undefined,
+	signal?: AbortSignal,
 ): Promise<ProprietorOwnershipsResponse> => {
-  const response = await pbsClient.get("/proprietors/ownerships", {
-    params: {
-      year,
-      proprietorName,
-      companyRegistrationNo: companyRegNo,
-    },
-    signal,
-  });
-  return response.data;
+	const response = await pbsClient.get("/proprietors/ownerships", {
+		params: {
+			year,
+			proprietorName,
+			companyRegistrationNo: companyRegNo,
+		},
+		signal,
+	});
+	return response.data;
 };

@@ -12,8 +12,8 @@ Within a Bespoke Data Layer you can have markers, lines and polygons, all with n
 
 To create a User Group & Data Group in [LandExplorer](https://app.landexplorer.coop), you will need:
 
-* A list of all the people you would like to be able to access the data. Each person will need to create a [LandExplorer](https://app.landexplorer.coop) account.
-* A list of all the elements you would like, organised into groups. For example, one group using [LandExplorer](https://app.landexplorer.coop) have created markers and polygons representing different community growing spaces in Wales. They are grouped into 'Community Gardens', 'Allotments', 'Community Orchards' etc.
+- A list of all the people you would like to be able to access the data. Each person will need to create a [LandExplorer](https://app.landexplorer.coop) account.
+- A list of all the elements you would like, organised into groups. For example, one group using [LandExplorer](https://app.landexplorer.coop) have created markers and polygons representing different community growing spaces in Wales. They are grouped into 'Community Gardens', 'Allotments', 'Community Orchards' etc.
 
 <figure><img src="../../.gitbook/assets/Screenshot from 2024-05-08 14-26-58.png" alt=""><figcaption></figcaption></figure>
 
@@ -25,10 +25,10 @@ There are two key ways that data in Bespoke Data Layers can be created and edite
 
 To import data into a Bespoke Data Layer will require support from the support team. We can import markers, lines and polygons with names and descriptions. We'll need a json, csv or data file that includes the following headings:
 
-* Element Name
-* Element Description
-* (for markers) A single location, address or coordinates
-* (for lines and polygons) A set of coordinates
+- Element Name
+- Element Description
+- (for markers) A single location, address or coordinates
+- (for lines and polygons) A set of coordinates
 
 Our support team can work technical magic, even if your data is messy or incomplete. So do [get in touch](mailto:landexplorer@digitalcommons.coop) to explore further.
 
