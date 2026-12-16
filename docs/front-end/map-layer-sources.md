@@ -11,7 +11,7 @@ Source files are backed up on the storage box under `mapbox-layer-sources`.
 | Agricultural Land Classification | joolzt.ay7acj73 | Provisional_Agricultural_Land-ab795l | 2018-05-17 | Natural England | | | |
 | Soils | joolzt.9edhyytu | NATIONAL_FOREST_ESTATE_SOIL_G-18j2ga | 2018-05-17 | Forestry Commission | | | |
 | Greenbelt | joolzt.greenbelt-2026 | greenbelt | 2026-12-09 | planning.data.gov.uk | https://www.planning.data.gov.uk/dataset/green-belt | 2026-12-09 | OGL v3.0 |
-| Brownfield | joolzt.4i2tzpgj | NCC_Brownfield_Sites | 2018-05-30 | planning.data.gov.uk | | | |
+| Brownfield | joolzt.4i2tzpgj | NCC_Brownfield_Sites | 2018-05-30 | Newcastle City Council (Newcastle only) | | | |
 | Wards (and unitary electoral divisions) | joolzt.wards-2026 | wards | 2026-12-02 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Counties | joolzt.county-2026 | county | 2026-12-01 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Westminster constituencies | joolzt.westminster-2026 | westminster | 2026-12-02 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
@@ -19,6 +19,8 @@ Source files are backed up on the storage box under `mapbox-layer-sources`.
 | London Assembly constituencies | joolzt.london-2026 | london | 2026-12-03 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Scottish Parliament regions and Senedd constituencies | joolzt.scotland-wales-2026 | scotland_wales | 2026-12-03 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Parishes and communities | joolzt.parishes-2026 | parishes | 2026-12-04 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
+
+Brownfield: `joolzt.brownfield-2026` (source layer `brownfield`) was uploaded on 2026-12-11 (OGL v3.0) but is not switched on yet. planning.data.gov.uk has site boundaries in [brownfield-site](https://www.planning.data.gov.uk/dataset/brownfield-site) for only 30 councils, mostly in London, and not Newcastle. The national [brownfield-land](https://www.planning.data.gov.uk/dataset/brownfield-land) register has points only, so the new tileset combines boundaries with points for the remaining councils, drawn as dots. Dots give no sense of a site's size or shape, so we are waiting for planning.data.gov.uk to merge the two datasets, as its brownfield-site page says it plans to. The app changes for the dots version are kept in `brownfield-dots-app.patch` with the source files.
 
 ### Other land data layers (not listed in #258)
 
