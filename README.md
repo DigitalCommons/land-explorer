@@ -29,6 +29,13 @@ npm test
 npm run front-end: dev # run one app (also back-end: / pbs:)
 ```
 
+### Formatting and linting
+
+[Biome](https://biomejs.dev/) formats and lints the whole repo. Install the
+Biome VS Code extension, and run `npm run biome-check` (or
+`npm run biome-check:fix`) before pushing. See [docs/biome.md](docs/biome.md),
+including the rules temporarily set to warn because of existing tech debt.
+
 ### Changing an app's dependencies
 
 There is one lockfile: the root package-lock.json. Docker and CI install from

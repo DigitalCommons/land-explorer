@@ -11,6 +11,3 @@ The default base layer tileset is the topographical view. The following image sh
 Optionally you can change to an aerial tileset that displays satellite imagery. The following image shows the same area of Sherwood Forest with the aerial view.
 
 <figure><img src="../../.gitbook/assets/Screenshot from 2024-04-16 16-49-46.png" alt=""><figcaption></figcaption></figure>
-
-
-

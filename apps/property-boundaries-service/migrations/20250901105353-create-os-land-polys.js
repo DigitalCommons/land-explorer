@@ -1,12 +1,12 @@
 "use strict";
 
 module.exports = {
-  /**
-   * A table of OS NGD land polygons with spatial index and england_and_wales_id reference.
-   */
-  async up(queryInterface, Sequelize) {
-    await queryInterface.sequelize.query(
-      `CREATE TABLE os_land_polys (
+	/**
+	 * A table of OS NGD land polygons with spatial index and england_and_wales_id reference.
+	 */
+	async up(queryInterface, Sequelize) {
+		await queryInterface.sequelize.query(
+			`CREATE TABLE os_land_polys (
         id int NOT NULL AUTO_INCREMENT,
         geom POLYGON NOT NULL /*!80003 SRID 4326 */,
         england_and_wales_id int NOT NULL,
@@ -16,10 +16,10 @@ module.exports = {
         PRIMARY KEY (id),
         SPATIAL KEY geom (geom),
         KEY england_and_wales_id (england_and_wales_id)
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
-    );
-  },
-  async down(queryInterface, Sequelize) {
-    await queryInterface.sequelize.query(`DROP TABLE os_land_polys`);
-  },
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+		);
+	},
+	async down(queryInterface, Sequelize) {
+		await queryInterface.sequelize.query(`DROP TABLE os_land_polys`);
+	},
 };

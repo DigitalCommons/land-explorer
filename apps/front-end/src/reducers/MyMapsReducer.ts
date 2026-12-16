@@ -1,46 +1,46 @@
-import { Action } from "../types";
+import type { Action } from "../types";
 
 export type MyMap = {
-  eid: number;
-  name: string;
-  access: number;
-  isSnapshot: boolean;
-  sharedWith: {
-    email: string;
-    access: number;
-  }[];
-  viewed: boolean;
-  accessGrantedDate: string;
-  createdDate: string;
-  lastModified: string;
+	eid: number;
+	name: string;
+	access: number;
+	isSnapshot: boolean;
+	sharedWith: {
+		email: string;
+		access: number;
+	}[];
+	viewed: boolean;
+	accessGrantedDate: string;
+	createdDate: string;
+	lastModified: string;
 };
 
 type MyMapsState = {
-  maps: MyMap[];
-  error: boolean;
+	maps: MyMap[];
+	error: boolean;
 };
 
 const INITIAL_STATE: MyMapsState = {
-  maps: [],
-  error: false,
+	maps: [],
+	error: false,
 };
 
 export default (
-  state: MyMapsState = INITIAL_STATE,
-  action: Action
+	state: MyMapsState = INITIAL_STATE,
+	action: Action,
 ): MyMapsState => {
-  switch (action.type) {
-    case "POPULATE_MY_MAPS":
-      return {
-        maps: action.payload as MyMap[],
-        error: false,
-      };
-    case "MY_MAPS_ERROR":
-      return {
-        ...state,
-        error: true,
-      };
-    default:
-      return state;
-  }
+	switch (action.type) {
+		case "POPULATE_MY_MAPS":
+			return {
+				maps: action.payload as MyMap[],
+				error: false,
+			};
+		case "MY_MAPS_ERROR":
+			return {
+				...state,
+				error: true,
+			};
+		default:
+			return state;
+	}
 };

@@ -4,10 +4,10 @@ Use the search bar to quickly find a specific location on the map, or track down
 
 You can search for:
 
-* Addresses and postcodes
-* Towns and places
-* Landmarks and buildings
-* Company names
+- Addresses and postcodes
+- Towns and places
+- Landmarks and buildings
+- Company names
 
 As you type, LandExplorer will show matching results for you to choose from.
 

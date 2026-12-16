@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 
 /**
  * LeftPaneNotification
@@ -13,57 +14,57 @@ import React, { useState } from "react";
  */
 
 type Props = {
-  notificationId: string;
-  notificationType: "info" | "warning" | "error";
-  content: React.ReactNode;
+	notificationId: string;
+	notificationType: "info" | "warning" | "error";
+	content: React.ReactNode;
 };
 
 const LeftPaneNotification = ({
-  notificationId,
-  notificationType,
-  content,
+	notificationId,
+	notificationType,
+	content,
 }: Props) => {
-  const storageKey = `lx.notification.${notificationId}.hidden`;
+	const storageKey = `lx.notification.${notificationId}.hidden`;
 
-  const getStoredValue = () => {
-    try {
-      return sessionStorage.getItem(storageKey) === "true";
-    } catch {
-      return false;
-    }
-  };
+	const getStoredValue = () => {
+		try {
+			return sessionStorage.getItem(storageKey) === "true";
+		} catch {
+			return false;
+		}
+	};
 
-  const [isDismissed, setIsDismissed] = useState(getStoredValue());
+	const [isDismissed, setIsDismissed] = useState(getStoredValue());
 
-  if (isDismissed) {
-    return null;
-  }
+	if (isDismissed) {
+		return null;
+	}
 
-  const handleClose = () => {
-    setIsDismissed(true);
-    try {
-      sessionStorage.setItem(storageKey, "true");
-    } catch (error) {
-      console.warn("Could not save notification state:", error);
-    }
-  };
+	const handleClose = () => {
+		setIsDismissed(true);
+		try {
+			sessionStorage.setItem(storageKey, "true");
+		} catch (error) {
+			console.warn("Could not save notification state:", error);
+		}
+	};
 
-  return (
-    <div
-      aria-live="polite"
-      className={`notification notification--${notificationType} notification--left-pane`}
-    >
-      <i className="notification_icon"></i>
-      <div className="notification_content">{content}</div>
-      <button
-        className="notification__close-button"
-        aria-label="Close notification"
-        onClick={handleClose}
-      >
-        <i className="notification__close-icon"></i>
-      </button>
-    </div>
-  );
+	return (
+		<div
+			aria-live="polite"
+			className={`notification notification--${notificationType} notification--left-pane`}
+		>
+			<i className="notification_icon"></i>
+			<div className="notification_content">{content}</div>
+			<button
+				className="notification__close-button"
+				aria-label="Close notification"
+				onClick={handleClose}
+			>
+				<i className="notification__close-icon"></i>
+			</button>
+		</div>
+	);
 };
 
 export default LeftPaneNotification;

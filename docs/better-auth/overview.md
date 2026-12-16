@@ -13,11 +13,11 @@ The new auth sits behind a feature flag, so the old and new versions live side b
 
 ## Environment variables
 
-| Variable | App | Notes |
-| --- | --- | --- |
-| `BETTER_AUTH_SECRET` | Back end | Signs cookies and tokens. At least 32 characters: `openssl rand -base64 32` |
-| `BETTER_AUTH_URL` | Back end | The app's public base URL, which the browser uses for `/api/auth` (the front-end origin, e.g. `http://localhost:28080` locally). Links in emails are built from it |
-| `SENDGRID_API_KEY` | Back end | Already used. Without it, no verification emails are sent, so neither new nor migrated users can sign in |
+| Variable             | App      | Notes                                                                                                                                                              |
+| -------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `BETTER_AUTH_SECRET` | Back end | Signs cookies and tokens. At least 32 characters: `openssl rand -base64 32`                                                                                        |
+| `BETTER_AUTH_URL`    | Back end | The app's public base URL, which the browser uses for `/api/auth` (the front-end origin, e.g. `http://localhost:28080` locally). Links in emails are built from it |
+| `SENDGRID_API_KEY`   | Back end | Already used. Without it, no verification emails are sent, so neither new nor migrated users can sign in                                                           |
 
 ## Tables
 

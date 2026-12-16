@@ -16,6 +16,7 @@ To get an overview of the data we handle, and how it gets updated by the Ownersh
 pipeline, see [pipeline.md](./pipeline.md).
 
 ## Local services
+
 The service uses a Docker container for Meilisearch to enable fuzzy searching of proprietor names. For local setup details and client usage instructions, see [meilisearch.md](./meilisearch.md).
 
 ## Useful dev commands

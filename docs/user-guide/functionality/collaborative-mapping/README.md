@@ -7,4 +7,3 @@ Shared Maps contain markers, lines and polygons. These can be shared to individu
 Shared Data Layers are can also contain markers, line and polygons, which can be toggled on and off like other [data layers](../left-toolbar/data-layers/) within LandExplorer. These can be created by and for a specific group of users and can be made public. You can import data into shared data layers from other sources. Learn more in the [Shared Data Layers](bespoke-data-layers.md) section of the user guide.
 
 <figure><img src="../../.gitbook/assets/Screenshot from 2024-05-07 13-45-39.png" alt=""><figcaption></figcaption></figure>
-

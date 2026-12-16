@@ -1390,16 +1390,16 @@ Valleys to Coast Housing Limited
 Wales & West Housing Association Limited`.split("\n");
 
 module.exports = {
-  up: async (queryInterface, Sequelize) => {
-    const owners = ownerNames.map((name) => ({
-      name,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    }));
+	up: async (queryInterface, Sequelize) => {
+		const owners = ownerNames.map((name) => ({
+			name,
+			createdAt: new Date(),
+			updatedAt: new Date(),
+		}));
 
-    return queryInterface.bulkInsert("social_housing_owners", owners);
-  },
-  down: (queryInterface, Sequelize) => {
-    return queryInterface.bulkDelete("social_housing_owners", null, {});
-  },
+		return queryInterface.bulkInsert("social_housing_owners", owners);
+	},
+	down: (queryInterface, Sequelize) => {
+		return queryInterface.bulkDelete("social_housing_owners", null, {});
+	},
 };

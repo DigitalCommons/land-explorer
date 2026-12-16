@@ -21,7 +21,7 @@ We store data in 3 database tables:
 - `land_ownership_snapshots` -
   each row is a proprietor's ownership of a title as it stood on 31 December of a given year (one
   row per populated proprietor slot per title per year, since a title can have up to 4
-  proprietors). Unlike `land_ownerships`, which only holds the *current* state, this table
+  proprietors). Unlike `land_ownerships`, which only holds the _current_ state, this table
   preserves ownership history year-on-year, so we can answer "who owned this property in year X".
 
 The pipeline obtains data from these open source datasets:
@@ -54,52 +54,46 @@ we can recognise these cases and know how to procede in our pipeline.
 Here is a list of cases (W.I.P.) and what we do in the pipeline for each scenario:
 
 1. The ownership of a title changes in one of the company ownership datasets (UK or overseas)
-
-    - Since a Title Number is unique to that property and shouldn't change between owners, we can
-      assume that any polygons linked to that title are now owned by the new company. So we just
-      need to update the title in the `land_ownerships` table and make no changes to `land_ownership_polygons`.
+   - Since a Title Number is unique to that property and shouldn't change between owners, we can
+     assume that any polygons linked to that title are now owned by the new company. So we just
+     need to update the title in the `land_ownerships` table and make no changes to `land_ownership_polygons`.
 
 2. A freehold title is removed from the company ownership datasets
-
-    - If the title's linked INPSIRE polygon(s) have merged with an adjacent polygon, see case 7 below. Otherwise:
-    - This indicates that the title has been sold to a private individual. If the title had linked
-    polygon(s) which are unchanged, we can keep the link to the title number. There's a chance it
-    will be sold to a company in the future, so more ownership info will be visible again. So remove
-    the title from the `land_ownerships` table and make no changes to `land_ownership_polygons`.
+   - If the title's linked INPSIRE polygon(s) have merged with an adjacent polygon, see case 7 below. Otherwise:
+   - This indicates that the title has been sold to a private individual. If the title had linked
+     polygon(s) which are unchanged, we can keep the link to the title number. There's a chance it
+     will be sold to a company in the future, so more ownership info will be visible again. So remove
+     the title from the `land_ownerships` table and make no changes to `land_ownership_polygons`.
 
 3.  A leasehold title is removed from the company ownership datasets
     - _EITHER_ the title has been sold to a private individual, in which case we can keep the link
       between title number and polygon(s). So remove the title from the `land_ownerships` table and make no changes to `land_ownership_polygons`.
     - _OR_ the lease may have been closed by a [merger](https://hmlandregistry.blog.gov.uk/2024/03/27/amalgamation-or-merger-whats-the-difference/) if the same company also owns the freehold. We don't have
-    enough info to tell if this happened, but may be able to use the [Registered Leases](https://use-land-property-data.service.gov.uk/datasets/leases/tech-spec) or [Price Paid Data](https://www.gov.uk/guidance/about-the-price-paid-data) datasets
-    in the future to help with this. For now, just assume it was the former scenario.
+      enough info to tell if this happened, but may be able to use the [Registered Leases](https://use-land-property-data.service.gov.uk/datasets/leases/tech-spec) or [Price Paid Data](https://www.gov.uk/guidance/about-the-price-paid-data) datasets
+      in the future to help with this. For now, just assume it was the former scenario.
 
 4. An INSPIRE polygon's boundary changes very slightly
-
-    - This indicates that there has been a new survey by the local authority and any freehold title
-    will still be linked to that property. Or it also occured when we improved our coordinate
-    transformation when importing the INSPIRE data. So update the coordinates in `land_ownership_polygons`.
-    - (**TODO**) Since INSPIRE doesn't include leasehold polygons, we should also alter any associated
-    leashold boundaries. This isn't implemented yet. We also need to fix the leashold boudaries that
-    were left using the old coordinate transformation.
+   - This indicates that there has been a new survey by the local authority and any freehold title
+     will still be linked to that property. Or it also occured when we improved our coordinate
+     transformation when importing the INSPIRE data. So update the coordinates in `land_ownership_polygons`.
+   - (**TODO**) Since INSPIRE doesn't include leasehold polygons, we should also alter any associated
+     leashold boundaries. This isn't implemented yet. We also need to fix the leashold boudaries that
+     were left using the old coordinate transformation.
 
 5. An INSPIRE polygon's boundary moves by a large distance
-
-    - This is unexpected, since usually a new INSPIRE ID would just be made. We should examine these
-    instances manually (**TODO**). If the polygon has an associated company-owned title, we can geocode the title's
-    address and check whether the new location matches.
+   - This is unexpected, since usually a new INSPIRE ID would just be made. We should examine these
+     instances manually (**TODO**). If the polygon has an associated company-owned title, we can geocode the title's
+     address and check whether the new location matches.
 
 6. An INSPIRE polygon splits into two or more parts
-
-    - When freehold titles are split, the owner will usually be selling off a portion of the property
-    (otherwise it usually makes more sense for them to split into leaseholds). More info [here](https://lawdit.co.uk/readingroom/splitting-your-propertys-freehold-title) and [here](https://customerhelp.landregistry.gov.uk/forums/register-and-title-plan/f7bd9ec5-cc7c-ef11-a4e5-6045bdfc7a75). The portion that they keep will retain the old Title Number
-    and the new segment of land will be assigned a new Title Number. So maybe when this happens, we
-    can check for new company-owned titles with the same or adjacent address and link them (**TODO**).
+   - When freehold titles are split, the owner will usually be selling off a portion of the property
+     (otherwise it usually makes more sense for them to split into leaseholds). More info [here](https://lawdit.co.uk/readingroom/splitting-your-propertys-freehold-title) and [here](https://customerhelp.landregistry.gov.uk/forums/register-and-title-plan/f7bd9ec5-cc7c-ef11-a4e5-6045bdfc7a75). The portion that they keep will retain the old Title Number
+     and the new segment of land will be assigned a new Title Number. So maybe when this happens, we
+     can check for new company-owned titles with the same or adjacent address and link them (**TODO**).
 
 7. Two or more INSPIRE polygons merge
-
-    - Freeholds can be [amalgamated](https://hmlandregistry.blog.gov.uk/2024/03/27/amalgamation-or-merger-whats-the-difference/) if they're owned by the same proprietor. Usually, the largest property's Title Number will be chosen for the new amalgamated title - see section 14.7.1 of [this guide](https://rosdev.atlassian.net/wiki/spaces/79RM/pages/76155396/L14+Amalgamation+and+Absorption+Guide). We can try to cross-reference with the company-owned titles data to see if this is the case. If the titles were company-owned, we'll hopefully see
-    that all amalgamated titles apart from one are removed from the dataset, and that the old ones had the same proprietor (**TODO**).
+   - Freeholds can be [amalgamated](https://hmlandregistry.blog.gov.uk/2024/03/27/amalgamation-or-merger-whats-the-difference/) if they're owned by the same proprietor. Usually, the largest property's Title Number will be chosen for the new amalgamated title - see section 14.7.1 of [this guide](https://rosdev.atlassian.net/wiki/spaces/79RM/pages/76155396/L14+Amalgamation+and+Absorption+Guide). We can try to cross-reference with the company-owned titles data to see if this is the case. If the titles were company-owned, we'll hopefully see
+     that all amalgamated titles apart from one are removed from the dataset, and that the old ones had the same proprietor (**TODO**).
 
 ### A big limitation: leaseholds
 
@@ -121,53 +115,47 @@ It runs these tasks in sequential order:
    state. It's used by the [proprietor ownerships endpoint](./ownerships-endpoint.md) to look up
    what a proprietor owned in a given year.
 
-    It works as follows:
-
-    1. Reads `latest_snapshot_ownership_data` from the most recent pipeline run to find which year
-       to resume from (starting from 2017, the earliest year the data is available for, if no
-       snapshot has been processed yet).
-    1. For each complete year from there up to the end of last year, downloads that year's FULL UK
-       and overseas company ownership datasets from the government API - specifically, the dataset
-       published in January of the *following* year, since that's the first FULL dataset that
-       reflects the state of ownership on 31 December of the target year.
-    1. Maps each downloaded CSV row into one snapshot row per populated proprietor slot (up to 4
-       per title), and bulk inserts them into `land_ownership_snapshots`, in chunks and with
-       `ignoreDuplicates` so that re-running a year that's already been processed is a no-op rather
-       than creating duplicates or erroring.
-    1. Records the year just processed in `latest_snapshot_ownership_data` on the pipeline run, so
-       the next pipeline run knows where to resume from.
-    1. If a year fails to download or process, processing halts there (so we don't skip ahead and
-       leave a gap) and Matrix is notified; earlier years already inserted are unaffected.
+   It works as follows:
+   1. Reads `latest_snapshot_ownership_data` from the most recent pipeline run to find which year
+      to resume from (starting from 2017, the earliest year the data is available for, if no
+      snapshot has been processed yet).
+   1. For each complete year from there up to the end of last year, downloads that year's FULL UK
+      and overseas company ownership datasets from the government API - specifically, the dataset
+      published in January of the _following_ year, since that's the first FULL dataset that
+      reflects the state of ownership on 31 December of the target year.
+   1. Maps each downloaded CSV row into one snapshot row per populated proprietor slot (up to 4
+      per title), and bulk inserts them into `land_ownership_snapshots`, in chunks and with
+      `ignoreDuplicates` so that re-running a year that's already been processed is a no-op rather
+      than creating duplicates or erroring.
+   1. Records the year just processed in `latest_snapshot_ownership_data` on the pipeline run, so
+      the next pipeline run knows where to resume from.
+   1. If a year fails to download or process, processing halts there (so we don't skip ahead and
+      leave a gap) and Matrix is notified; earlier years already inserted are unaffected.
 
 1. `updateProprietors`: This task rebuilds the Meilisearch `proprietors` search index from the `land_ownerships` data that was updated in the previous step, so that proprietor name search is kept up to date.
 
-    It works as follows:
-
-    1. Queries all distinct, non-empty proprietor names from the four proprietor name columns (`proprietor_name_1`–`proprietor_name_4`) in the `land_ownerships` table.
-    1. Converts each name into a document `{ id, name }`, where `id` is a 16-character hex prefix of the SHA-256 hash of the name.
-    1. Builds the new index:
-        - Creates the live `proprietors` index if it doesn't already exist (so the swap step later has something to swap into).
-        - Deletes any leftover `proprietors_new` index from a previously failed run.
-        - Creates a fresh `proprietors_new` index and configures `name` as its only searchable attribute.
-        - Inserts all documents into `proprietors_new` in batches of 10,000.
-        - Swaps `proprietors_new` into `proprietors`, making the new data live with minimal downtime.
-        - Deletes `proprietors_new` (which now holds the old data after the swap).
-    1. If any step fails, `proprietors_new` is cleaned up and the error is re-thrown, leaving the live `proprietors` index untouched.
-
+   It works as follows:
+   1. Queries all distinct, non-empty proprietor names from the four proprietor name columns (`proprietor_name_1`–`proprietor_name_4`) in the `land_ownerships` table.
+   1. Converts each name into a document `{ id, name }`, where `id` is a 16-character hex prefix of the SHA-256 hash of the name.
+   1. Builds the new index:
+      - Creates the live `proprietors` index if it doesn't already exist (so the swap step later has something to swap into).
+      - Deletes any leftover `proprietors_new` index from a previously failed run.
+      - Creates a fresh `proprietors_new` index and configures `name` as its only searchable attribute.
+      - Inserts all documents into `proprietors_new` in batches of 10,000.
+      - Swaps `proprietors_new` into `proprietors`, making the new data live with minimal downtime.
+      - Deletes `proprietors_new` (which now holds the old data after the swap).
+   1. If any step fails, `proprietors_new` is cleaned up and the error is re-thrown, leaving the live `proprietors` index untouched.
 
 1.  `downloadInspire`: This task
-
     1. downloads the latest INSPIRE data
     1. backs up this data to our Hetzner storage box
     1. unzips the downloaded GML data then, using GDAL, transforms it to the standard EPSG:4326
        coordinate system and inserts all polygons into the `pending_inspire_polygons` DB table
 
 1. `analyseInspire`: This task does the following steps:
-
-    1. Loop one-by-one through `pending_inspire_polygons`. Check if the poly_id already exists in our
+   1. Loop one-by-one through `pending_inspire_polygons`. Check if the poly_id already exists in our
       `land_ownership_polygons` table.
-
-        - If so, we compare the old and new polys and try to classify a match. i.e. one of the
+      - If so, we compare the old and new polys and try to classify a match. i.e. one of the
         scenarios in the [above section](#different-cases-of-data-changing). In some cases, the
         algorithm fails to classify the match, maybe because the polyon changed in an unexpected
         way. You can see descriptions of the match types implemented so far in
@@ -175,19 +163,19 @@ It runs these tasks in sequential order:
         Depending on how the match is classified, we mark pending polygons as 'accepted' or
         'rejected', and maybe mark existing polygons to be deleted.
 
-        - If the poly_id is new, we check that it's not overlapping with an existing polygon in our
+      - If the poly_id is new, we check that it's not overlapping with an existing polygon in our
         DB. If it isn't, we mark the new poly as accepted. We have some rough 'amalgamation'
         detection code to cover more cases but haven't implemented it yet.
 
-        _Note: The plan is to improve these algorithms over time, based on manual review of our pipeline's
+      _Note: The plan is to improve these algorithms over time, based on manual review of our pipeline's
         results and research of different scenarios (in the above section). So it will eventually identify
         and classify more scenarios, rather than just marking them as failed matches._
 
-    1. If the `updateBoundaries` pipeline option was set to true, clip the boundaries of all new or
-       changed`pending_inspire_polygons` (registered freehold boundaries) from the
-       `unregistered_land` table, write all accepted `pending_inspire_polygons` into
-       `land_ownership_polygons` (overwriting existing geometry data) and delete all polygons listed
-       in `pending_polygon_deletions`.
+   1. If the `updateBoundaries` pipeline option was set to true, clip the boundaries of all new or
+      changed`pending_inspire_polygons` (registered freehold boundaries) from the
+      `unregistered_land` table, write all accepted `pending_inspire_polygons` into
+      `land_ownership_polygons` (overwriting existing geometry data) and delete all polygons listed
+      in `pending_polygon_deletions`.
 
 ## How to run it
 
@@ -225,10 +213,12 @@ The PBS image ships the whole pipeline toolchain (Playwright chromium for the IN
 Schedule per environment as a Coolify Scheduled Task on the pbs service, monthly after INSPIRE publishes on the first Sunday (e.g. `0 3 10 * *`):
 
 - prod flavour (refresh ownerships and proprietor search, stage new INSPIRE polys as pending, no boundary writes):
+
   ```sh
   sh -c 'curl -sf "http://localhost:4000/run-pipeline?stopBeforeTask=analyseInspire&secret=$SECRET"'
   ```
 - staging flavour (full pipeline including boundary writes):
+
   ```sh
   sh -c 'curl -sf "http://localhost:4000/run-pipeline?updateBoundaries=true&secret=$SECRET"'
   ```

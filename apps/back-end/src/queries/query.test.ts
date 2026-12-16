@@ -1,690 +1,691 @@
 /// <reference types="mocha" />
 import { expect } from "chai";
 import { createSandbox, fake, type SinonSpy } from "sinon";
-import * as query from "./query";
-import {
-  User,
-  UserGroupMembership,
-  Marker,
-  Polygon,
-  Line,
-  DataGroup,
-  UserGroup,
-  DataGroupMembership,
-  sequelize,
-} from "../queries/database";
 import * as instrument from "../instrument";
+import {
+	DataGroup,
+	DataGroupMembership,
+	Line,
+	Marker,
+	Polygon,
+	sequelize,
+	User,
+	UserGroup,
+	UserGroupMembership,
+} from "../queries/database";
+import * as query from "./query";
+
 const sandbox = createSandbox();
 
 describe("findAllDataGroupContentForUser", () => {
-  const testUserId = 123;
+	const testUserId = 123;
 
-  afterEach(() => {
-    sandbox.restore();
-  });
+	afterEach(() => {
+		sandbox.restore();
+	});
 
-  context(
-    "There is a user group (1) associated with 1 data group containing 1 marker, and a user group (2) associated with a data group containing 1 polygon",
-    () => {
-      const testMarker = {
-        idmarkers: 1,
-        name: "Test Marker",
-        description: "This is a datagroup marker",
-        data_group_id: 1,
-        location: {
-          type: "Feature",
-          geometry: {
-            type: "Point",
-            coordinates: [53.6, 12.1],
-          },
-        },
-        uuid: "abc-001",
-      };
+	context(
+		"There is a user group (1) associated with 1 data group containing 1 marker, and a user group (2) associated with a data group containing 1 polygon",
+		() => {
+			const testMarker = {
+				idmarkers: 1,
+				name: "Test Marker",
+				description: "This is a datagroup marker",
+				data_group_id: 1,
+				location: {
+					type: "Feature",
+					geometry: {
+						type: "Point",
+						coordinates: [53.6, 12.1],
+					},
+				},
+				uuid: "abc-001",
+			};
 
-      const testPolygon = {
-        idpolygons: 1,
-        name: "Test Polygon",
-        description: "This is a datagroup polygon",
-        data_group_id: 2,
-        vertices: {
-          type: "Feature",
-          geometry: {
-            type: "Polygon",
-            coordinates: [
-              [
-                [125.6, 10.1],
-                [125.7, 10.2],
-                [125.6, 10.1],
-              ],
-            ],
-          },
-        },
-        center: {
-          type: "Feature",
-          geometry: {
-            type: "Point",
-            coordinates: [125.63, 10.13],
-          },
-        },
-        length: 100,
-        area: 1000,
-        uuid: "fgh-002",
-      };
+			const testPolygon = {
+				idpolygons: 1,
+				name: "Test Polygon",
+				description: "This is a datagroup polygon",
+				data_group_id: 2,
+				vertices: {
+					type: "Feature",
+					geometry: {
+						type: "Polygon",
+						coordinates: [
+							[
+								[125.6, 10.1],
+								[125.7, 10.2],
+								[125.6, 10.1],
+							],
+						],
+					},
+				},
+				center: {
+					type: "Feature",
+					geometry: {
+						type: "Point",
+						coordinates: [125.63, 10.13],
+					},
+				},
+				length: 100,
+				area: 1000,
+				uuid: "fgh-002",
+			};
 
-      const testUserGroup1 = {
-        iduser_groups: 1,
-        name: "User Group (1)",
-      };
+			const testUserGroup1 = {
+				iduser_groups: 1,
+				name: "User Group (1)",
+			};
 
-      const testDataGroup1 = {
-        iddata_groups: 1,
-        title: "Data Group (1)",
-        hex_colour: "#FF0001",
-      };
+			const testDataGroup1 = {
+				iddata_groups: 1,
+				title: "Data Group (1)",
+				hex_colour: "#FF0001",
+			};
 
-      const testUserGroup2 = {
-        iduser_groups: 2,
-        name: "User Group (2)",
-      };
+			const testUserGroup2 = {
+				iduser_groups: 2,
+				name: "User Group (2)",
+			};
 
-      const testDataGroup2 = {
-        iddata_groups: 2,
-        title: "Data Group (2)",
-        hex_colour: "#FF0002",
-      };
+			const testDataGroup2 = {
+				iddata_groups: 2,
+				title: "Data Group (2)",
+				hex_colour: "#FF0002",
+			};
 
-      beforeEach(() => {
-        sandbox.replace(
-          UserGroup,
-          "findOne",
-          fake((options) => {
-            return options.where.iduser_groups === testUserGroup1.iduser_groups
-              ? testUserGroup1
-              : testUserGroup2;
-          }),
-        );
+			beforeEach(() => {
+				sandbox.replace(
+					UserGroup,
+					"findOne",
+					fake((options) => {
+						return options.where.iduser_groups === testUserGroup1.iduser_groups
+							? testUserGroup1
+							: testUserGroup2;
+					}),
+				);
 
-        sandbox.replace(
-          DataGroupMembership,
-          "findAll",
-          fake((options) => {
-            return options.where.user_group_id === testUserGroup1.iduser_groups
-              ? [
-                  {
-                    iddata_group_memberships: 1,
-                    data_group_id: testDataGroup1.iddata_groups,
-                    user_group_id: testUserGroup1.iduser_groups,
-                  },
-                ]
-              : [
-                  {
-                    iddata_group_memberships: 2,
-                    data_group_id: testDataGroup2.iddata_groups,
-                    user_group_id: testUserGroup2.iduser_groups,
-                  },
-                ];
-          }),
-        );
+				sandbox.replace(
+					DataGroupMembership,
+					"findAll",
+					fake((options) => {
+						return options.where.user_group_id === testUserGroup1.iduser_groups
+							? [
+									{
+										iddata_group_memberships: 1,
+										data_group_id: testDataGroup1.iddata_groups,
+										user_group_id: testUserGroup1.iduser_groups,
+									},
+								]
+							: [
+									{
+										iddata_group_memberships: 2,
+										data_group_id: testDataGroup2.iddata_groups,
+										user_group_id: testUserGroup2.iduser_groups,
+									},
+								];
+					}),
+				);
 
-        sandbox.replace(
-          DataGroup,
-          "findOne",
-          fake((options) => {
-            return options.where.iddata_groups === testDataGroup1.iddata_groups
-              ? testDataGroup1
-              : testDataGroup2;
-          }),
-        );
+				sandbox.replace(
+					DataGroup,
+					"findOne",
+					fake((options) => {
+						return options.where.iddata_groups === testDataGroup1.iddata_groups
+							? testDataGroup1
+							: testDataGroup2;
+					}),
+				);
 
-        sandbox.replace(
-          Marker,
-          "findAll",
-          fake((options) => {
-            return options.where.data_group_id === testDataGroup1.iddata_groups
-              ? [testMarker]
-              : [];
-          }),
-        );
-        sandbox.replace(
-          Polygon,
-          "findAll",
-          fake((options) => {
-            return options.where.data_group_id === testDataGroup2.iddata_groups
-              ? [testPolygon]
-              : [];
-          }),
-        );
-        sandbox.replace(Line, "findAll", fake.resolves([]));
-      });
+				sandbox.replace(
+					Marker,
+					"findAll",
+					fake((options) => {
+						return options.where.data_group_id === testDataGroup1.iddata_groups
+							? [testMarker]
+							: [];
+					}),
+				);
+				sandbox.replace(
+					Polygon,
+					"findAll",
+					fake((options) => {
+						return options.where.data_group_id === testDataGroup2.iddata_groups
+							? [testPolygon]
+							: [];
+					}),
+				);
+				sandbox.replace(Line, "findAll", fake.resolves([]));
+			});
 
-      it("Returns the datagroups for a usergroup with readwrite access and a public usergroup with readonly access", async () => {
-        sandbox.replace(
-          UserGroupMembership,
-          "findAll",
-          fake.resolves([
-            {
-              iduser_group_memberships: 1,
-              user_id: -1, // -1 means public
-              user_group_id: testUserGroup1.iduser_groups,
-              access: 1, // readonly access
-            },
-            {
-              iduser_group_memberships: 2,
-              user_id: testUserId,
-              user_group_id: testUserGroup2.iduser_groups,
-              access: 3, // readwrite access
-            },
-          ]),
-        );
+			it("Returns the datagroups for a usergroup with readwrite access and a public usergroup with readonly access", async () => {
+				sandbox.replace(
+					UserGroupMembership,
+					"findAll",
+					fake.resolves([
+						{
+							iduser_group_memberships: 1,
+							user_id: -1, // -1 means public
+							user_group_id: testUserGroup1.iduser_groups,
+							access: 1, // readonly access
+						},
+						{
+							iduser_group_memberships: 2,
+							user_id: testUserId,
+							user_group_id: testUserGroup2.iduser_groups,
+							access: 3, // readwrite access
+						},
+					]),
+				);
 
-        const result = await query.findAllDataGroupContentForUser(testUserId);
+				const result = await query.findAllDataGroupContentForUser(testUserId);
 
-        const expectedContent = [
-          {
-            name: testUserGroup1.name,
-            id: testUserGroup1.iduser_groups,
-            access: 1,
-            dataGroups: [
-              {
-                ...testDataGroup1,
-                markers: [testMarker],
-                polygons: [],
-                lines: [],
-              },
-            ],
-          },
-          {
-            name: testUserGroup2.name,
-            id: testUserGroup2.iduser_groups,
-            access: 3,
-            dataGroups: [
-              {
-                ...testDataGroup2,
-                markers: [],
-                polygons: [testPolygon],
-                lines: [],
-              },
-            ],
-          },
-        ];
+				const expectedContent = [
+					{
+						name: testUserGroup1.name,
+						id: testUserGroup1.iduser_groups,
+						access: 1,
+						dataGroups: [
+							{
+								...testDataGroup1,
+								markers: [testMarker],
+								polygons: [],
+								lines: [],
+							},
+						],
+					},
+					{
+						name: testUserGroup2.name,
+						id: testUserGroup2.iduser_groups,
+						access: 3,
+						dataGroups: [
+							{
+								...testDataGroup2,
+								markers: [],
+								polygons: [testPolygon],
+								lines: [],
+							},
+						],
+					},
+				];
 
-        expect(result).to.deep.equal(expectedContent);
-      });
+				expect(result).to.deep.equal(expectedContent);
+			});
 
-      it("Returns the higher access level if a user has readwrite access to a public usergroup", async () => {
-        sandbox.replace(
-          UserGroupMembership,
-          "findAll",
-          fake.resolves([
-            {
-              iduser_group_memberships: 1,
-              user_id: -1, // -1 means public
-              user_group_id: testUserGroup1.iduser_groups,
-              access: 1, // readonly access
-            },
-            {
-              iduser_group_memberships: 2,
-              user_id: testUserId,
-              user_group_id: testUserGroup1.iduser_groups,
-              access: 3, // readwrite access
-            },
-          ]),
-        );
+			it("Returns the higher access level if a user has readwrite access to a public usergroup", async () => {
+				sandbox.replace(
+					UserGroupMembership,
+					"findAll",
+					fake.resolves([
+						{
+							iduser_group_memberships: 1,
+							user_id: -1, // -1 means public
+							user_group_id: testUserGroup1.iduser_groups,
+							access: 1, // readonly access
+						},
+						{
+							iduser_group_memberships: 2,
+							user_id: testUserId,
+							user_group_id: testUserGroup1.iduser_groups,
+							access: 3, // readwrite access
+						},
+					]),
+				);
 
-        const result = await query.findAllDataGroupContentForUser(testUserId);
+				const result = await query.findAllDataGroupContentForUser(testUserId);
 
-        const expectedContent = [
-          {
-            name: testUserGroup1.name,
-            id: testUserGroup1.iduser_groups,
-            access: 3,
-            dataGroups: [
-              {
-                ...testDataGroup1,
-                markers: [testMarker],
-                polygons: [],
-                lines: [],
-              },
-            ],
-          },
-        ];
+				const expectedContent = [
+					{
+						name: testUserGroup1.name,
+						id: testUserGroup1.iduser_groups,
+						access: 3,
+						dataGroups: [
+							{
+								...testDataGroup1,
+								markers: [testMarker],
+								polygons: [],
+								lines: [],
+							},
+						],
+					},
+				];
 
-        expect(result).to.deep.equal(expectedContent);
-      });
-    },
-  );
+				expect(result).to.deep.equal(expectedContent);
+			});
+		},
+	);
 });
 
 describe("trackUserEvent", () => {
-  const testUserId = 456;
-  const testUserCreatedDate = "2023-01-15 10:30:00";
-  let trackRawEventSpy: SinonSpy;
+	const testUserId = 456;
+	const testUserCreatedDate = "2023-01-15 10:30:00";
+	let trackRawEventSpy: SinonSpy;
 
-  beforeEach(() => {
-    sandbox.replace(sequelize, "query", fake.resolves(null));
+	beforeEach(() => {
+		sandbox.replace(sequelize, "query", fake.resolves(null));
 
-    // Stub trackRawEvent to capture what it's called with
-    trackRawEventSpy = sandbox.spy(instrument, "trackRawEvent");
-  });
+		// Stub trackRawEvent to capture what it's called with
+		trackRawEventSpy = sandbox.spy(instrument, "trackRawEvent");
+	});
 
-  afterEach(() => {
-    sandbox.restore();
-  });
+	afterEach(() => {
+		sandbox.restore();
+	});
 
-  context("User exists with analytics consent", () => {
-    beforeEach(() => {
-      sandbox.stub(User, "findOne").callsFake(async (options: any) => ({
-        id: options?.where?.id ?? testUserId,
-        created_date: testUserCreatedDate,
-        analytics_consent_granted_at: new Date("2024-01-01"),
-        analytics_consent_revoked_at: null,
-      }));
-    });
+	context("User exists with analytics consent", () => {
+		beforeEach(() => {
+			sandbox.stub(User, "findOne").callsFake(async (options: any) => ({
+				id: options?.where?.id ?? testUserId,
+				created_date: testUserCreatedDate,
+				analytics_consent_granted_at: new Date("2024-01-01"),
+				analytics_consent_revoked_at: null,
+			}));
+		});
 
-    it("calls trackRawEvent with consistent hashed userID", async () => {
-      await query.trackUserEvent(
-        "test-session-id",
-        testUserId,
-        "User_ViewedGuide",
-      );
+		it("calls trackRawEvent with consistent hashed userID", async () => {
+			await query.trackUserEvent(
+				"test-session-id",
+				testUserId,
+				"User_ViewedGuide",
+			);
 
-      expect(trackRawEventSpy.calledOnce).to.be.true;
-      const [event, data] = trackRawEventSpy.firstCall.args;
+			expect(trackRawEventSpy.calledOnce).to.be.true;
+			const [event, data] = trackRawEventSpy.firstCall.args;
 
-      expect(event).to.equal("User_ViewedGuide");
-      expect(data.distinct_id).to.equal("99a70b2e9c66404d");
-    });
+			expect(event).to.equal("User_ViewedGuide");
+			expect(data.distinct_id).to.equal("99a70b2e9c66404d");
+		});
 
-    it("merges additional data", async () => {
-      const additionalData = { shared_maps: true };
+		it("merges additional data", async () => {
+			const additionalData = { shared_maps: true };
 
-      await query.trackUserEvent(
-        "test-session-id",
-        testUserId,
-        "User_ViewedGuide",
-        additionalData,
-      );
+			await query.trackUserEvent(
+				"test-session-id",
+				testUserId,
+				"User_ViewedGuide",
+				additionalData,
+			);
 
-      const [, data] = trackRawEventSpy.firstCall.args;
-      expect(data).to.deep.equal({
-        shared_maps: true,
-        distinct_id: data.distinct_id, // just verify it exists
-        user_groups: [],
-      });
-    });
+			const [, data] = trackRawEventSpy.firstCall.args;
+			expect(data).to.deep.equal({
+				shared_maps: true,
+				distinct_id: data.distinct_id, // just verify it exists
+				user_groups: [],
+			});
+		});
 
-    it("produces different hash for different userId", async () => {
-      await query.trackUserEvent(
-        "test-session-id",
-        testUserId + 1,
-        "User_ViewedGuide",
-      );
-      const [, data] = trackRawEventSpy.firstCall.args;
-      expect(data.distinct_id).to.not.equal("99a70b2e9c66404d");
-    });
-  });
+		it("produces different hash for different userId", async () => {
+			await query.trackUserEvent(
+				"test-session-id",
+				testUserId + 1,
+				"User_ViewedGuide",
+			);
+			const [, data] = trackRawEventSpy.firstCall.args;
+			expect(data.distinct_id).to.not.equal("99a70b2e9c66404d");
+		});
+	});
 
-  context("User exists without analytics consent", () => {
-    beforeEach(() => {
-      sandbox.replace(
-        User,
-        "findOne",
-        fake.resolves({
-          id: testUserId,
-          created_date: testUserCreatedDate,
-          analytics_consent_granted_at: null,
-          analytics_consent_revoked_at: new Date("2024-01-01"),
-        }),
-      );
-    });
+	context("User exists without analytics consent", () => {
+		beforeEach(() => {
+			sandbox.replace(
+				User,
+				"findOne",
+				fake.resolves({
+					id: testUserId,
+					created_date: testUserCreatedDate,
+					analytics_consent_granted_at: null,
+					analytics_consent_revoked_at: new Date("2024-01-01"),
+				}),
+			);
+		});
 
-    it("uses sessionId as distinct_id", async () => {
-      await query.trackUserEvent(
-        "test-session-id",
-        testUserId,
-        "User_ViewedGuide",
-      );
+		it("uses sessionId as distinct_id", async () => {
+			await query.trackUserEvent(
+				"test-session-id",
+				testUserId,
+				"User_ViewedGuide",
+			);
 
-      expect(trackRawEventSpy.calledOnce).to.be.true;
-      const [, data] = trackRawEventSpy.firstCall.args;
-      expect(data.distinct_id).to.equal("test-session-id");
-    });
+			expect(trackRawEventSpy.calledOnce).to.be.true;
+			const [, data] = trackRawEventSpy.firstCall.args;
+			expect(data.distinct_id).to.equal("test-session-id");
+		});
 
-    it("does not include user_groups", async () => {
-      await query.trackUserEvent(
-        "test-session-id",
-        testUserId,
-        "User_ViewedGuide",
-      );
+		it("does not include user_groups", async () => {
+			await query.trackUserEvent(
+				"test-session-id",
+				testUserId,
+				"User_ViewedGuide",
+			);
 
-      const [, data] = trackRawEventSpy.firstCall.args;
-      expect(data).to.not.have.property("user_groups");
-    });
-  });
+			const [, data] = trackRawEventSpy.firstCall.args;
+			expect(data).to.not.have.property("user_groups");
+		});
+	});
 
-  context("User exists with granted_at more recent than revoked_at", () => {
-    beforeEach(() => {
-      sandbox.replace(
-        User,
-        "findOne",
-        fake.resolves({
-          id: testUserId,
-          created_date: testUserCreatedDate,
-          analytics_consent_granted_at: new Date("2024-06-01"),
-          analytics_consent_revoked_at: new Date("2024-01-01"),
-        }),
-      );
-    });
+	context("User exists with granted_at more recent than revoked_at", () => {
+		beforeEach(() => {
+			sandbox.replace(
+				User,
+				"findOne",
+				fake.resolves({
+					id: testUserId,
+					created_date: testUserCreatedDate,
+					analytics_consent_granted_at: new Date("2024-06-01"),
+					analytics_consent_revoked_at: new Date("2024-01-01"),
+				}),
+			);
+		});
 
-    it("uses hashed userID as distinct_id", async () => {
-      await query.trackUserEvent(
-        "test-session-id",
-        testUserId,
-        "User_ViewedGuide",
-      );
+		it("uses hashed userID as distinct_id", async () => {
+			await query.trackUserEvent(
+				"test-session-id",
+				testUserId,
+				"User_ViewedGuide",
+			);
 
-      const [, data] = trackRawEventSpy.firstCall.args;
-      expect(data.distinct_id).to.equal("99a70b2e9c66404d");
-    });
-  });
+			const [, data] = trackRawEventSpy.firstCall.args;
+			expect(data.distinct_id).to.equal("99a70b2e9c66404d");
+		});
+	});
 
-  context("User exists with revoked_at more recent than granted_at", () => {
-    beforeEach(() => {
-      sandbox.replace(
-        User,
-        "findOne",
-        fake.resolves({
-          id: testUserId,
-          created_date: testUserCreatedDate,
-          analytics_consent_granted_at: new Date("2024-01-01"),
-          analytics_consent_revoked_at: new Date("2024-06-01"),
-        }),
-      );
-    });
+	context("User exists with revoked_at more recent than granted_at", () => {
+		beforeEach(() => {
+			sandbox.replace(
+				User,
+				"findOne",
+				fake.resolves({
+					id: testUserId,
+					created_date: testUserCreatedDate,
+					analytics_consent_granted_at: new Date("2024-01-01"),
+					analytics_consent_revoked_at: new Date("2024-06-01"),
+				}),
+			);
+		});
 
-    it("uses sessionId as distinct_id", async () => {
-      await query.trackUserEvent(
-        "test-session-id",
-        testUserId,
-        "User_ViewedGuide",
-      );
+		it("uses sessionId as distinct_id", async () => {
+			await query.trackUserEvent(
+				"test-session-id",
+				testUserId,
+				"User_ViewedGuide",
+			);
 
-      const [, data] = trackRawEventSpy.firstCall.args;
-      expect(data.distinct_id).to.equal("test-session-id");
-    });
-  });
+			const [, data] = trackRawEventSpy.firstCall.args;
+			expect(data.distinct_id).to.equal("test-session-id");
+		});
+	});
 
-  context(
-    "User exists with analytics_consent null (pre-migration existing user)",
-    () => {
-      beforeEach(() => {
-        sandbox.replace(
-          User,
-          "findOne",
-          fake.resolves({
-            id: testUserId,
-            created_date: testUserCreatedDate,
-            analytics_consent_granted_at: null,
-            analytics_consent_revoked_at: null,
-          }),
-        );
-      });
+	context(
+		"User exists with analytics_consent null (pre-migration existing user)",
+		() => {
+			beforeEach(() => {
+				sandbox.replace(
+					User,
+					"findOne",
+					fake.resolves({
+						id: testUserId,
+						created_date: testUserCreatedDate,
+						analytics_consent_granted_at: null,
+						analytics_consent_revoked_at: null,
+					}),
+				);
+			});
 
-      it("uses sessionId as distinct_id", async () => {
-        await query.trackUserEvent(
-          "test-session-id",
-          testUserId,
-          "User_ViewedGuide",
-        );
+			it("uses sessionId as distinct_id", async () => {
+				await query.trackUserEvent(
+					"test-session-id",
+					testUserId,
+					"User_ViewedGuide",
+				);
 
-        expect(trackRawEventSpy.calledOnce).to.be.true;
-        const [, data] = trackRawEventSpy.firstCall.args;
-        expect(data.distinct_id).to.equal("test-session-id");
-      });
+				expect(trackRawEventSpy.calledOnce).to.be.true;
+				const [, data] = trackRawEventSpy.firstCall.args;
+				expect(data.distinct_id).to.equal("test-session-id");
+			});
 
-      it("does not include user_groups", async () => {
-        await query.trackUserEvent(
-          "test-session-id",
-          testUserId,
-          "User_ViewedGuide",
-        );
+			it("does not include user_groups", async () => {
+				await query.trackUserEvent(
+					"test-session-id",
+					testUserId,
+					"User_ViewedGuide",
+				);
 
-        const [, data] = trackRawEventSpy.firstCall.args;
-        expect(data).to.not.have.property("user_groups");
-      });
-    },
-  );
+				const [, data] = trackRawEventSpy.firstCall.args;
+				expect(data).to.not.have.property("user_groups");
+			});
+		},
+	);
 
-  context("User doesn't exist", () => {
-    beforeEach(() => {
-      sandbox.replace(User, "findOne", fake.resolves(null));
-    });
+	context("User doesn't exist", () => {
+		beforeEach(() => {
+			sandbox.replace(User, "findOne", fake.resolves(null));
+		});
 
-    it("uses USER_NOT_FOUND as hashed userId", async () => {
-      await query.trackUserEvent(
-        "test-session-id",
-        testUserId,
-        "User_ViewedGuide",
-      );
-      const [, data] = trackRawEventSpy.firstCall.args;
-      expect(data.distinct_id).to.equal("USER_NOT_FOUND");
-    });
-  });
+		it("uses USER_NOT_FOUND as hashed userId", async () => {
+			await query.trackUserEvent(
+				"test-session-id",
+				testUserId,
+				"User_ViewedGuide",
+			);
+			const [, data] = trackRawEventSpy.firstCall.args;
+			expect(data.distinct_id).to.equal("USER_NOT_FOUND");
+		});
+	});
 });
 
 describe("groupPolysByTitleNo", () => {
-  context("Simple case", () => {
-    it("returns polygons grouped by title_no", () => {
-      const polygons = [
-        {
-          title_no: "NN123456",
-          poly_id: "1",
-          polyCreatedAt: "2025-11-08 04:31:35",
-          polyUpdatedAt: "2025-11-08 04:31:35",
-          geom: {
-            type: "Polygon",
-            coordinates: [
-              [
-                [0, 0],
-                [1, 0],
-                [0, 1],
-                [0, 0],
-              ],
-            ],
-          },
-        },
-        {
-          title_no: "NN123456",
-          poly_id: "2",
-          polyCreatedAt: "2024-11-02 16:51:15",
-          polyUpdatedAt: "2025-11-08 04:31:35",
-          geom: {
-            type: "Polygon",
-            coordinates: [
-              [
-                [2, 2],
-                [2, 3],
-                [3, 2],
-                [2, 2],
-              ],
-            ],
-          },
-        },
-        {
-          title_no: "PQ809176",
-          poly_id: "3",
-          polyCreatedAt: "2022-11-08 00:32:56",
-          polyUpdatedAt: "2022-11-08 00:32:56",
-          geom: {
-            type: "Polygon",
-            coordinates: [
-              [
-                [3, 3],
-                [3, 4],
-                [4, 3],
-                [3, 3],
-              ],
-            ],
-          },
-        },
-      ];
-      const result = query.groupPolysByTitleNo(polygons);
-      expect(result).to.deep.equal({
-        NN123456: {
-          title_no: "NN123456",
-          polygons: [
-            {
-              poly_id: "1",
-              createdAt: "2025-11-08 04:31:35",
-              updatedAt: "2025-11-08 04:31:35",
-              geom: {
-                type: "Polygon",
-                coordinates: [
-                  [
-                    [0, 0],
-                    [1, 0],
-                    [0, 1],
-                    [0, 0],
-                  ],
-                ],
-              },
-            },
-            {
-              poly_id: "2",
-              createdAt: "2024-11-02 16:51:15",
-              updatedAt: "2025-11-08 04:31:35",
-              geom: {
-                type: "Polygon",
-                coordinates: [
-                  [
-                    [2, 2],
-                    [2, 3],
-                    [3, 2],
-                    [2, 2],
-                  ],
-                ],
-              },
-            },
-          ],
-        },
-        PQ809176: {
-          title_no: "PQ809176",
-          polygons: [
-            {
-              poly_id: "3",
-              createdAt: "2022-11-08 00:32:56",
-              updatedAt: "2022-11-08 00:32:56",
-              geom: {
-                type: "Polygon",
-                coordinates: [
-                  [
-                    [3, 3],
-                    [3, 4],
-                    [4, 3],
-                    [3, 3],
-                  ],
-                ],
-              },
-            },
-          ],
-        },
-      });
-    });
-  });
+	context("Simple case", () => {
+		it("returns polygons grouped by title_no", () => {
+			const polygons = [
+				{
+					title_no: "NN123456",
+					poly_id: "1",
+					polyCreatedAt: "2025-11-08 04:31:35",
+					polyUpdatedAt: "2025-11-08 04:31:35",
+					geom: {
+						type: "Polygon",
+						coordinates: [
+							[
+								[0, 0],
+								[1, 0],
+								[0, 1],
+								[0, 0],
+							],
+						],
+					},
+				},
+				{
+					title_no: "NN123456",
+					poly_id: "2",
+					polyCreatedAt: "2024-11-02 16:51:15",
+					polyUpdatedAt: "2025-11-08 04:31:35",
+					geom: {
+						type: "Polygon",
+						coordinates: [
+							[
+								[2, 2],
+								[2, 3],
+								[3, 2],
+								[2, 2],
+							],
+						],
+					},
+				},
+				{
+					title_no: "PQ809176",
+					poly_id: "3",
+					polyCreatedAt: "2022-11-08 00:32:56",
+					polyUpdatedAt: "2022-11-08 00:32:56",
+					geom: {
+						type: "Polygon",
+						coordinates: [
+							[
+								[3, 3],
+								[3, 4],
+								[4, 3],
+								[3, 3],
+							],
+						],
+					},
+				},
+			];
+			const result = query.groupPolysByTitleNo(polygons);
+			expect(result).to.deep.equal({
+				NN123456: {
+					title_no: "NN123456",
+					polygons: [
+						{
+							poly_id: "1",
+							createdAt: "2025-11-08 04:31:35",
+							updatedAt: "2025-11-08 04:31:35",
+							geom: {
+								type: "Polygon",
+								coordinates: [
+									[
+										[0, 0],
+										[1, 0],
+										[0, 1],
+										[0, 0],
+									],
+								],
+							},
+						},
+						{
+							poly_id: "2",
+							createdAt: "2024-11-02 16:51:15",
+							updatedAt: "2025-11-08 04:31:35",
+							geom: {
+								type: "Polygon",
+								coordinates: [
+									[
+										[2, 2],
+										[2, 3],
+										[3, 2],
+										[2, 2],
+									],
+								],
+							},
+						},
+					],
+				},
+				PQ809176: {
+					title_no: "PQ809176",
+					polygons: [
+						{
+							poly_id: "3",
+							createdAt: "2022-11-08 00:32:56",
+							updatedAt: "2022-11-08 00:32:56",
+							geom: {
+								type: "Polygon",
+								coordinates: [
+									[
+										[3, 3],
+										[3, 4],
+										[4, 3],
+										[3, 3],
+									],
+								],
+							},
+						},
+					],
+				},
+			});
+		});
+	});
 
-  context("There are polygons with null/empty title_no", () => {
-    it("polys with null/empty title_no get a dummy title_no of the form 'unknown_<poly_id>'", () => {
-      const polygons = [
-        {
-          title_no: null,
-          poly_id: "1",
-          polyCreatedAt: "2025-11-08 04:31:35",
-          polyUpdatedAt: "2025-11-08 04:31:35",
-          geom: {
-            type: "Polygon",
-            coordinates: [
-              [
-                [0, 0],
-                [1, 0],
-                [1, 1],
-                [0, 1],
-                [0, 0],
-              ],
-            ],
-          },
-        },
-        {
-          title_no: "",
-          poly_id: "2",
-          polyCreatedAt: "2025-11-08 04:31:35",
-          polyUpdatedAt: "2025-11-08 04:31:35",
-          geom: {
-            type: "Polygon",
-            coordinates: [
-              [
-                [2, 2],
-                [3, 2],
-                [3, 3],
-                [2, 3],
-                [2, 2],
-              ],
-            ],
-          },
-        },
-      ];
-      const result = query.groupPolysByTitleNo(polygons);
-      expect(result).to.deep.equal({
-        unknown_1: {
-          title_no: "unknown_1",
-          polygons: [
-            {
-              poly_id: "1",
-              createdAt: "2025-11-08 04:31:35",
-              updatedAt: "2025-11-08 04:31:35",
-              geom: {
-                type: "Polygon",
-                coordinates: [
-                  [
-                    [0, 0],
-                    [1, 0],
-                    [1, 1],
-                    [0, 1],
-                    [0, 0],
-                  ],
-                ],
-              },
-            },
-          ],
-        },
-        unknown_2: {
-          title_no: "unknown_2",
-          polygons: [
-            {
-              poly_id: "2",
-              createdAt: "2025-11-08 04:31:35",
-              updatedAt: "2025-11-08 04:31:35",
-              geom: {
-                type: "Polygon",
-                coordinates: [
-                  [
-                    [2, 2],
-                    [3, 2],
-                    [3, 3],
-                    [2, 3],
-                    [2, 2],
-                  ],
-                ],
-              },
-            },
-          ],
-        },
-      });
-    });
-  });
+	context("There are polygons with null/empty title_no", () => {
+		it("polys with null/empty title_no get a dummy title_no of the form 'unknown_<poly_id>'", () => {
+			const polygons = [
+				{
+					title_no: null,
+					poly_id: "1",
+					polyCreatedAt: "2025-11-08 04:31:35",
+					polyUpdatedAt: "2025-11-08 04:31:35",
+					geom: {
+						type: "Polygon",
+						coordinates: [
+							[
+								[0, 0],
+								[1, 0],
+								[1, 1],
+								[0, 1],
+								[0, 0],
+							],
+						],
+					},
+				},
+				{
+					title_no: "",
+					poly_id: "2",
+					polyCreatedAt: "2025-11-08 04:31:35",
+					polyUpdatedAt: "2025-11-08 04:31:35",
+					geom: {
+						type: "Polygon",
+						coordinates: [
+							[
+								[2, 2],
+								[3, 2],
+								[3, 3],
+								[2, 3],
+								[2, 2],
+							],
+						],
+					},
+				},
+			];
+			const result = query.groupPolysByTitleNo(polygons);
+			expect(result).to.deep.equal({
+				unknown_1: {
+					title_no: "unknown_1",
+					polygons: [
+						{
+							poly_id: "1",
+							createdAt: "2025-11-08 04:31:35",
+							updatedAt: "2025-11-08 04:31:35",
+							geom: {
+								type: "Polygon",
+								coordinates: [
+									[
+										[0, 0],
+										[1, 0],
+										[1, 1],
+										[0, 1],
+										[0, 0],
+									],
+								],
+							},
+						},
+					],
+				},
+				unknown_2: {
+					title_no: "unknown_2",
+					polygons: [
+						{
+							poly_id: "2",
+							createdAt: "2025-11-08 04:31:35",
+							updatedAt: "2025-11-08 04:31:35",
+							geom: {
+								type: "Polygon",
+								coordinates: [
+									[
+										[2, 2],
+										[3, 2],
+										[3, 3],
+										[2, 3],
+										[2, 2],
+									],
+								],
+							},
+						},
+					],
+				},
+			});
+		});
+	});
 
-  it("should handle an empty array", () => {
-    const polygons = [];
-    const result = query.groupPolysByTitleNo(polygons);
-    expect(result).to.deep.equal({});
-  });
+	it("should handle an empty array", () => {
+		const polygons = [];
+		const result = query.groupPolysByTitleNo(polygons);
+		expect(result).to.deep.equal({});
+	});
 });

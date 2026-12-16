@@ -2,9 +2,9 @@ name: Development
 
 on:
   push:
-    branches: [ development ]
+    branches: [development]
   pull_request:
-    branches: [ development ]
+    branches: [development]
 
 jobs:
   test:
@@ -17,8 +17,8 @@ jobs:
       - name: "🔧 setup node"
         uses: actions/setup-node@v3
         with:
-          node-version: '24.x'
-          cache: 'npm'
+          node-version: "24.x"
+          cache: "npm"
 
       - name: "📦 install dependencies"
         run: npm ci
@@ -40,6 +40,6 @@ jobs:
         uses: distributhor/workflow-webhook@v3
         env:
           webhook_url: https://staging.hook-runner.landexplorer.coop/run.php?target=land-explorer-back-end
-      
+
       - name: "👂 echo response from webhook"
         run: echo "${{steps.call_webhook.outputs.response-body}}"

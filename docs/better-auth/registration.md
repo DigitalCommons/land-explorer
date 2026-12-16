@@ -54,7 +54,10 @@ Sequelize can't join that transaction, so the hook uses Better Auth's adapter:
 
 ```ts
 const adapter = await getCurrentAdapter(ctx.context.adapter);
-const appUser = await adapter.create({ model: APP_USER_MODEL, data: toUserRow(registration) });
+const appUser = await adapter.create({
+	model: APP_USER_MODEL,
+	data: toUserRow(registration),
+});
 ```
 
 This needs:
@@ -65,13 +68,13 @@ This needs:
 
 ## Errors
 
-| What fails | User sees | Database |
-| --- | --- | --- |
-| Validation or email already registered | Errors under each field | Nothing written |
-| Any insert in the transaction | Generic error toast | Rolled back |
-| A step in `postRegistrationFlow` | Nothing, registration succeeds | Error logged |
-| The welcome email in `postEmailVerificationFlow` | Nothing, verification succeeds | Error logged |
-| A wrong or expired verification code | An error inside the verify card, see [front end](front-end.md#email-verification) | Nothing written |
+| What fails                                       | User sees                                                                         | Database        |
+| ------------------------------------------------ | --------------------------------------------------------------------------------- | --------------- |
+| Validation or email already registered           | Errors under each field                                                           | Nothing written |
+| Any insert in the transaction                    | Generic error toast                                                               | Rolled back     |
+| A step in `postRegistrationFlow`                 | Nothing, registration succeeds                                                    | Error logged    |
+| The welcome email in `postEmailVerificationFlow` | Nothing, verification succeeds                                                    | Error logged    |
+| A wrong or expired verification code             | An error inside the verify card, see [front end](front-end.md#email-verification) | Nothing written |
 
 `postRegistrationFlow` and `postEmailVerificationFlow` must not throw: they run after the database writes, so an error would turn a successful registration or verification into a 500.
 

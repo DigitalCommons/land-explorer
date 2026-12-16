@@ -1,6 +1,6 @@
 import axios from "axios";
-import constants from "../constants";
 import type { AppThunk } from "@/store";
+import constants from "../constants";
 
 /**
  * Make a GET request to the given API endpoint.
@@ -12,28 +12,28 @@ import type { AppThunk } from "@/store";
  * @returns the response data, or null if the request failed or was cancelled
  */
 export const getRequest = <T = unknown>(
-  endpoint: string,
-  signal?: AbortSignal,
+	endpoint: string,
+	signal?: AbortSignal,
 ): AppThunk<Promise<T | null>> => {
-  return async (_dispatch, getState) => {
-    try {
-      const { sessionId } = getState().user;
-      const response = await axios.get<T>(`${constants.ROOT_URL}${endpoint}`, {
-        signal,
-        headers: {
-          "x-session-id": sessionId,
-        },
-      });
-      return response.data;
-    } catch (err) {
-      if (axios.isCancel(err)) {
-        return null;
-      }
+	return async (_dispatch, getState) => {
+		try {
+			const { sessionId } = getState().user;
+			const response = await axios.get<T>(`${constants.ROOT_URL}${endpoint}`, {
+				signal,
+				headers: {
+					"x-session-id": sessionId,
+				},
+			});
+			return response.data;
+		} catch (err) {
+			if (axios.isCancel(err)) {
+				return null;
+			}
 
-      console.error(`There was an error in ${endpoint} GET request`, err);      
-    }
-    return null;
-  };
+			console.error(`There was an error in ${endpoint} GET request`, err);
+		}
+		return null;
+	};
 };
 
 /**
@@ -46,13 +46,13 @@ export const getRequest = <T = unknown>(
  * @returns whether the request was successful
  */
 export const postRequest = (
-  endpoint: string,
-  body: unknown,
+	endpoint: string,
+	body: unknown,
 ): AppThunk<Promise<boolean>> => {
-  return async (dispatch) => {
-    const data = await dispatch(postRequestWithResponse(endpoint, body));
-    return data !== null;
-  };
+	return async (dispatch) => {
+		const data = await dispatch(postRequestWithResponse(endpoint, body));
+		return data !== null;
+	};
 };
 
 /**
@@ -61,26 +61,26 @@ export const postRequest = (
  * @returns the response data as T, or null if the request failed
  */
 export const postRequestWithResponse = <T = unknown>(
-  endpoint: string,
-  body: unknown,
+	endpoint: string,
+	body: unknown,
 ): AppThunk<Promise<T | null>> => {
-  return async (_dispatch, getState) => {
-    try {
-      const { sessionId } = getState().user;
-      const response = await axios.post<T>(
-        `${constants.ROOT_URL}${endpoint}`,
-        body,
-        {
-          headers: {            
-            "x-session-id": sessionId,
-          },
-        },
-      );
-      // Empty response body is success - only a null return means failure
-      return response.data ?? ("" as T);
-    } catch (err) {
-      console.error(`There was an error in ${endpoint} POST request`, err);      
-    }
-    return null;
-  };
+	return async (_dispatch, getState) => {
+		try {
+			const { sessionId } = getState().user;
+			const response = await axios.post<T>(
+				`${constants.ROOT_URL}${endpoint}`,
+				body,
+				{
+					headers: {
+						"x-session-id": sessionId,
+					},
+				},
+			);
+			// Empty response body is success - only a null return means failure
+			return response.data ?? ("" as T);
+		} catch (err) {
+			console.error(`There was an error in ${endpoint} POST request`, err);
+		}
+		return null;
+	};
 };

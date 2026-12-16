@@ -18,7 +18,7 @@ This vector dataset provides detailed (1:10,000) soil information for approximat
 Historic Flood Map is a GIS layer showing the maximum extent of all individual Recorded Flood Outlines from river, the sea and groundwater springs and shows areas of land that have previously been subject to flooding in England.
 
 **Sites of special scientific interest** - Natural England\
-Sites designated by Natural England  to have features of special interest, such as its wildlife, geology or landform.
+Sites designated by Natural England to have features of special interest, such as its wildlife, geology or landform.
 
 **Special protection areas** - Natural England\
 Special Protection Areas (SPAs) are protected areas for birds in the UK. Currently only data for England is included in LandExplorer.
@@ -64,6 +64,8 @@ Using this layer you can view land that has not been registered with the Land Re
 **Devolved Powers**: Geographic areas designating constituencies for members of Welsh and Scottish parliament.
 
 **Counties**: Administrative areas of England.
+
+**Broad Rental Market Areas**: Areas used by the Valuation Office Agency and Rent Officers Wales to set Local Housing Allowance rates. England and Wales only.
 
 ### Adding your own layers
 

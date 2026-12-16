@@ -11,7 +11,7 @@ There are the tables in our database:
   title no, which will link it to the above table with a many-to-one relationship (polygons-to-title).
 - `pipeline-runs` -
   each row provides details of a run of the pipeline, indicating its start time, status and progress.
-- `pending-inspire-polygons` - 
+- `pending-inspire-polygons` -
   this is where pending geometries of newly downloaded INSPIRE polys are stored, then each one is
   analysed by the pipeline algorithm and marked as accepted or failed. Eventually they are written
   into the main `land_ownerships` table
