@@ -21,6 +21,8 @@ Source files are backed up on the storage box under `mapbox-layer-sources`.
 | Parishes and communities                              | joolzt.parishes-2026            | parishes                             | 2026-12-04    | OS Boundary-Line                                                                                | https://osdatahub.os.uk/downloads/open/BoundaryLine                                                                                                         | 2026-11-11 | OS OpenData |
 | Broad Rental Market Areas (England and Wales)         | joolzt.brma-2026                | brma                                 | 2026-12-10    | VOA (England, GML dated 2026-04-01) and Rent Officers Wales (Wales, shapefile dated 2012-05-31) | https://www.gov.uk/government/publications/broad-rental-market-area-boundary-data and https://datashare.ed.ac.uk/items/d799b541-ae13-4f3b-a47e-ca1689ff36a3 | 2026-12-09 | OGL         |
 
+Counties: `joolzt.county-2026` (source layer `county`, Boundary-Line administrative counties, uploaded 2026-12-01) is no longer used. Administrative counties only cover areas that still have a county council, so places that became unitaries (e.g. North Yorkshire, Cumbria) were missing. Ceremonial counties cover all of Great Britain, so the app switched to them.
+
 Soils: `joolzt.soils-2026` (source layer `soils`) is uploaded from [Forestry England Soils](https://data-forestry.opendata.arcgis.com/datasets/ff0829d1f35a417399802319991602bb) (downloaded 2026-12-11, OGL v3.0), with `S1_Group` derived from the soil code. It is not switched on yet, as it covers England only and the current tileset also covers Scotland and Wales.
 
 ### Other land data layers (not listed in #258)
