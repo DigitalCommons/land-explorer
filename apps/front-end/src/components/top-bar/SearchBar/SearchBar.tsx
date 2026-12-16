@@ -11,6 +11,7 @@ import {
 	clearSearchMarker,
 	setLngLat,
 	setSearchMarker,
+	setZoom,
 } from "../../../actions/MapActions";
 import {
 	clearSearchResults,
@@ -61,6 +62,7 @@ const SearchBar = ({ expanded, setExpanded }: Props) => {
 		resultCounts,
 		loadingProprietors,
 	} = useAppSelector((state) => state.search);
+	const zoom = useAppSelector((state) => state.map.zoom);
 
 	const debouncedQuery = useDebounce(query, 400);
 
@@ -131,6 +133,12 @@ const SearchBar = ({ expanded, setExpanded }: Props) => {
 
 		if (Array.isArray(coordinates) && coordinates.length === 2) {
 			dispatch(setSearchMarker(coordinates[0], coordinates[1]));
+			// Zoom in before moving the map to at least SEARCH_RESULT_MIN_ZOOM_LEVEL
+			// Otherwise the fact the map is stuck to England and Wales means the
+			// map cannot centre on the location
+			dispatch(
+				setZoom([Math.max(zoom[0], constants.SEARCH_RESULT_MIN_ZOOM_LEVEL)]),
+			);
 			dispatch(setLngLat(coordinates[0], coordinates[1]));
 		}
 	};
