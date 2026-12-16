@@ -175,6 +175,10 @@ const LeftPaneLandData = ({ open, active, onClose }: Props) => {
           layerId="devolved-powers"
         />
         <LandDataLayerToggle title="Counties" layerId="county-4ef4ik" />
+        <LandDataLayerToggle
+          title="Broad Rental Market Areas"
+          layerId="brma"
+        />
       </DataLayersContainer>
       {userGroupTitlesAndIDs &&
         userGroupTitlesAndIDs.map((userGroup) => (

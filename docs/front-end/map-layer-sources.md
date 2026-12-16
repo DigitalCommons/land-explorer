@@ -19,6 +19,7 @@ Source files are backed up on the storage box under `mapbox-layer-sources`.
 | London Assembly constituencies | joolzt.london-2026 | london | 2026-12-03 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Scottish Parliament regions and Senedd constituencies | joolzt.scotland-wales-2026 | scotland_wales | 2026-12-03 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
 | Parishes and communities | joolzt.parishes-2026 | parishes | 2026-12-04 | OS Boundary-Line | https://osdatahub.os.uk/downloads/open/BoundaryLine | 2026-11-11 | OS OpenData |
+| Broad Rental Market Areas (England and Wales) | joolzt.brma-2026 | brma | 2026-12-10 | VOA (England, GML dated 2026-04-01) and Rent Officers Wales (Wales, shapefile dated 2012-05-31) | https://www.gov.uk/government/publications/broad-rental-market-area-boundary-data and https://datashare.ed.ac.uk/items/d799b541-ae13-4f3b-a47e-ca1689ff36a3 | 2026-12-09 | OGL |
 
 ### Other land data layers (not listed in #258)
 
@@ -42,3 +43,40 @@ These are in the composite URLs (`src/data/mapSources.ts`, and `MapLandDataLayer
 | kingmob.cwck8dxg | 144351_Golborne-5qhq4t | 2019-10-28 |
 | kingmob.4v2uu2el | 144347_Notting_Dale-13vbt0 | 2019-10-28 |
 | kingmob.8jl57qha | 144349_Colville-8zqj2a | 2019-10-28 |
+
+# Possible future layers
+
+Easy ones, under 300MB, served as WGS84 GeoJSON at https://files.planning.data.gov.uk/dataset/<name>.geojson:
+
+- Ancient woodland (Natural England, 175 MB, 44k polygons). Fits the environment group alongside SSSI and SAC.
+- Areas of Outstanding Natural Beauty, now National Landscapes (Natural England, 25 MB, 34 polygons).
+- National parks (ONS boundaries, 6 MB, 10 polygons).
+- National nature reserves (15 MB) and Local nature reserves (14 MB).
+- Ramsar wetland sites (Natural England, 21 MB).
+- Heritage coast (Natural England, 2 MB).
+- Nutrient neutrality catchments (Natural England, 2 MB, 39 polygons). Directly relevant to rural housing enablers since it blocks housing consent.
+- Conservation areas (Historic England, 60 MB, 10.7k polygons, beta).
+- Scheduled monuments (34 MB), Historic parks and gardens (12 MB), Registered battlefields, World Heritage Sites with buffer zones, Heritage at risk (11 MB). All Historic England, all polygons.
+- Listed buildings (Historic England, 202 MB, 382k points). Points, so a circle layer rather than fill, like the brownfield switch noted in the sources doc.
+- Air quality management areas (Defra, 7 MB, 500 polygons).
+- Built-up areas (ONS, 68 MB, 7k polygons).
+- Local planning authority boundaries (ONS, 54 MB) and Local plan boundaries (48 MB, alpha).
+
+Harder, need Mapbox Tiling Service:
+
+- Tree preservation zones and individual TPO trees (183 MB each but council-sourced and dense, so MTS for zoom control).
+- Public transport access nodes (180 MB, 364k points).
+- Title boundary is the INSPIRE polygons at 16GB - PBS does these already
+
+Council sourced:
+
+All need notes saying which areas are covered
+
+- Brownfield sites (only 4 councils but worth getting Sara to do comms about that)
+- Article 4 direction areas
+- Assets of community value
+- Design code areas
+- Flood storage areas
+- Educational establishments
+
+After the switch to MapLibre could use pmtiles with tippecanoe and keep it all in a script to update instead of going to MapBox

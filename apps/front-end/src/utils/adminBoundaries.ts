@@ -13,6 +13,7 @@ export const ADMIN_BOUNDARY_LAYER_GROUP_IDS = [
   "district_borough_unitary_regi-bquzqt",
   "devolved-powers",
   "parish",
+  "brma",
 ];
 
 export const hasAdminBoundaryLayer = (landDataLayers: string[]) =>
@@ -27,6 +28,7 @@ export const ADMIN_BOUNDARY_FILL_LAYER_IDS = [
   "greater_london_const_region-aplvbp-fill",
   "scotland_and_wales-8wahad-fill",
   "parish_1-bcfcla-fill",
+  "brma-fill",
 ];
 
 export const getAdminBoundaryRows = (
@@ -36,7 +38,13 @@ export const getAdminBoundaryRows = (
   const getName = (prefix: string) =>
     features.find((f) => f.layer?.id.startsWith(prefix))?.properties?.NAME ?? null;
 
-  let ward, parish, localCouncil, county, parliamentaryConstituencies, devolvedPowers;
+  let ward,
+    parish,
+    localCouncil,
+    county,
+    parliamentaryConstituencies,
+    devolvedPowers,
+    brma;
 
   for (const layerId of landDataLayers) {
     if (layerId.startsWith("wards-")) ward = getName("wards-");
@@ -49,6 +57,7 @@ export const getAdminBoundaryRows = (
     else if (layerId.startsWith("devolved-powers"))
       devolvedPowers =
         getName("scotland_and_wales") ?? getName("greater_london_const_region");
+    else if (layerId.startsWith("brma")) brma = getName("brma");
   }
 
   return [
@@ -70,5 +79,10 @@ export const getAdminBoundaryRows = (
       colour: "hsl(320,97%,50%)",
     },
     { label: "County", value: county, colour: "hsl(113, 97%, 50%)" },
+    {
+      label: "Broad Rental Market Area",
+      value: brma,
+      colour: "hsl(20, 90%, 50%)",
+    },
   ].filter((r) => r.value);
 };
