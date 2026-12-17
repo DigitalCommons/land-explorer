@@ -23,6 +23,7 @@ type Constants = {
 	USE_OS_TILES: boolean;
 	MAP_BOUNDS: [LngLat, LngLat];
 	LAND_DATA_LAYER_ZOOM_LEVEL: number;
+	SEARCH_RESULT_MIN_ZOOM_LEVEL: number;
 	PROPERTY_BOUNDARIES_ZOOM_LEVELS: {
 		all: number;
 		pending: number;
@@ -57,6 +58,9 @@ const constants: Constants = {
 		},
 	],
 	LAND_DATA_LAYER_ZOOM_LEVEL: 9,
+	// How close should the map zoom when you search
+	// Level 14 is about street level for a small-medium town
+	SEARCH_RESULT_MIN_ZOOM_LEVEL: 14,
 	PROPERTY_BOUNDARIES_ZOOM_LEVELS: {
 		all: 15,
 		pending: 15,
