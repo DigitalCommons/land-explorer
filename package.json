@@ -20,7 +20,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
 		"lefthook": "^2.3.3",
-		"rimraf": "^6.0.1"
+		"rimraf": "^6.1.7"
 	},
 	"comments": {
 		"overrides": "Version pins carried over from the pre-monorepo per-app lockfiles. Candidates for removal now the root lockfile is the single source of truth."
